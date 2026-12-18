@@ -10,9 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Allura&family=Great+Vibes&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-/* ================================================================
-   CONTRATO DEL BUEN COMER — CSS v10.1
-   ================================================================ */
 :root{
   --azul-noche:#101A35;
   --azul-profundo:#17264B;
@@ -32,10 +29,8 @@
   --font-body: 'EB Garamond', Georgia, serif;
   --font-hand: 'Allura', cursive;
 }
-
 *{ box-sizing:border-box; margin:0; padding:0; }
 html,body{ height:100%; background:var(--azul-noche); color:var(--marfil); }
-
 body{
   font-family:var(--font-body);
   overflow-x:hidden;
@@ -66,12 +61,7 @@ body::before{
   animation: drift 120s linear infinite;
 }
 @keyframes drift{ 0%{background-position:0 0} 100%{background-position:700px 700px} }
-
-#app{
-  position:relative; z-index:1;
-  display:flex; flex-direction:column; min-height:100vh;
-}
-
+#app{ position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; }
 #topbar{
   position:sticky; top:0; z-index:20;
   display:flex; align-items:center; justify-content:space-between;
@@ -83,15 +73,10 @@ body::before{
   gap:8px;
 }
 .page-counter{
-  font-family:var(--font-sub);
-  color:var(--oro);
-  font-size:.92rem;
-  letter-spacing:.06em;
-  flex:1;
-  text-align:center;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  font-family:var(--font-sub); color:var(--oro);
+  font-size:.92rem; letter-spacing:.06em; flex:1;
+  text-align:center; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
 }
 .icon-btn{
   display:flex; flex-direction:column; align-items:center; gap:2px;
@@ -100,38 +85,20 @@ body::before{
   font-size:.95rem; cursor:pointer; font-family:var(--font-sub);
   min-height:42px; min-width:46px;
 }
-.icon-btn span{
-  font-size:.55rem; letter-spacing:.05em; text-transform:uppercase; opacity:.85;
-}
+.icon-btn span{ font-size:.55rem; letter-spacing:.05em; text-transform:uppercase; opacity:.85; }
 .icon-btn:hover{ background:rgba(185,154,90,.12); }
-
 #progressBar{ height:3px; background:rgba(185,154,90,.15); }
-#progressFill{
-  height:100%; width:0%;
-  background:linear-gradient(90deg, var(--oro), var(--dorado));
-  transition:width .35s ease;
-}
-
-.book{
-  flex:1; display:flex; justify-content:center;
-  padding:20px 14px 100px;
-  perspective:2000px;
-}
-.pages{
-  position:relative; width:100%; max-width:800px;
-  min-height:calc(100vh - 190px);
-}
-
+#progressFill{ height:100%; width:0%; background:linear-gradient(90deg, var(--oro), var(--dorado)); transition:width .35s ease; }
+.book{ flex:1; display:flex; justify-content:center; padding:20px 14px 100px; perspective:2000px; }
+.pages{ position:relative; width:100%; max-width:800px; min-height:calc(100vh - 190px); }
 .page{
   position:relative;
-  display:flex;
-  flex-direction:column;
+  display:flex; flex-direction:column;
   background:
     radial-gradient(circle at 22% 8%, rgba(255,255,255,.30), transparent 45%),
     radial-gradient(circle at 78% 92%, rgba(185,154,90,.14), transparent 50%),
     linear-gradient(180deg, #F8F0DE 0%, var(--marfil) 28%, var(--pergamino) 78%, var(--pergamino-osc) 100%);
-  color:var(--tinta);
-  border-radius:3px;
+  color:var(--tinta); border-radius:3px;
   box-shadow:
     0 1px 1px rgba(255,255,255,.4) inset,
     0 8px 30px rgba(0,0,0,.45),
@@ -139,30 +106,21 @@ body::before{
   padding: 42px 46px 18px;
   margin:0 auto 22px;
   font-family:var(--font-body);
-  font-size:17px;
-  line-height:1.68;
-  min-height:960px;
-  overflow:hidden;
+  font-size:17px; line-height:1.68;
+  min-height:960px; overflow:hidden;
 }
 .page::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
+  content:""; position:absolute; inset:0; pointer-events:none;
   background-image:
     radial-gradient(rgba(139,110,60,.055) 1px, transparent 1px),
     radial-gradient(rgba(139,110,60,.035) 1px, transparent 1px),
     radial-gradient(rgba(90,60,20,.03) 1px, transparent 1px);
   background-size: 3px 3px, 7px 7px, 11px 11px;
   background-position: 0 0, 1px 1px, 3px 3px;
-  opacity:.9;
-  border-radius:3px;
+  opacity:.9; border-radius:3px;
 }
 .page::after{
-  content:"";
-  position:absolute;
-  inset:12px;
-  pointer-events:none;
+  content:""; position:absolute; inset:12px; pointer-events:none;
   border:1px solid rgba(185,154,90,.42);
   border-radius:2px;
   box-shadow:
@@ -170,103 +128,44 @@ body::before{
     inset 0 0 0 4px rgba(185,154,90,.32);
 }
 .page.page-enter{ animation: pageIn .42s cubic-bezier(.2,.7,.3,1); }
-@keyframes pageIn{
-  0%{ opacity:0; transform: translateY(14px) rotateY(-3deg); }
-  100%{ opacity:1; transform: translateY(0) rotateY(0); }
-}
-
-.page-header{
-  flex-shrink: 0;
-  text-align: center;
-  margin-bottom: 20px;
-  position: relative;
-  z-index: 1;
-  min-height: 60px;
-}
-.page-body{
-  flex: 1 0 auto;
-  min-height: 0;
-  padding-bottom: 16px;
-  position: relative;
-  z-index: 1;
-}
-.page-signatures{
-  flex-shrink: 0;
-  padding-top: 16px;
-  border-top: 1px solid rgba(185,154,90,.42);
-  margin-top: 16px;
-  position: relative;
-  z-index: 1;
-}
+@keyframes pageIn{ 0%{ opacity:0; transform: translateY(14px) rotateY(-3deg); } 100%{ opacity:1; transform: translateY(0) rotateY(0); } }
+.page-header{ flex-shrink: 0; text-align: center; margin-bottom: 20px; position: relative; z-index: 1; min-height: 60px; }
+.page-body{ flex: 1 0 auto; min-height: 0; padding-bottom: 16px; position: relative; z-index: 1; }
+.page-signatures{ flex-shrink: 0; padding-top: 16px; border-top: 1px solid rgba(185,154,90,.42); margin-top: 16px; position: relative; z-index: 1; }
 .page-num{
-  flex-shrink: 0;
-  text-align: center;
-  padding: 14px 0 12px;
-  font-family: var(--font-sub);
-  font-style: italic;
-  color: #7a6842;
-  font-size: .82rem;
-  letter-spacing: .14em;
-  position: relative;
-  z-index: 1;
+  flex-shrink: 0; text-align: center; padding: 14px 0 12px;
+  font-family: var(--font-sub); font-style: italic;
+  color: #7a6842; font-size: .82rem; letter-spacing: .14em;
+  position: relative; z-index: 1;
 }
-.page-num::before,
-.page-num::after{
-  content:"✧";
-  margin: 0 10px;
-  color: var(--dorado);
-  opacity:.55;
-}
-
+.page-num::before, .page-num::after{ content:"✧"; margin: 0 10px; color: var(--dorado); opacity:.55; }
 .header-line{
-  font-family: var(--font-sub);
-  font-style: italic;
-  font-size: .78rem;
-  color: #7a6842;
-  text-align: center;
+  font-family: var(--font-sub); font-style: italic;
+  font-size: .78rem; color: #7a6842; text-align: center;
   letter-spacing: .05em;
   border-bottom: 1px solid rgba(185,154,90,.32);
-  padding-bottom: 6px;
-  margin-bottom: 14px;
+  padding-bottom: 6px; margin-bottom: 14px;
 }
-
 .page h2.chapter-title{
-  font-family:var(--font-title);
-  font-size:1.28rem;
-  color:#3a2c14;
-  text-align:center;
-  letter-spacing:.03em;
-  margin-bottom:4px;
-  line-height:1.25;
+  font-family:var(--font-title); font-size:1.28rem;
+  color:#3a2c14; text-align:center; letter-spacing:.03em;
+  margin-bottom:4px; line-height:1.25;
 }
 .page .chapter-sub{
-  text-align:center;
-  font-family:var(--font-sub);
-  font-style:italic;
-  color:#6a5836;
-  font-size:.95rem;
-  margin-bottom:8px;
-  padding-bottom:14px;
-  position:relative;
+  text-align:center; font-family:var(--font-sub); font-style:italic;
+  color:#6a5836; font-size:.95rem; margin-bottom:8px;
+  padding-bottom:14px; position:relative;
   border-bottom: 1px solid rgba(185,154,90,.45);
 }
 .page .chapter-sub::after{
-  content:"✦";
-  position:absolute;
-  left:50%; bottom:-11px;
-  transform:translateX(-50%);
-  color:var(--dorado);
-  background:var(--marfil);
-  padding:0 10px;
-  font-size:.82rem;
+  content:"✦"; position:absolute; left:50%; bottom:-11px;
+  transform:translateX(-50%); color:var(--dorado);
+  background:var(--marfil); padding:0 10px; font-size:.82rem;
 }
 .page h3{
-  font-family:var(--font-sub);
-  font-size:1.04rem;
-  color:#3a2c14;
-  margin:18px 0 6px;
-  font-weight:600;
-  letter-spacing:.02em;
+  font-family:var(--font-sub); font-size:1.04rem;
+  color:#3a2c14; margin:18px 0 6px;
+  font-weight:600; letter-spacing:.02em;
 }
 .page p{ margin:0 0 11px; text-align:left; hyphens:auto; }
 .page em.quote{
@@ -277,30 +176,21 @@ body::before{
 .page strong{ color:#1c1408; }
 .page ul{ margin:8px 0 14px 22px; }
 .page li{ margin-bottom:6px; }
-
 .page .seal-inline{
-  display:inline-block;
-  padding:8px 18px; margin:14px auto;
+  display:inline-block; padding:8px 18px; margin:14px auto;
   border:1.5px double var(--dorado);
-  color:#3a2c14;
-  font-family:var(--font-title);
-  font-size:.78rem;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  border-radius:2px;
+  color:#3a2c14; font-family:var(--font-title);
+  font-size:.78rem; letter-spacing:.12em;
+  text-transform:uppercase; border-radius:2px;
   background:rgba(213,189,130,.10);
 }
 .page .seal-wrap{ text-align:center; margin:16px 0; }
-
-/* PORTADA EXTERIOR */
 .cover-exterior{
   background:
     radial-gradient(800px 400px at 50% 0%, rgba(213,189,130,.20), transparent 60%),
     linear-gradient(180deg, #0b1428 0%, var(--azul-noche) 45%, var(--azul-profundo) 100%);
-  color:var(--marfil);
-  padding:52px 30px 60px;
-  text-align:center;
-  min-height: 960px;
+  color:var(--marfil); padding:52px 30px 60px;
+  text-align:center; min-height: 960px;
 }
 .cover-exterior::before{
   background:
@@ -311,270 +201,165 @@ body::before{
 }
 .cover-exterior::after{ border-color:rgba(213,189,130,.24); }
 .cover-exterior h1{
-  font-family:var(--font-title);
-  font-size:2.1rem; line-height:1.15;
+  font-family:var(--font-title); font-size:2.1rem; line-height:1.15;
   color:var(--oro); letter-spacing:.04em;
   margin:34px 0 10px;
   text-shadow: 0 0 24px rgba(213,189,130,.35);
 }
 .cover-exterior .sub{
-  font-family:var(--font-sub);
-  font-style:italic;
-  font-size:1.05rem;
-  color:var(--beige);
-  margin-bottom:26px;
+  font-family:var(--font-sub); font-style:italic;
+  font-size:1.05rem; color:var(--beige); margin-bottom:26px;
 }
 .cover-exterior .names{
-  font-family:var(--font-title);
-  font-size:.95rem;
-  color:var(--oro);
-  line-height:1.8;
-  margin:18px 0 26px;
-  letter-spacing:.06em;
+  font-family:var(--font-title); font-size:.95rem;
+  color:var(--oro); line-height:1.8;
+  margin:18px 0 26px; letter-spacing:.06em;
 }
 .cover-exterior .emblem{
-  display:inline-block;
-  width:110px; height:110px;
+  display:inline-block; width:110px; height:110px;
   margin:12px auto 18px;
 }
 .cover-exterior .dedic{
-  font-family:var(--font-sub);
-  font-style:italic;
-  color:var(--beige);
-  max-width:520px;
-  margin:26px auto 0;
-  font-size:1rem;
-  line-height:1.6;
+  font-family:var(--font-sub); font-style:italic;
+  color:var(--beige); max-width:520px;
+  margin:26px auto 0; font-size:1rem; line-height:1.6;
 }
 .cover-exterior .open-hint{
-  margin-top:34px;
-  color:var(--oro);
-  font-family:var(--font-sub);
-  font-size:.9rem;
-  letter-spacing:.1em;
-  text-transform:uppercase;
+  margin-top:34px; color:var(--oro);
+  font-family:var(--font-sub); font-size:.9rem;
+  letter-spacing:.1em; text-transform:uppercase;
   animation: pulse 2.2s ease-in-out infinite;
 }
 @keyframes pulse{ 0%,100%{ opacity:.7; } 50%{ opacity:1; } }
-
 .portada-oficial{
   background:
     radial-gradient(circle at 22% 8%, rgba(255,255,255,.30), transparent 45%),
     radial-gradient(circle at 78% 92%, rgba(185,154,90,.14), transparent 50%),
     radial-gradient(600px 300px at 50% 15%, rgba(213,189,130,.24), transparent 60%),
     linear-gradient(180deg, #F8F0DE 0%, var(--marfil) 28%, var(--pergamino) 78%, var(--pergamino-osc) 100%);
-  color:var(--tinta);
-  text-align:center;
+  color:var(--tinta); text-align:center;
 }
 .portada-oficial::after{ border-color:rgba(185,154,90,.55); border-width:1.5px; }
 .portada-oficial h1{
-  font-family:var(--font-title);
-  font-size:1.8rem;
-  color:#3a2c14;
-  letter-spacing:.05em;
-  line-height:1.2;
-  margin:18px 0 8px;
-  text-shadow: 0 0 1px rgba(185,154,90,.5);
+  font-family:var(--font-title); font-size:1.8rem;
+  color:#3a2c14; letter-spacing:.05em; line-height:1.2;
+  margin:18px 0 8px; text-shadow: 0 0 1px rgba(185,154,90,.5);
 }
 .portada-oficial .sub{
-  font-family:var(--font-sub);
-  font-style:italic;
-  color:#6a5836;
-  font-size:1rem;
-  margin-bottom:22px;
+  font-family:var(--font-sub); font-style:italic;
+  color:#6a5836; font-size:1rem; margin-bottom:22px;
 }
 .portada-oficial .seal{
-  width:96px; height:96px;
-  margin:14px auto 18px;
+  width:96px; height:96px; margin:14px auto 18px;
   filter: drop-shadow(0 4px 10px rgba(185,154,90,.4));
 }
 .portada-oficial .names{
-  font-family:var(--font-title);
-  font-size:.95rem;
-  color:#3a2c14;
-  line-height:1.9;
-  margin:20px 0;
+  font-family:var(--font-title); font-size:.95rem;
+  color:#3a2c14; line-height:1.9; margin:20px 0;
 }
 .portada-oficial .text{
-  font-family:var(--font-sub);
-  font-style:italic;
-  color:#51406F;
-  font-size:.98rem;
-  max-width:520px;
-  margin:20px auto;
-  line-height:1.55;
+  font-family:var(--font-sub); font-style:italic;
+  color:#51406F; font-size:.98rem; max-width:520px;
+  margin:20px auto; line-height:1.55;
 }
 .portada-oficial .explain{
-  font-family:var(--font-body);
-  color:#3a2c14;
-  font-size:.92rem;
-  max-width:520px;
-  margin:16px auto;
-  line-height:1.55;
+  font-family:var(--font-body); color:#3a2c14;
+  font-size:.92rem; max-width:520px;
+  margin:16px auto; line-height:1.55;
 }
 .portada-oficial .numero-simbolico{
-  font-family: var(--font-sub);
-  font-size: .82rem;
-  color: #7a6842;
-  margin-top: 22px;
-  letter-spacing: .1em;
+  font-family: var(--font-sub); font-size: .82rem;
+  color: #7a6842; margin-top: 22px; letter-spacing: .1em;
 }
-
 .separator{
   background:
     radial-gradient(800px 400px at 50% 25%, rgba(213,189,130,.22), transparent 60%),
     linear-gradient(180deg, #0a1630 0%, var(--azul-noche) 50%, var(--azul-profundo) 100%);
-  color:var(--marfil);
-  text-align:center;
+  color:var(--marfil); text-align:center;
 }
 .separator::before{
   background: radial-gradient(circle at 50% 25%, rgba(213,189,130,.2), transparent 40%);
-  border:1px solid rgba(213,189,130,.48);
-  border-radius:2px;
+  border:1px solid rgba(213,189,130,.48); border-radius:2px;
 }
 .separator h2{
-  font-family:var(--font-title);
-  color:var(--oro);
-  font-size:1.5rem;
-  letter-spacing:.06em;
-  margin:26px 0 10px;
+  font-family:var(--font-title); color:var(--oro);
+  font-size:1.5rem; letter-spacing:.06em; margin:26px 0 10px;
 }
 .separator .sub{
-  font-family:var(--font-sub);
-  font-style:italic;
-  color:var(--beige);
-  margin-bottom:22px;
+  font-family:var(--font-sub); font-style:italic;
+  color:var(--beige); margin-bottom:22px;
 }
 .separator .text{
-  font-family:var(--font-body);
-  color:#eee6d5;
-  max-width:520px;
-  margin:16px auto;
-  line-height:1.6;
+  font-family:var(--font-body); color:#eee6d5;
+  max-width:520px; margin:16px auto; line-height:1.6;
 }
-.separator .emblem{
-  width:96px; height:96px; margin:14px auto;
-}
-
-/* FIRMAS */
+.separator .emblem{ width:96px; height:96px; margin:14px auto; }
 .signatures{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  padding-top: 16px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; padding-top: 16px;
   border-top: 1px solid rgba(185,154,90,.45);
   align-items: start;
 }
 .sig-col{
-  text-align:center;
-  font-family:var(--font-sub);
-  color:#3a2c14;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+  text-align:center; font-family:var(--font-sub);
+  color:#3a2c14; display:flex; flex-direction:column; align-items:center;
 }
 .sig-firma-slot{
-  height: 78px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 78px; width: 100%;
+  display: flex; align-items: center; justify-content: center;
   margin-bottom: 6px;
 }
 .sig-jose-firma{
-  font-family:var(--font-hand);
-  font-size: 1.75rem;
-  color: #1c1408;
-  line-height: 1;
+  font-family:var(--font-hand); font-size: 1.75rem;
+  color: #1c1408; line-height: 1;
 }
 .sig-canvas-wrap{
-  width: 100%;
-  max-width: 260px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  width: 100%; max-width: 260px;
+  display: flex; flex-direction: column; align-items: center;
 }
 .sig-canvas{
-  display:block;
-  width: 100%;
-  height: auto;
+  display:block; width: 100%; height: auto;
   aspect-ratio: 260/64;
   background: transparent;
   border-bottom: 1px solid rgba(185,154,90,.55);
-  touch-action: none;
-  cursor: crosshair;
-  -webkit-user-select: none;
-  user-select: none;
+  touch-action: none; cursor: crosshair;
+  -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 .sig-canvas-hint{
-  font-family:var(--font-sub);
-  font-style:italic;
-  font-size:.62rem;
-  color:#8a7850;
-  margin-top:3px;
-  text-align:center;
-  letter-spacing:.02em;
+  font-family:var(--font-sub); font-style:italic;
+  font-size:.62rem; color:#8a7850;
+  margin-top:3px; text-align:center; letter-spacing:.02em;
 }
 .sig-canvas-actions{
-  display:flex;
-  gap:8px;
-  justify-content:center;
-  margin-top:2px;
+  display:flex; gap:8px; justify-content:center; margin-top:2px;
 }
 .sig-canvas-actions button{
-  font-family:var(--font-sub);
-  font-size:.58rem;
-  font-style:italic;
-  color:#8a7850;
-  background:transparent;
-  border:none;
-  padding:2px 4px;
-  cursor:pointer;
-  opacity:.55;
-  letter-spacing:.02em;
-  transition: opacity .2s;
+  font-family:var(--font-sub); font-size:.58rem; font-style:italic;
+  color:#8a7850; background:transparent; border:none;
+  padding:2px 4px; cursor:pointer; opacity:.55;
+  letter-spacing:.02em; transition: opacity .2s;
 }
 .sig-canvas-actions button:hover{ opacity:1; color:#3a2c14; }
 .sig-name-formal{
-  font-family:var(--font-title);
-  font-size:.66rem;
-  letter-spacing:.08em;
-  color:#1c1408;
-  margin-top: 8px;
-  margin-bottom: 6px;
-  text-align:center;
-  line-height:1.35;
-  min-height: 18px;
+  font-family:var(--font-title); font-size:.66rem;
+  letter-spacing:.08em; color:#1c1408;
+  margin-top: 8px; margin-bottom: 6px;
+  text-align:center; line-height:1.35; min-height: 18px;
 }
 .sig-witness{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:3px;
-  margin-top:4px;
+  display:flex; flex-direction:column;
+  align-items:center; gap:3px; margin-top:4px;
 }
-.sig-witness svg{
-  width:26px; height:26px;
-  margin-bottom:2px;
-}
+.sig-witness svg{ width:26px; height:26px; margin-bottom:2px; }
 .sig-witness-name{
-  font-family:var(--font-title);
-  font-size:.66rem;
-  letter-spacing:.1em;
-  color:#3a2c14;
-  font-weight:700;
+  font-family:var(--font-title); font-size:.66rem;
+  letter-spacing:.1em; color:#3a2c14; font-weight:700;
 }
 .sig-witness-tag{
-  font-size:.56rem;
-  font-family:var(--font-sub);
-  font-style:italic;
-  color:#7a6842;
+  font-size:.56rem; font-family:var(--font-sub);
+  font-style:italic; color:#7a6842;
 }
-
-/* ================================================================
-   PÁGINA 9 — ACTA SOLEMNE DE PRE-CASAMIENTO (marco ceremonial)
-   ================================================================ */
 .page-acta{
   background:
     radial-gradient(circle at 22% 8%, rgba(255,255,255,.35), transparent 45%),
@@ -590,352 +375,202 @@ body::before{
     inset 0 0 0 5px rgba(185,154,90,.55),
     inset 0 0 0 6px rgba(185,154,90,.35);
 }
-
 .acta-corner{
-  position: absolute;
-  font-family: var(--font-title);
-  color: var(--dorado);
-  font-size: 1rem;
-  opacity: .85;
-  z-index: 2;
-  pointer-events: none;
+  position: absolute; font-family: var(--font-title);
+  color: var(--dorado); font-size: 1rem;
+  opacity: .85; z-index: 2; pointer-events: none;
 }
 .acta-corner-tl{ top: 18px; left: 18px; transform: rotate(-45deg); }
 .acta-corner-tr{ top: 18px; right: 18px; transform: rotate(45deg); }
 .acta-corner-bl{ bottom: 18px; left: 18px; transform: rotate(-135deg); }
 .acta-corner-br{ bottom: 18px; right: 18px; transform: rotate(135deg); }
-
-.acta-header{
-  text-align: center;
-  margin-bottom: 16px;
-  padding-top: 4px;
-}
-.acta-header .emblem{
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 8px;
-}
+.acta-header{ text-align: center; margin-bottom: 16px; padding-top: 4px; }
+.acta-header .emblem{ width: 68px; height: 68px; margin: 0 auto 8px; }
 .acta-header .acta-title{
-  font-family: var(--font-title);
-  font-size: 1.22rem;
-  color: #3a2c14;
-  letter-spacing: .1em;
-  line-height: 1.2;
-  margin-bottom: 4px;
+  font-family: var(--font-title); font-size: 1.22rem;
+  color: #3a2c14; letter-spacing: .1em;
+  line-height: 1.2; margin-bottom: 4px;
 }
 .acta-header .acta-sub{
-  font-family: var(--font-sub);
-  font-style: italic;
-  font-size: .86rem;
-  color: #6a5836;
-  letter-spacing: .03em;
-  line-height: 1.4;
+  font-family: var(--font-sub); font-style: italic;
+  font-size: .86rem; color: #6a5836;
+  letter-spacing: .03em; line-height: 1.4;
 }
 .acta-header .acta-rule{
-  width: 80px;
-  height: 1px;
-  background: var(--dorado);
-  margin: 10px auto 0;
-  position: relative;
+  width: 80px; height: 1px;
+  background: var(--dorado); margin: 10px auto 0; position: relative;
 }
 .acta-header .acta-rule::before{
-  content: "✦";
-  position: absolute;
-  left: 50%; top: -8px;
-  transform: translateX(-50%);
-  color: var(--dorado);
-  background: var(--marfil);
-  padding: 0 8px;
-  font-size: .75rem;
+  content: "✦"; position: absolute;
+  left: 50%; top: -8px; transform: translateX(-50%);
+  color: var(--dorado); background: var(--marfil);
+  padding: 0 8px; font-size: .75rem;
 }
-
-.acta-article{
-  margin-bottom: 14px;
-  position: relative;
-}
+.acta-article{ margin-bottom: 14px; position: relative; }
 .acta-article-title{
-  font-family: var(--font-title);
-  font-size: .76rem;
-  color: #3a2c14;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  font-weight: 700;
-  line-height: 1.35;
+  font-family: var(--font-title); font-size: .76rem;
+  color: #3a2c14; letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 6px;
+  font-weight: 700; line-height: 1.35;
 }
 .acta-article-text{
-  font-family: var(--font-body);
-  font-size: .92rem;
-  line-height: 1.62;
-  color: var(--tinta);
-  text-align: justify;
-  hyphens: auto;
+  font-family: var(--font-body); font-size: .92rem;
+  line-height: 1.62; color: var(--tinta);
+  text-align: justify; hyphens: auto;
 }
 .acta-article-text p{ margin-bottom: 8px; }
-.acta-article-text ul,
-.acta-article-text ol{ margin: 6px 0 10px 22px; }
+.acta-article-text ul, .acta-article-text ol{ margin: 6px 0 10px 22px; }
 .acta-article-text li{ margin-bottom: 4px; }
-
 .acta-preamble{
-  margin-bottom: 16px;
-  padding: 10px 12px;
+  margin-bottom: 16px; padding: 10px 12px;
   border-left: 2px solid var(--dorado);
-  background: rgba(213,189,130,.06);
-  border-radius: 2px;
+  background: rgba(213,189,130,.06); border-radius: 2px;
 }
-.acta-preamble .acta-article-title{
-  color: #51406F;
-}
-
+.acta-preamble .acta-article-title{ color: #51406F; }
 .acta-closing{
-  margin-top: 16px;
-  padding: 12px 14px;
+  margin-top: 16px; padding: 12px 14px;
   border-top: 1px solid rgba(185,154,90,.35);
   border-bottom: 1px solid rgba(185,154,90,.35);
-  background: rgba(213,189,130,.05);
-  border-radius: 2px;
+  background: rgba(213,189,130,.05); border-radius: 2px;
 }
-
-/* Cláusulas propuestas por Camila */
 .acta-cami-field{
-  margin-bottom: 12px;
-  padding: 10px 12px;
+  margin-bottom: 12px; padding: 10px 12px;
   border: 1px dashed rgba(185,154,90,.55);
-  border-radius: 3px;
-  background: rgba(255,253,245,.55);
+  border-radius: 3px; background: rgba(255,253,245,.55);
 }
 .acta-cami-label{
-  font-family: var(--font-sub);
-  font-style: italic;
-  font-size: .82rem;
-  color: #6a5836;
-  margin-bottom: 6px;
-  display: block;
+  font-family: var(--font-sub); font-style: italic;
+  font-size: .82rem; color: #6a5836;
+  margin-bottom: 6px; display: block;
 }
 .acta-cami-input{
-  width: 100%;
-  min-height: 52px;
-  padding: 8px 10px;
-  border: none;
+  width: 100%; min-height: 52px;
+  padding: 8px 10px; border: none;
   border-bottom: 1px solid rgba(185,154,90,.4);
-  background: transparent;
-  font-family: var(--font-body);
-  font-size: .9rem;
-  line-height: 1.55;
-  color: var(--tinta);
-  resize: vertical;
-  box-sizing: border-box;
+  background: transparent; font-family: var(--font-body);
+  font-size: .9rem; line-height: 1.55;
+  color: var(--tinta); resize: vertical; box-sizing: border-box;
 }
 .acta-cami-input:focus{
   outline: 1px solid var(--dorado);
   background: rgba(255,253,245,.7);
 }
-
 .acta-legal{
-  text-align: center;
-  font-family: var(--font-sub);
-  font-style: italic;
-  font-size: .68rem;
-  color: #7a6842;
-  margin-top: 10px;
-  letter-spacing: .04em;
+  text-align: center; font-family: var(--font-sub);
+  font-style: italic; font-size: .68rem;
+  color: #7a6842; margin-top: 10px; letter-spacing: .04em;
 }
-
-/* Firmas acta matrimonio (3 columnas) */
 .marriage-cert .sig-marriage{
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 16px;
-  padding-top: 14px;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 16px; padding-top: 14px;
   border-top: 1px solid rgba(185,154,90,.45);
-  align-items: start;
-  margin-top: 18px;
+  align-items: start; margin-top: 18px;
 }
 .sig-marriage .m-col{
-  text-align:center;
-  font-family:var(--font-sub);
-  color:#3a2c14;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+  text-align:center; font-family:var(--font-sub);
+  color:#3a2c14; display:flex; flex-direction:column; align-items:center;
 }
-.sig-marriage .m-col .sig-firma-slot{
-  height: 68px;
-}
+.sig-marriage .m-col .sig-firma-slot{ height: 68px; }
 .sig-marriage .m-col .sig-canvas{
-  aspect-ratio: 180/56;
-  max-width: 200px;
+  aspect-ratio: 180/56; max-width: 200px;
 }
 .sig-marriage .m-god{
-  text-align:center;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding-bottom: 6px;
-  min-width: 92px;
+  text-align:center; display:flex; flex-direction:column;
+  align-items:center; padding-bottom: 6px; min-width: 92px;
 }
 .sig-marriage .m-god svg{
-  width: 40px; height: 40px;
-  margin-bottom: 4px;
+  width: 40px; height: 40px; margin-bottom: 4px;
   filter: drop-shadow(0 0 8px rgba(213,189,130,.6));
 }
 .god-juez-label{
-  font-family: var(--font-title);
-  font-size: .52rem;
-  letter-spacing: .14em;
-  color: #51406F;
-  text-transform: uppercase;
-  margin-bottom: 3px;
-  text-align: center;
-  line-height: 1.2;
-  font-weight: 700;
+  font-family: var(--font-title); font-size: .52rem;
+  letter-spacing: .14em; color: #51406F;
+  text-transform: uppercase; margin-bottom: 3px;
+  text-align: center; line-height: 1.2; font-weight: 700;
 }
 .god-name{
-  font-family: var(--font-title);
-  font-size: .72rem;
-  letter-spacing: .14em;
-  color: #3a2c14;
-  text-transform: uppercase;
-  font-weight: 700;
-  margin-top: 2px;
+  font-family: var(--font-title); font-size: .72rem;
+  letter-spacing: .14em; color: #3a2c14;
+  text-transform: uppercase; font-weight: 700; margin-top: 2px;
 }
-
-/* ================================================================
-   PÁGINA 10 — NUESTROS VOTOS
-   ================================================================ */
 .page-votos{
   background:
     radial-gradient(circle at 22% 8%, rgba(255,255,255,.30), transparent 45%),
     radial-gradient(circle at 78% 92%, rgba(185,154,90,.14), transparent 50%),
     linear-gradient(180deg, #F8F0DE 0%, var(--marfil) 28%, var(--pergamino) 78%, var(--pergamino-osc) 100%);
 }
-.votos-header{
-  text-align: center;
-  margin-bottom: 18px;
-}
-.votos-header .emblem{
-  width: 56px; height: 56px; margin: 0 auto 8px;
-}
+.votos-header{ text-align: center; margin-bottom: 18px; }
+.votos-header .emblem{ width: 56px; height: 56px; margin: 0 auto 8px; }
 .votos-header .votos-title{
-  font-family: var(--font-title);
-  font-size: 1.32rem;
-  color: #3a2c14;
-  letter-spacing: .1em;
-  line-height: 1.2;
-  margin-bottom: 4px;
+  font-family: var(--font-title); font-size: 1.32rem;
+  color: #3a2c14; letter-spacing: .1em;
+  line-height: 1.2; margin-bottom: 4px;
 }
 .votos-header .votos-sub{
-  font-family: var(--font-sub);
-  font-style: italic;
-  font-size: .92rem;
-  color: #6a5836;
-  letter-spacing: .04em;
+  font-family: var(--font-sub); font-style: italic;
+  font-size: .92rem; color: #6a5836; letter-spacing: .04em;
 }
 .votos-columns{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-bottom: 18px;
-  align-items: start;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 28px; margin-bottom: 18px; align-items: start;
 }
-.votos-col{
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
+.votos-col{ display: flex; flex-direction: column; min-width: 0; }
 .votos-col-title{
-  font-family: var(--font-title);
-  font-size: .78rem;
-  color: #3a2c14;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  text-align: center;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
+  font-family: var(--font-title); font-size: .78rem;
+  color: #3a2c14; letter-spacing: .14em;
+  text-transform: uppercase; text-align: center;
+  margin-bottom: 10px; padding-bottom: 8px;
   border-bottom: 1px solid rgba(185,154,90,.45);
-  font-weight: 700;
-  line-height: 1.35;
+  font-weight: 700; line-height: 1.35;
 }
-.votos-col-title::before,
-.votos-col-title::after{
-  content: "·";
-  color: var(--dorado);
-  margin: 0 6px;
-  font-size: .95rem;
+.votos-col-title::before, .votos-col-title::after{
+  content: "·"; color: var(--dorado);
+  margin: 0 6px; font-size: .95rem;
 }
 .votos-text{
-  font-family: var(--font-body);
-  font-size: .92rem;
-  line-height: 1.62;
-  color: var(--tinta);
-  text-align: left;
-  hyphens: auto;
-  margin-bottom: 10px;
+  font-family: var(--font-body); font-size: .92rem;
+  line-height: 1.62; color: var(--tinta);
+  text-align: left; hyphens: auto; margin-bottom: 10px;
 }
 .votos-text p{ margin-bottom: 10px; }
 .votos-intro{
-  font-family: var(--font-sub);
-  font-style: italic;
-  font-size: .86rem;
-  line-height: 1.55;
-  color: var(--tinta-suave);
-  margin-bottom: 10px;
-  text-align: left;
+  font-family: var(--font-sub); font-style: italic;
+  font-size: .86rem; line-height: 1.55;
+  color: var(--tinta-suave); margin-bottom: 10px; text-align: left;
 }
 .votos-write-area{
-  width: 100%;
-  min-height: 220px;
+  width: 100%; min-height: 220px;
   padding: 12px 14px;
   border: 1px solid rgba(185,154,90,.5);
   border-radius: 4px;
-  font-family: var(--font-body);
-  font-size: .9rem;
+  font-family: var(--font-body); font-size: .9rem;
   line-height: 1.58;
   background: rgba(255,253,245,.55);
-  color: var(--tinta);
-  resize: vertical;
-  box-sizing: border-box;
+  color: var(--tinta); resize: vertical; box-sizing: border-box;
 }
 .votos-write-area:focus{
-  outline: 1.5px solid var(--dorado);
-  outline-offset: 1px;
+  outline: 1.5px solid var(--dorado); outline-offset: 1px;
 }
 .votos-sig{
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 14px; padding-top: 12px;
   border-top: 1px solid rgba(185,154,90,.35);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: flex; flex-direction: column; align-items: center;
 }
 .votos-sig .sig-firma-slot{ height: 68px; }
-.votos-sig .sig-canvas{
-  aspect-ratio: 180/56;
-  max-width: 200px;
-}
+.votos-sig .sig-canvas{ aspect-ratio: 180/56; max-width: 200px; }
 .votos-dios{
-  margin-top: 10px;
-  padding-top: 14px;
+  margin-top: 10px; padding-top: 14px;
   border-top: 1px dashed rgba(185,154,90,.55);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  text-align: center; display: flex; flex-direction: column; align-items: center;
 }
 .votos-dios svg{
-  width: 42px; height: 42px;
-  margin-bottom: 4px;
+  width: 42px; height: 42px; margin-bottom: 4px;
   filter: drop-shadow(0 0 10px rgba(213,189,130,.6));
 }
 .votos-dios .god-tag{
-  font-family: var(--font-sub);
-  font-style: italic;
-  font-size: .62rem;
-  color: #7a6842;
-  margin-top: 4px;
+  font-family: var(--font-sub); font-style: italic;
+  font-size: .62rem; color: #7a6842; margin-top: 4px;
 }
-
-/* PANELES Y MODALES */
 .panel{
   position:fixed; inset:0; z-index:40;
   background:rgba(10,16,32,.92);
@@ -1008,7 +643,6 @@ body::before{
   font-family:var(--font-sub); color:var(--beige);
 }
 .vol-label input[type=range]{ flex:1; max-width:220px; accent-color:var(--oro); }
-
 .btn{
   padding:10px 18px;
   border-radius:8px;
@@ -1029,7 +663,6 @@ body::before{
 }
 .btn-gold:hover{ filter:brightness(1.08); }
 .btn-ghost{ border-color:rgba(185,154,90,.4); color:var(--beige); }
-
 #bottombar{
   position:fixed; left:0; right:0; bottom:0; z-index:15;
   display:flex; justify-content:space-between; gap:10px;
@@ -1056,7 +689,6 @@ body::before{
   font-size:.7rem; letter-spacing:.08em;
   text-transform:uppercase; opacity:.8;
 }
-
 .modal{
   position:fixed; inset:0; z-index:50;
   background:rgba(8,12,24,.92);
@@ -1081,7 +713,6 @@ body::before{
   margin-bottom:14px;
   font-size:1.15rem;
 }
-
 .pdf-summary{
   margin:14px 0; padding:12px;
   background:rgba(81,64,111,.1);
@@ -1093,7 +724,6 @@ body::before{
   display:flex; flex-direction:column; gap:8px; margin-top:14px;
 }
 #pdfProgress{ width:100%; height:10px; accent-color:var(--oro); }
-
 .toast{
   position:fixed; left:50%; bottom:96px;
   transform:translateX(-50%) translateY(20px);
@@ -1110,7 +740,6 @@ body::before{
   max-width:80vw; text-align:center;
 }
 .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
-
 .questionnaire, .dedication-page{
   background:
     radial-gradient(circle at 22% 8%, rgba(255,255,255,.30), transparent 45%),
@@ -1207,7 +836,6 @@ body::before{
   resize:vertical;
   box-sizing:border-box;
 }
-
 @media (max-width: 640px){
   .page{ padding:34px 22px 16px; font-size:15.5px; min-height: 880px; }
   .page-header{ margin-bottom: 16px; }
@@ -1317,13 +945,13 @@ input:focus-visible,
 
 <script>
 /* ================================================================
-   CONTRATO DEL BUEN COMER v10.1 — JS
+   CONTRATO DEL BUEN COMER v10.3 — JS
    ================================================================ */
 
 const CONTRACT_META = {
   titulo: "CONTRATO DEL BUEN COMER",
   subtitulo: "«Acuerdo especial de cuidado, cariño y buenos momentos»",
-  version: "10.1",
+  version: "10.3",
   numeroSimbolico: "N.º 001",
   jose: "José Manuel Navarrete Vazquez",
   joseFormal: "JOSÉ MANUEL NAVARRETE VAZQUEZ",
@@ -1346,14 +974,9 @@ const EXTERIOR_COVER = {
   hint: "Toca «Siguiente» para abrirlo ✦",
 };
 
-/* ================================================================
-   CATORCE PÁGINAS PRINCIPALES
-   ================================================================ */
 const MAIN_PAGES = [
 
-  /* --------------------------------------------------------------
-     P1 — PORTADA OFICIAL
-     -------------------------------------------------------------- */
+  /* P1 */
   {
     id: "p1", number: 1, type: "portada-oficial",
     title: "CONTRATO DEL BUEN COMER",
@@ -1388,9 +1011,7 @@ const MAIN_PAGES = [
     seal: true
   },
 
-  /* --------------------------------------------------------------
-     P2 — DEDICATORIA INICIAL (muy romántica, íntima)
-     -------------------------------------------------------------- */
+  /* P2 */
   {
     id: "p2", number: 2,
     title: "Para ti, mi vida",
@@ -1444,95 +1065,63 @@ const MAIN_PAGES = [
     }]
   },
 
-  /* --------------------------------------------------------------
-     P3 — EXPOSICIÓN DE MOTIVOS
-     -------------------------------------------------------------- */
+  /* P3 */
   {
     id: "p3", number: 3,
     title: "De dónde nació este pequeño acuerdo",
     subtitle: "La conversación que lo hizo posible",
     body: [
-      {
-        heading: "1. La tarde en que me contaste algo",
-        html: `
-          <p>Era una tarde sin importancia. Estábamos hablando de
-          cualquier cosa —de esas conversaciones que no se planean y que
-          terminan siendo las más honestas— cuando me dijiste que ya
-          ocupabas desayunar bien. Después añadiste, sin drama, que
-          sentías que era algo fácil y que no lo estabas haciendo.</p>
-          <em class="quote">«Ya ocupo desayunar bien».</em>
-          <em class="quote">«Siento que es algo fácil y no lo hago, ocupo ya cuidarme».</em>
-          <p>Lo dijiste como se dicen las cosas verdaderas: sin adornos,
-          con esa mezcla de lucidez y cansancio que a veces tenemos
-          cuando hablamos de nosotras mismas. Y mi corazón, que a veces
-          es más rápido que yo, ya estaba tomando notas.</p>
-        `
-      },
-      {
-        heading: "2. Lo que guardé",
-        html: `
-          <p>No me apresuré a responderte. No te dije lo que tenías que
-          hacer. Me quedé con la frase, la guardé como se guarda una
-          piedra pequeña en el bolsillo: sin motivo aparente, sin saber
-          todavía para qué. Días después, la piedra seguía ahí. Entonces
-          entendí que no quería devolverte un consejo; quería devolverte
-          atención. Y que, de tanto prestarte atención, me había
-          enamorado sin darme cuenta, mi vida.</p>
-        `
-      },
-      {
-        heading: "3. Las comidas a las dos y a las siete",
-        html: `
-          <p>Hay algo en tus horarios que me parece encantador. Una
-          comida alrededor de las dos de la tarde, otra entre las seis y
-          las ocho. A veces bromeo con que parecen dos comidas con nombre
-          de una sola. Me gusta esa irregularidad tuya, la manera en que
-          has hecho de tus días un ritmo propio. No lo menciono para
-          corregirlo. Lo menciono porque me gusta saber cómo vives, mi
-          niña bonita. Me gusta conocer hasta esas costumbres tuyas que
-          probablemente nadie más ha notado.</p>
-        `
-      },
-      {
-        heading: "4. Lo que este libro quiere ser",
-        html: `
-          <p>Quiere ser un lugar donde lo dicho tenga dónde quedarse.
-          Nada más. No pretende ordenar tus comidas ni medir tus días.
-          No pretende pedirte cuentas. Pretende guardar un momento en que
-          me hablaste de ti. Y pretende, además, decirte que ese momento
-          fue uno de los más bonitos de mi semana, aunque tal vez tú ni
-          cuenta te diste.</p>
-        `
-      },
-      {
-        heading: "5. Lo que este libro nunca será",
-        html: `
-          <p>No es un contrato que obligue. No es una dieta. No es una
-          vigilancia disfrazada. No es un examen. No es una promesa que
-          tú debas cumplir. Si algún día quisieras cerrar estas páginas
-          para siempre, podrías hacerlo sin explicación y sin sentir que
-          me debes algo. Y aun así, mi amor, seguiría queriéndote igual.</p>
-        `
-      },
-      {
-        heading: null,
-        html: `
-          <div class="seal-wrap">
-            <span class="seal-inline">ORIGEN DE ESTE ACUERDO</span>
-          </div>
-          <em class="quote">
-            Las cosas más bonitas no siempre empiezan con grandes
-            acontecimientos. Algunas empiezan con una frase sencilla
-            que alguien recuerda porque le importa quién la dijo.
-          </em>
-        `
-      }
+      { heading: "1. La tarde en que me contaste algo", html: `
+        <p>Era una tarde sin importancia. Estábamos hablando de
+        cualquier cosa —de esas conversaciones que no se planean y que
+        terminan siendo las más honestas— cuando me dijiste que ya
+        ocupabas desayunar bien. Después añadiste, sin drama, que
+        sentías que era algo fácil y que no lo estabas haciendo.</p>
+        <em class="quote">«Ya ocupo desayunar bien».</em>
+        <em class="quote">«Siento que es algo fácil y no lo hago, ocupo ya cuidarme».</em>
+        <p>Lo dijiste como se dicen las cosas verdaderas: sin adornos,
+        con esa mezcla de lucidez y cansancio que a veces tenemos
+        cuando hablamos de nosotras mismas. Y mi corazón, que a veces
+        es más rápido que yo, ya estaba tomando notas.</p>` },
+      { heading: "2. Lo que guardé", html: `
+        <p>No me apresuré a responderte. No te dije lo que tenías que
+        hacer. Me quedé con la frase, la guardé como se guarda una
+        piedra pequeña en el bolsillo: sin motivo aparente, sin saber
+        todavía para qué. Días después, la piedra seguía ahí. Entonces
+        entendí que no quería devolverte un consejo; quería devolverte
+        atención. Y que, de tanto prestarte atención, me había
+        enamorado sin darme cuenta, mi vida.</p>` },
+      { heading: "3. Las comidas a las dos y a las siete", html: `
+        <p>Hay algo en tus horarios que me parece encantador. Una
+        comida alrededor de las dos de la tarde, otra entre las seis y
+        las ocho. A veces bromeo con que parecen dos comidas con nombre
+        de una sola. Me gusta esa irregularidad tuya, la manera en que
+        has hecho de tus días un ritmo propio. No lo menciono para
+        corregirlo. Lo menciono porque me gusta saber cómo vives, mi
+        niña bonita. Me gusta conocer hasta esas costumbres tuyas que
+        probablemente nadie más ha notado.</p>` },
+      { heading: "4. Lo que este libro quiere ser", html: `
+        <p>Quiere ser un lugar donde lo dicho tenga dónde quedarse.
+        Nada más. No pretende ordenar tus comidas ni medir tus días.
+        No pretende pedirte cuentas. Pretende guardar un momento en que
+        me hablaste de ti. Y pretende, además, decirte que ese momento
+        fue uno de los más bonitos de mi semana, aunque tal vez tú ni
+        cuenta te diste.</p>` },
+      { heading: "5. Lo que este libro nunca será", html: `
+        <p>No es un contrato que obligue. No es una dieta. No es una
+        vigilancia disfrazada. No es un examen. No es una promesa que
+        tú debas cumplir. Si algún día quisieras cerrar estas páginas
+        para siempre, podrías hacerlo sin explicación y sin sentir que
+        me debes algo. Y aun así, mi amor, seguiría queriéndote igual.</p>` },
+      { heading: null, html: `
+        <div class="seal-wrap"><span class="seal-inline">ORIGEN DE ESTE ACUERDO</span></div>
+        <em class="quote">Las cosas más bonitas no siempre empiezan con grandes
+        acontecimientos. Algunas empiezan con una frase sencilla
+        que alguien recuerda porque le importa quién la dijo.</em>` }
     ]
   },
 
-  /* --------------------------------------------------------------
-     P4 — DICCIONARIO
-     -------------------------------------------------------------- */
+  /* P4 — DICCIONARIO */
   {
     id: "p4", number: 4,
     title: "Diccionario oficial de nuestras pequeñas costumbres",
@@ -1559,14 +1148,18 @@ const MAIN_PAGES = [
       { heading: "Despertar", html: `<p>Primer momento del día en que se puede ser uno mismo sin testigos. Merece una manta, un café y algo de paciencia. Y merece que alguien te mire con cariño antes de decir «buenos días».</p>` },
       { heading: "Mi koala", html: `<p>Forma de referirse a alguien que, cuando abraza, no suelta. Categoría afectiva de uso reservado. Yo soy tu koala, mi amor, y no pienso soltarte.</p>` },
       { heading: "Mi luna", html: `<p>Forma de llamarte cuando estás lejos, cuando estás cerca, cuando estás dormida y cuando estás despierta. En resumen: siempre.</p>` },
-      { heading: "CODcito", html: `<p>Partida nocturna que empieza como juego y termina como excusa para seguir hablando contigo hasta que se nos cierran los ojos.</p>` },
-      { heading: "Chivo", html: `<p>Regalo que se da a los padres de la novia cuando se pide la mano. Algo así como decir «gracias por criarla». Y en mi caso, «gracias por dejarme quererla».</p>` }
+      { heading: "CODcito", html: `<p>Partida nocturna que empieza como juego y termina como excusa para seguir hablando contigo hasta que se nos cierran los ojos. Modalidad oficial del noviazgo moderno.</p>` },
+      { heading: "Chivo", html: `<p>Regalo que se da a los padres de la novia cuando se pide la mano. Algo así como decir «gracias por criarla». Y en mi caso, «gracias por dejarme quererla». Se acepta en efectivo, en especie o en forma de promesa de buen comportamiento.</p>` },
+      { heading: "Amarre", html: `<p>Trabajo de brujería tradicional que se hace para que dos personas se quieran mucho. Se realiza con velas, hierbas y toda la fe del mundo. El resultado puede variar, pero el chiste está garantizado. Se recomienda acompañar con agua de calzón para potenciar el efecto.</p>` },
+      { heading: "Agua de calzón", html: `<p>Poderoso brebaje de la tradición popular que, según las abuelas, garantiza que el ser amado no se vaya nunca. Se prepara en secreto, se aplica con disimulo. Nosotros no lo hemos usado (que tú sepas), pero si algún día me ves raro, ya sabes por qué.</p>` },
+      { heading: "Boda", html: `<p>Evento social en el que dos personas se prometen cosas bonitas delante de testigos. Puede incluir chivo, baile, pastel y discursos que hacen llorar. En nuestro caso, incluirá probablemente una referencia al CODcito y a la pijama de Coca-Cola.</p>` },
+      { heading: "Mi futura esposa", html: `<p>Denominación cariñosa de uso progresivo. No obliga a nada, no apresura a nada, pero se dice con una sonrisa que ya sabe lo que quiere. Se estrena con cautela y se repite cada vez con más ganas.</p>` },
+      { heading: "Casa", html: `<p>Lugar donde se supone que uno vive. En mi imaginación tiene libros en las mesas, tazas en el fregadero, y a ti ocupando el 80% de la cama. Si algún día existe, será por nosotros dos.</p>` },
+      { heading: "Pijama de Coca-Cola", html: `<p>Prenda de vestir que, según testigos presenciales, tiene propiedades inexplicables: convierte una noche ordinaria en un acontecimiento visual destacado. El portador no es responsable de los efectos secundarios.</p>` }
     ]
   },
 
-  /* --------------------------------------------------------------
-     P5 — OBJETIVOS (más íntimo)
-     -------------------------------------------------------------- */
+  /* P5 */
   {
     id: "p5", number: 5,
     title: "Lo que queremos construir con este pequeño acuerdo",
@@ -1582,85 +1175,65 @@ const MAIN_PAGES = [
     ]
   },
 
-  /* --------------------------------------------------------------
-     P6 — COMPROMISOS VOLUNTARIOS (más afectuoso)
-     -------------------------------------------------------------- */
+  /* P6 */
   {
     id: "p6", number: 6,
     title: "Lo que cada uno aporta a este pequeño universo",
     subtitle: "Sobre la reciprocidad",
     body: [
-      {
-        heading: "Lo que tú decides",
-        html: `
-          <p>Sobre tu mesa, tu ritmo, tus gustos, tu manera de organizar
-          los días. Puedes probar cosas nuevas y volver a lo de siempre
-          en la misma semana. Puedes proponer ideas y retirarlas al día
-          siguiente. Puedes cambiar de opinión tantas veces como quieras,
-          sin que eso se convierta en tema de conversación. La libertad
-          no es una concesión: es lo que hace que cualquier cosa
-          compartida valga la pena. Y yo te quiero libre, mi amor, no
-          quiero una versión tuya domesticada.</p>
-          <ul>
-            <li>Elegir tus comidas y tus horarios.</li>
-            <li>Proponer recetas o retirar propuestas.</li>
-            <li>Compartir ideas o guardarlas para ti.</li>
-            <li>Cambiar de preferencias sin explicación.</li>
-            <li>Expresar desacuerdos sin que se vuelvan conflicto.</li>
-            <li>Decidir qué quieres compartir y qué no.</li>
-            <li>Participar cuando te apetezca, y solo entonces.</li>
-            <li>Conservar tu privacidad sin que se lea como distancia.</li>
-          </ul>
-        `
-      },
-      {
-        heading: "Lo que yo ofrezco",
-        html: `
-          <p>Escucha, sin apuro. Curiosidad por saber qué te gusta sin
-          necesidad de que sea lo mismo que me gusta a mí. Paciencia para
-          los días en que las cosas no salen. Consideración hacia los
-          días en que no quieres hablar. Y una disposición genuina a no
-          convertir nada de esto en una carga para ti. Quiero ser tu
-          refugio, mi luna, no tu tarea pendiente.</p>
-          <ul>
-            <li>Escuchar sin preparar la respuesta mientras hablas.</li>
-            <li>Compartir ideas sin convertirlas en consejo.</li>
-            <li>Tener paciencia con los tiempos que no son los míos.</li>
-            <li>No juzgar, ni vigilar, ni pedir cuentas.</li>
-            <li>No exigir fotos ni reportes de lo que comes.</li>
-            <li>No imponer horarios ni maneras.</li>
-            <li>Respetar los días difíciles sin intentar arreglarlos.</li>
-            <li>Acompañar cuando lo pidas, y apartarme cuando pidas espacio.</li>
-            <li>Darte besos en la frente cuando te vaya a dormir.</li>
-            <li>Darte abrazos cuando el día te haya tratado mal.</li>
-            <li>Hacerte reír aunque sea a la fuerza, pero con cariño.</li>
-            <li>Recordar tus antojos, tus manías y tus preferencias.</li>
-            <li>Contarte lo que pienso, aunque sea pequeño o tonto.</li>
-            <li>Seguir conquistándote, mi amor, como el primer día.</li>
-          </ul>
-          <p>No te prometo ser perfecto. Me comprometo a intentarlo con
-          atención. Y a seguir intentándolo, aunque me equivoque, hasta
-          que me salga bien.</p>
-        `
-      },
-      {
-        heading: null,
-        html: `
-          <em class="quote">
-            Mi compromiso no es decirte qué hacer. Es acompañarte si
-            quieres que esté cerca — y no irme nunca, si puedo evitarlo.
-          </em>
-          <div class="seal-wrap">
-            <span class="seal-inline">ACOMPAÑAR, NUNCA IMPONER</span>
-          </div>
-        `
-      }
+      { heading: "Lo que tú decides", html: `
+        <p>Sobre tu mesa, tu ritmo, tus gustos, tu manera de organizar
+        los días. Puedes probar cosas nuevas y volver a lo de siempre
+        en la misma semana. Puedes proponer ideas y retirarlas al día
+        siguiente. Puedes cambiar de opinión tantas veces como quieras,
+        sin que eso se convierta en tema de conversación. La libertad
+        no es una concesión: es lo que hace que cualquier cosa
+        compartida valga la pena. Y yo te quiero libre, mi amor, no
+        quiero una versión tuya domesticada.</p>
+        <ul>
+          <li>Elegir tus comidas y tus horarios.</li>
+          <li>Proponer recetas o retirar propuestas.</li>
+          <li>Compartir ideas o guardarlas para ti.</li>
+          <li>Cambiar de preferencias sin explicación.</li>
+          <li>Expresar desacuerdos sin que se vuelvan conflicto.</li>
+          <li>Decidir qué quieres compartir y qué no.</li>
+          <li>Participar cuando te apetezca, y solo entonces.</li>
+          <li>Conservar tu privacidad sin que se lea como distancia.</li>
+        </ul>` },
+      { heading: "Lo que yo ofrezco", html: `
+        <p>Escucha, sin apuro. Curiosidad por saber qué te gusta sin
+        necesidad de que sea lo mismo que me gusta a mí. Paciencia para
+        los días en que las cosas no salen. Consideración hacia los
+        días en que no quieres hablar. Y una disposición genuina a no
+        convertir nada de esto en una carga para ti. Quiero ser tu
+        refugio, mi luna, no tu tarea pendiente.</p>
+        <ul>
+          <li>Escuchar sin preparar la respuesta mientras hablas.</li>
+          <li>Compartir ideas sin convertirlas en consejo.</li>
+          <li>Tener paciencia con los tiempos que no son los míos.</li>
+          <li>No juzgar, ni vigilar, ni pedir cuentas.</li>
+          <li>No exigir fotos ni reportes de lo que comes.</li>
+          <li>No imponer horarios ni maneras.</li>
+          <li>Respetar los días difíciles sin intentar arreglarlos.</li>
+          <li>Acompañar cuando lo pidas, y apartarme cuando pidas espacio.</li>
+          <li>Darte besos en la frente cuando te vaya a dormir.</li>
+          <li>Darte abrazos cuando el día te haya tratado mal.</li>
+          <li>Hacerte reír aunque sea a la fuerza, pero con cariño.</li>
+          <li>Recordar tus antojos, tus manías y tus preferencias.</li>
+          <li>Contarte lo que pienso, aunque sea pequeño o tonto.</li>
+          <li>Seguir conquistándote, mi amor, como el primer día.</li>
+        </ul>
+        <p>No te prometo ser perfecto. Me comprometo a intentarlo con
+        atención. Y a seguir intentándolo, aunque me equivoque, hasta
+        que me salga bien.</p>` },
+      { heading: null, html: `
+        <em class="quote">Mi compromiso no es decirte qué hacer. Es acompañarte si
+        quieres que esté cerca — y no irme nunca, si puedo evitarlo.</em>
+        <div class="seal-wrap"><span class="seal-inline">ACOMPAÑAR, NUNCA IMPONER</span></div>` }
     ]
   },
 
-  /* --------------------------------------------------------------
-     P7 — CLÁUSULAS (más romántico)
-     -------------------------------------------------------------- */
+  /* P7 */
   {
     id: "p7", number: 7,
     title: "Las reglas que hacen bonito este acuerdo",
@@ -1680,9 +1253,7 @@ const MAIN_PAGES = [
     ]
   },
 
-  /* --------------------------------------------------------------
-     P8 — DERECHOS (dignidad + amor)
-     -------------------------------------------------------------- */
+  /* P8 */
   {
     id: "p8", number: 8,
     title: "Los derechos de mi niña",
@@ -1715,463 +1286,376 @@ const MAIN_PAGES = [
           <li>Derecho a que te mire como si fueras lo mejor que me ha pasado.</li>
           <li>Derecho a que te lo diga también, con palabras.</li>
         </ul>
-        <em class="quote">
-          Si alguna vez olvido alguno de estos derechos, recuérdamelo.
-          Este documento también sirve para eso. Y si no me doy cuenta
-          ni aunque me lo recuerdes, dame un zape, mi amor, que yo
-          aprendo.
-        </em>
-        <div class="seal-wrap">
-          <span class="seal-inline">LIBERTAD, RESPETO Y CARIÑO</span>
-        </div>
+        <em class="quote">Si alguna vez olvido alguno de estos derechos, recuérdamelo.
+        Este documento también sirve para eso. Y si no me doy cuenta
+        ni aunque me lo recuerdes, dame un zape, mi amor, que yo aprendo.</em>
+        <div class="seal-wrap"><span class="seal-inline">LIBERTAD, RESPETO Y CARIÑO</span></div>
       `
     }]
   },
 
-  /* --------------------------------------------------------------
-     P9 — ACTA SOLEMNE DE PRE-CASAMIENTO (nuevo, multi-parte)
-     -------------------------------------------------------------- */
+  /* P9 — ACTA SOLEMNE DE PRE-CASAMIENTO */
   {
     id: "p9", number: 9, type: "acta",
     title: "ACTA SOLEMNE DE PRE-CASAMIENTO",
-    subtitle: "Contrato de amor, besuqueo perpetuo, deseo conyugal, convivencia futura y demás disposiciones de dudosa seriedad",
+    subtitle: "Contrato de amor, besuqueo perpetuo, convivencia futura y demás disposiciones de dudosa seriedad",
     body: [
-      {
-        heading: "PREÁMBULO. DE LA COMPARECENCIA DE LOS INTERESADOS",
-        html: `
-          <p><em>EXPEDIENTE N.º 001 · ASUNTO: Camila Oropeza López ·
-          COMPARECIENTE: José Manuel Navarrete Vazquez ·
-          JURISDICCIÓN: La República Independiente de Nuestro Cariño.</em></p>
-          <p>En pleno uso de mis facultades mentales —aunque
-          considerablemente afectadas por el enamoramiento— comparezco
-          yo, <strong>José Manuel Navarrete Vazquez</strong>, en calidad
-          de FUTURO ESPOSO, BESUCÓN OFICIAL, PROMETIDO EN POTENCIA y
-          principal responsable de mis propios desvaríos románticos.</p>
-          <p>Y reconozco como parte fundamental de este instrumento a
-          <strong>Camila Oropeza López</strong>, en adelante denominada
-          LA FUTURA ESPOSA, PROPIETARIA DE UNA PARTE CONSIDERABLE DE MI
-          CORAZÓN, AUTORIDAD SUPREMA DE LA CAMA y principal sospechosa
-          de haberme dejado completamente enamorado.</p>
-          <p>El presente documento tiene carácter romántico, humorístico
-          y voluntario. No constituye obligación de aceptar un matrimonio
-          ni sustituye la libertad de cualquiera de sus participantes.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO PRIMERO. DE LA ENTREGA INDEFINIDA DE BESOS Y OTRAS MANIFESTACIONES DE AMOR",
-        html: `
-          <p>El compareciente se compromete a no escatimar besos,
-          abrazos, caricias, apapachos y demás manifestaciones de afecto.</p>
-          <p>Se establece que:</p>
-          <ol style="list-style-type: upper-roman; margin-left: 24px;">
-            <li>Los besos podrán aparecer en cualquier momento razonable,
-            sin necesidad de convocatoria oficial.</li>
-            <li>Se reconoce el derecho de la futura esposa a recibir besos
-            en la frente, mejillas, nariz, cuello y demás lugares donde
-            sean bienvenidos.</li>
-            <li>El compareciente procurará seguir enamorándola incluso
-            cuando ya no exista novedad alguna en la relación.</li>
-            <li>Se prohíbe sustituir los besos por simples saludos
-            administrativos como «buenos días, ¿ya desayunaste?».</li>
-            <li>Se declara que el cariño no deberá convertirse en una
-            actividad de temporada.</li>
-          </ol>
-          <p><strong>Resolución:</strong> La conquista no termina con el
-          matrimonio. Únicamente cambia de domicilio.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO SEGUNDO. DEL HONROSO CARGO DE MEJOR AMIGO, AMANTE Y CONFIDENTE",
-        html: `
-          <p>El compareciente manifiesta su intención de ser, además de
-          esposo, su mejor amigo, amante, confidente, compañero de
-          aventuras y cómplice de las tonterías que la vida permita.</p>
-          <p>Se compromete a:</p>
-          <ol style="list-style-type: upper-roman; margin-left: 24px;">
-            <li>Escucharte incluso cuando no sepas exactamente cómo
-            explicar lo que sientes.</li>
-            <li>Celebrar tus logros, acompañarte en tus días difíciles y
-            no hacerte sentir sola cuando necesites compañía.</li>
-            <li>Compartir contigo conversaciones profundas y
-            conversaciones absolutamente absurdas.</li>
-            <li>Ser alguien con quien puedas reírte, descansar, hablar de
-            tus preocupaciones y sentirte en confianza.</li>
-            <li>No olvidar que antes de ser esposos, queremos seguir
-            siendo dos personas que disfrutan genuinamente de estar
-            juntas.</li>
-          </ol>
-        `
-      },
-      {
-        heading: "ARTÍCULO TERCERO. DE LA SOBERANÍA TERRITORIAL DE LA CAMA MATRIMONIAL",
-        html: `
-          <p>Se reconoce formalmente que Camila Oropeza López posee una
-          capacidad extraordinaria para ocupar prácticamente la totalidad
-          de una cama, aun cuando esta haya sido diseñada para dos
-          personas.</p>
-          <p>Por tanto:</p>
-          <ol style="list-style-type: upper-roman; margin-left: 24px;">
-            <li>Podrá apropiarse de una proporción territorial superior al
-            cincuenta por ciento del colchón.</li>
-            <li>Podrá retirar involuntariamente las cobijas del
-            compareciente.</li>
-            <li>Podrá atravesarse diagonalmente, extender extremidades y
-            ejecutar movimientos de expansión territorial durante el
-            sueño.</li>
-            <li>El compareciente podrá terminar durmiendo en la orilla,
-            con una fracción de almohada y cuestionamientos
-            existenciales.</li>
-            <li>Si ella pregunta por qué está durmiendo tan pegado a la
-            orilla, el compareciente podrá responder: «Estoy respetando
-            tu soberanía territorial, mi amor».</li>
-          </ol>
-          <p><strong>Disposición final:</strong> Aunque el compareciente
-          pierda la guerra de las cobijas, considera que dormir a tu lado
-          será una de sus victorias favoritas.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO CUARTO. DE LA BELLEZA EN SUS DIVERSAS PRESENTACIONES Y DEL ASEO DE CARÁCTER NO EXCLUYENTE",
-        html: `
-          <p>Se declara que la futura esposa no tendrá que estar
-          arreglada, maquillada, perfumada ni preparada para merecer
-          besos y cariño.</p>
-          <p>El compareciente reconoce como igualmente encantadoras las
-          siguientes presentaciones:</p>
-          <ul>
-            <li>Camila recién despierta, con el cabello en estado de
-            emergencia.</li>
-            <li>Camila despeinada, somnolienta y con cara de pocos
-            amigos.</li>
-            <li>Camila en pijama, cobijada y sin intención alguna de
-            colaborar con la productividad mundial.</li>
-            <li>Camila en sus días de flojera.</li>
-            <li>Camila enojona, haciendo pucheros o mirando como si
-            estuviera considerando despedir al compareciente de su propia
-            vida.</li>
-            <li>Camila sin arreglarse y sin ninguna intención de
-            hacerlo.</li>
-          </ul>
-          <p>Se establece que el amor no está condicionado a una rutina
-          de belleza ni a la disponibilidad de una ducha.</p>
-          <p><strong>Aclaración:</strong> Lo anterior no exime al
-          compareciente de bañarse, perfumarse y procurar no convertirse
-          en una amenaza biológica para la convivencia.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO QUINTO. DE LA PIJAMA DE COCA-COLA Y SU INEXPLICABLE PODER DE SEDUCCIÓN",
-        html: `
-          <p>Se incorpora al presente expediente una prueba documental de
-          importancia extraordinaria: LA PIJAMA DE COCA-COLA.</p>
-          <p>El compareciente manifiesta que dicha prenda posee
-          propiedades inexplicables, capaces de transformar una noche
-          ordinaria en un acontecimiento de considerable impacto romántico
-          y visual.</p>
-          <p>Se hace constar que:</p>
-          <ol style="list-style-type: upper-roman; margin-left: 24px;">
-            <li>Camila podrá afirmar que simplemente se puso una pijama.</li>
-            <li>José Manuel podrá responder que se ve bien sexy, buenota y
-            sumamente seductora.</li>
-            <li>El compareciente podrá declarar que dicha pijama lo excita
-            muchísimo y que su concentración ha quedado oficialmente
-            comprometida.</li>
-            <li>La futura esposa no podrá sorprenderse de que el suscrito
-            se quede mirándola con una sonrisa de absoluto descaro.</li>
-            <li>Se reconoce que la pijama no tiene la culpa de nada; el
-            problema es la imaginación y el enamoramiento del
-            compareciente.</li>
-          </ol>
-          <p><strong>Dictamen:</strong> El hombre que solamente quería
-          dormir terminó enamorándose todavía más de una pijama de
-          Coca-Cola.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO SEXTO. DE LAS OPERACIONES DE BESUQUEO Y OTROS PROCEDIMIENTOS GASTRONÓMICAMENTE CUESTIONABLES",
-        html: `
-          <p>El compareciente declara su intención de besar a la futura
-          esposa con una frecuencia considerablemente superior a la
-          recomendada por cualquier autoridad de productividad.</p>
-          <p>Se incorpora la siguiente declaración:</p>
-          <em class="quote">
-            «Te voy a besar toda, mi amor, y si hace falta te echo limón
-            para que sepas más rica».
-          </em>
-          <p>Se aclara que dicha expresión constituye una broma romántica
-          y no una disposición gastronómica real. Queda prohibido aplicar
-          condimentos sin autorización expresa de la interesada.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO SÉPTIMO. DE LA INAGOTABLE DISPOSICIÓN DEL COMPARECIENTE PARA BESUQUEAR, DESNUDAR, DESEAR Y HACER SUYA A LA FUTURA ESPOSA",
-        html: `
-          <p>Yo, José Manuel Navarrete Vazquez, comparezco para declarar,
-          bajo protesta de decir verdad y sin posibilidad de retractación
-          por vergüenza posterior, que jamás me cansaré de besarte,
-          lamerte, besuquearte, acariciarte, abrazarte, desnudarte,
-          cogerte, penetrarte y hacerte mía, siempre que ambos así lo
-          queramos.</p>
-          <p>En virtud de lo anterior, prometo:</p>
-          <ol style="list-style-type: upper-roman; margin-left: 24px;">
-            <li>Besarte la carita, la frente, las mejillas, el cuello y
-            todos aquellos rinconcitos donde me permitas dejar mis besos.</li>
-            <li>Besuquearte hasta el último lunar de tu cuerpo, incluidos
-            aquellos que todavía no haya descubierto.</li>
-            <li>Llevar un registro minucioso de tus lunares, contarlos uno
-            por uno y, al llegar al último, fingir que perdí la cuenta
-            para tener que comenzar desde cero y volver a besarte
-            completa.</li>
-            <li>Interrumpir cualquier conteo por motivos de fuerza mayor,
-            especialmente cuando el compareciente considere que un lunar
-            merece una segunda, tercera o decimoquinta inspección mediante
-            besos.</li>
-            <li>Acariciarte, abrazarte y recorrer tu cuerpo con ternura,
-            admiración y todo el deseo que me inspiras.</li>
-            <li>Desnudarte lentamente, cuando ambos lo deseemos, y hacerte
-            sentir lo hermosa, deseada y amada que eres para mí.</li>
-            <li>Cogerte, penetrarte y hacerte mía en nuestros momentos de
-            intimidad, con pasión, confianza, complicidad y consentimiento
-            mutuo.</li>
-            <li>No limitarme a decirte que estás hermosa, sino
-            demostrártelo con besos, caricias, palabras y atenciones.</li>
-            <li>No permitir que los años, la rutina o la antigüedad del
-            matrimonio conviertan al compareciente en un señor que
-            únicamente pregunta qué habrá de cenar y dónde dejaron las
-            llaves.</li>
-          </ol>
-          <p><strong>PÁRRAFO EXTRAORDINARIO:</strong> Las ganas de besar,
-          acariciar, desnudar, abrazar y disfrutar de la intimidad con la
-          futura esposa no estarán sujetas a caducidad contractual. No
-          obstante, cada acto requerirá siempre la voluntad y el deseo de
-          ambos comparecientes.</p>
-          <p><strong>RESOLUCIÓN:</strong> José Manuel Navarrete Vazquez
-          queda formalmente declarado culpable de estar perdidamente
-          enamorado, considerablemente atraído y científicamente incapaz
-          de llevar correctamente la cuenta de los lunares de Camila
-          Oropeza López.</p>
-          <p>No se admiten reclamaciones por exceso de besos, pérdida de
-          la cuenta ni reinicio injustificado del procedimiento.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO OCTAVO. DE LOS ANTOJOS, CAPRICHOS Y NECESIDADES DE NATURALEZA INDETERMINADA",
-        html: `
-          <p>Se reconoce que la futura esposa podrá experimentar hambre
-          sin tener conocimiento exacto de lo que desea consumir.</p>
-          <p>En tales circunstancias:</p>
-          <ol style="list-style-type: upper-roman; margin-left: 24px;">
-            <li>Podrá declarar que tiene hambre.</li>
-            <li>Podrá afirmar que no sabe qué quiere.</li>
-            <li>El compareciente deberá presentar alternativas
-            razonables.</li>
-            <li>La futura esposa podrá rechazar las primeras tres
-            opciones.</li>
-            <li>Podrá finalmente elegir la primera opción presentada.</li>
-            <li>El compareciente deberá aceptar que el procedimiento
-            carece de lógica convencional.</li>
-          </ol>
-          <p><strong>Disposición:</strong> El amor también consiste en
-          participar voluntariamente en investigaciones gastronómicas sin
-          resultados previsibles.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO NOVENO. DEL DERECHO A ENOJARSE, HACER PESTES Y SER CONSENTIDA",
-        html: `
-          <p>Se reconoce el derecho de Camila a tener días malos,
-          enojarse, expresar desacuerdos, hacer pucheros y manifestar sus
-          emociones.</p>
-          <p>El compareciente se compromete a:</p>
-          <ol style="list-style-type: upper-roman; margin-left: 24px;">
-            <li>No minimizar lo que sientas.</li>
-            <li>Escucharte antes de intentar solucionar todo.</li>
-            <li>Reconocer cuando se haya equivocado y pedir disculpas
-            sinceras.</li>
-            <li>Intentar hacerte reír cuando sea oportuno y no cuando
-            necesites que simplemente te escuchen.</li>
-            <li>No utilizar el cariño como premio ni retirarlo como
-            castigo.</li>
-          </ol>
-          <p><strong>Aclaración:</strong> Que el compareciente encuentre
-          adorable tu faceta enojona no significa que vaya a ignorar tus
-          sentimientos.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO DÉCIMO. DE LA PÉRDIDA VOLUNTARIA DE DIGNIDAD ANTE LA FUTURA ESPOSA",
-        html: `
-          <p>El compareciente acepta que su conducta podrá verse afectada
-          por las siguientes circunstancias:</p>
-          <ul>
-            <li>Sonreír como menso al recibir un mensaje tuyo.</li>
-            <li>Revisar el teléfono a los siete segundos de haberlo
-            dejado.</li>
-            <li>Recordar conversaciones y volver a sonreír sin motivo
-            aparente.</li>
-            <li>Querer contarte absolutamente cualquier cosa.</li>
-            <li>Perder discusiones ante una mirada tuya.</li>
-            <li>Quedarse escuchándote aunque la conversación haya
-            comenzado con un tema completamente diferente.</li>
-            <li>Extrañarte incluso después de haber hablado contigo.</li>
-          </ul>
-          <p><strong>Dictamen:</strong> No existe reparación económica por
-          los daños ocasionados a la dignidad del compareciente. Este
-          acepta voluntariamente las consecuencias.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO UNDÉCIMO. DE LA PROHIBICIÓN DE DEJAR DE COQUETEAR",
-        html: `
-          <p>Se establece que el compareciente no podrá convertirse en ese
-          esposo que únicamente habla de recibos, pendientes, compras y
-          mantenimiento del refrigerador.</p>
-          <p>Se compromete a seguir coqueteándote en la cocina, en la
-          sala, durante los viajes, en los días ordinarios y en cualquier
-          circunstancia donde todavía sea posible robarte una sonrisa.</p>
-          <p>La conquista no prescribe. La coquetería no caduca. Y el
-          compareciente no contempla solicitar jubilación de sus funciones
-          de enamorado.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO DUODÉCIMO. DE LOS PRIVILEGIOS DE LA FUTURA ESPOSA",
-        html: `
-          <p>Se reconocen a Camila los siguientes privilegios:</p>
-          <ol style="list-style-type: upper-roman; margin-left: 24px;">
-            <li>Robarse las cobijas.</li>
-            <li>Solicitar besos y abrazos.</li>
-            <li>Cambiar de opinión.</li>
-            <li>Tener antojos de naturaleza desconocida.</li>
-            <li>Tener días malos sin necesidad de fingir alegría.</li>
-            <li>Recibir cariño sin tener que ganárselo.</li>
-            <li>Rechazar cualquier beso, caricia o acercamiento cuando no
-            lo desee, sin reclamos ni represalias.</li>
-            <li>Ser escuchada, respetada y tomada en cuenta.</li>
-            <li>Proponer nuevas reglas para la convivencia.</li>
-            <li>Seguir siendo ella misma, sin tener que convertirse en
-            alguien distinto para encajar en la vida del compareciente.</li>
-          </ol>
-        `
-      },
-      {
-        heading: "ARTÍCULO DECIMOTERCERO. DE LAS DISPOSICIONES QUE LA FUTURA ESPOSA TENGA A BIEN IMPONER",
-        html: `
-          <p>Se abre formalmente el presente apartado para que Camila
-          Oropeza López pueda incorporar sus propias cláusulas,
-          condiciones, exigencias, propuestas, derechos, obligaciones,
-          excepciones y sanciones de carácter romántico, doméstico,
-          alimenticio, sentimental o de cualquier naturaleza que considere
-          pertinente.</p>
-          <p>Se reconoce que la futura esposa tendrá plena libertad para
-          añadir artículos completamente nuevos, modificar las
-          disposiciones que considere injustas o insuficientes, rechazar
-          cualquier cláusula que no le agrade, establecer sus propias
-          condiciones, proponer sanciones para el compareciente, añadir
-          bromas, ocurrencias y declaraciones, o solicitar que se
-          incorporen compromisos que considere importantes.</p>
-        `
-      },
-      {
-        heading: null,
-        html: `
-          <div style="margin: 14px 0; padding: 12px; background: rgba(213,189,130,.08); border: 1px dashed rgba(185,154,90,.5); border-radius: 4px;">
-            <div style="font-family: var(--font-title); font-size: .78rem; color: #3a2c14; letter-spacing: .1em; text-transform: uppercase; text-align: center; margin-bottom: 12px; font-weight: 700;">
-              Espacio reservado para Camila
-            </div>
-            <div class="acta-cami-field">
-              <label class="acta-cami-label" for="clause1">Primera cláusula propuesta por Camila:</label>
-              <textarea class="acta-cami-input" id="clause1" data-clause="primera" placeholder="Escribe aquí tu primera cláusula..."></textarea>
-            </div>
-            <div class="acta-cami-field">
-              <label class="acta-cami-label" for="clause2">Segunda cláusula propuesta por Camila:</label>
-              <textarea class="acta-cami-input" id="clause2" data-clause="segunda" placeholder="Escribe aquí tu segunda cláusula..."></textarea>
-            </div>
-            <div class="acta-cami-field">
-              <label class="acta-cami-label" for="clause3">Tercera cláusula propuesta por Camila:</label>
-              <textarea class="acta-cami-input" id="clause3" data-clause="tercera" placeholder="Escribe aquí tu tercera cláusula..."></textarea>
-            </div>
-            <div class="acta-cami-field">
-              <label class="acta-cami-label" for="clauseS">Sanciones que Camila considere apropiadas para José Manuel:</label>
-              <textarea class="acta-cami-input" id="clauseS" data-clause="sanciones" placeholder="Escribe aquí las sanciones que consideres apropiadas..."></textarea>
-            </div>
-            <div class="acta-cami-field">
-              <label class="acta-cami-label" for="clauseO">Otras observaciones, condiciones o disposiciones:</label>
-              <textarea class="acta-cami-input" id="clauseO" data-clause="observaciones" placeholder="Escribe aquí cualquier otra cosa que quieras agregar..."></textarea>
-            </div>
+      { heading: "PREÁMBULO. DE LA COMPARECENCIA DE LOS INTERESADOS", html: `
+        <p><em>EXPEDIENTE N.º 001 · ASUNTO: Camila Oropeza López ·
+        COMPARECIENTE: José Manuel Navarrete Vazquez ·
+        JURISDICCIÓN: La República Independiente de Nuestro Cariño.</em></p>
+        <p>En pleno uso de mis facultades mentales —aunque
+        considerablemente afectadas por el enamoramiento— comparezco
+        yo, <strong>José Manuel Navarrete Vazquez</strong>, en calidad
+        de FUTURO ESPOSO, BESUCÓN OFICIAL, PROMETIDO EN POTENCIA y
+        principal responsable de mis propios desvaríos románticos.</p>
+        <p>Y reconozco como parte fundamental de este instrumento a
+        <strong>Camila Oropeza López</strong>, en adelante denominada
+        LA FUTURA ESPOSA, PROPIETARIA DE UNA PARTE CONSIDERABLE DE MI
+        CORAZÓN, AUTORIDAD SUPREMA DE LA CAMA y principal sospechosa
+        de haberme dejado completamente enamorado.</p>
+        <p>El presente documento tiene carácter romántico, humorístico
+        y voluntario. No constituye obligación de aceptar un matrimonio
+        ni sustituye la libertad de cualquiera de sus participantes.</p>` },
+      { heading: "ARTÍCULO PRIMERO. DE LA ENTREGA INDEFINIDA DE BESOS Y OTRAS MANIFESTACIONES DE AMOR", html: `
+        <p>El compareciente se compromete a no escatimar besos,
+        abrazos, caricias, apapachos y demás manifestaciones de afecto.</p>
+        <p>Se establece que:</p>
+        <ol style="list-style-type: upper-roman; margin-left: 24px;">
+          <li>Los besos podrán aparecer en cualquier momento razonable,
+          sin necesidad de convocatoria oficial.</li>
+          <li>Se reconoce el derecho de la futura esposa a recibir besos
+          en la frente, mejillas, nariz, cuello y demás lugares donde
+          sean bienvenidos.</li>
+          <li>El compareciente procurará seguir enamorándola incluso
+          cuando ya no exista novedad alguna en la relación.</li>
+          <li>Se prohíbe sustituir los besos por simples saludos
+          administrativos como «buenos días, ¿ya desayunaste?».</li>
+          <li>Se declara que el cariño no deberá convertirse en una
+          actividad de temporada.</li>
+        </ol>
+        <p><strong>Resolución:</strong> La conquista no termina con el
+        matrimonio. Únicamente cambia de domicilio.</p>` },
+      { heading: "ARTÍCULO SEGUNDO. DEL HONROSO CARGO DE MEJOR AMIGO, CONFIDENTE Y CÓMPLICE", html: `
+        <p>El compareciente manifiesta su intención de ser, además de
+        esposo, su mejor amigo, confidente, compañero de aventuras y
+        cómplice de las tonterías que la vida permita.</p>
+        <p>Se compromete a:</p>
+        <ol style="list-style-type: upper-roman; margin-left: 24px;">
+          <li>Escucharte incluso cuando no sepas exactamente cómo
+          explicar lo que sientes.</li>
+          <li>Celebrar tus logros, acompañarte en tus días difíciles y
+          no hacerte sentir sola cuando necesites compañía.</li>
+          <li>Compartir contigo conversaciones profundas y
+          conversaciones absolutamente absurdas.</li>
+          <li>Ser alguien con quien puedas reírte, descansar, hablar de
+          tus preocupaciones y sentirte en confianza.</li>
+          <li>No olvidar que antes de ser esposos, queremos seguir
+          siendo dos personas que disfrutan genuinamente de estar
+          juntas.</li>
+        </ol>` },
+      { heading: "ARTÍCULO TERCERO. DE LA SOBERANÍA TERRITORIAL DE LA CAMA MATRIMONIAL", html: `
+        <p>Se reconoce formalmente que Camila Oropeza López posee una
+        capacidad extraordinaria para ocupar prácticamente la totalidad
+        de una cama, aun cuando esta haya sido diseñada para dos
+        personas.</p>
+        <p>Por tanto:</p>
+        <ol style="list-style-type: upper-roman; margin-left: 24px;">
+          <li>Podrá apropiarse de una proporción territorial superior al
+          cincuenta por ciento del colchón.</li>
+          <li>Podrá retirar involuntariamente las cobijas del
+          compareciente.</li>
+          <li>Podrá atravesarse diagonalmente, extender extremidades y
+          ejecutar movimientos de expansión territorial durante el
+          sueño.</li>
+          <li>El compareciente podrá terminar durmiendo en la orilla,
+          con una fracción de almohada y cuestionamientos
+          existenciales.</li>
+          <li>Si ella pregunta por qué está durmiendo tan pegado a la
+          orilla, el compareciente podrá responder: «Estoy respetando
+          tu soberanía territorial, mi amor».</li>
+        </ol>
+        <p><strong>Disposición final:</strong> Aunque el compareciente
+        pierda la guerra de las cobijas, considera que dormir a tu lado
+        será una de sus victorias favoritas.</p>` },
+      { heading: "ARTÍCULO CUARTO. DE LA BELLEZA EN SUS DIVERSAS PRESENTACIONES Y DEL ASEO DE CARÁCTER NO EXCLUYENTE", html: `
+        <p>Se declara que la futura esposa no tendrá que estar
+        arreglada, maquillada, perfumada ni preparada para merecer
+        besos y cariño.</p>
+        <p>El compareciente reconoce como igualmente encantadoras las
+        siguientes presentaciones:</p>
+        <ul>
+          <li>Camila recién despierta, con el cabello en estado de
+          emergencia.</li>
+          <li>Camila despeinada, somnolienta y con cara de pocos
+          amigos.</li>
+          <li>Camila en pijama, cobijada y sin intención alguna de
+          colaborar con la productividad mundial.</li>
+          <li>Camila en sus días de flojera.</li>
+          <li>Camila enojona, haciendo pucheros o mirando como si
+          estuviera considerando despedir al compareciente de su propia
+          vida.</li>
+          <li>Camila sin arreglarse y sin ninguna intención de
+          hacerlo.</li>
+        </ul>
+        <p>Se establece que el amor no está condicionado a una rutina
+        de belleza ni a la disponibilidad de una ducha.</p>
+        <p><strong>Aclaración:</strong> Lo anterior no exime al
+        compareciente de bañarse, perfumarse y procurar no convertirse
+        en una amenaza biológica para la convivencia.</p>` },
+      { heading: "ARTÍCULO QUINTO. DE LA PIJAMA DE COCA-COLA Y SU INEXPLICABLE PODER DE AGRADO", html: `
+        <p>Se incorpora al presente expediente una prueba documental de
+        importancia extraordinaria: LA PIJAMA DE COCA-COLA.</p>
+        <p>El compareciente manifiesta que dicha prenda posee
+        propiedades inexplicables, capaces de transformar una noche
+        ordinaria en un acontecimiento de considerable impacto
+        romántico y visual.</p>
+        <p>Se hace constar que:</p>
+        <ol style="list-style-type: upper-roman; margin-left: 24px;">
+          <li>Camila podrá afirmar que simplemente se puso una pijama.</li>
+          <li>José Manuel podrá responder que se ve preciosa, guapa y
+          sumamente encantadora.</li>
+          <li>El compareciente podrá declarar que dicha pijama le
+          provoca una admiración considerable y que su concentración
+          ha quedado oficialmente comprometida.</li>
+          <li>La futura esposa no podrá sorprenderse de que el suscrito
+          se quede mirándola con una sonrisa de absoluto descaro.</li>
+          <li>Se reconoce que la pijama no tiene la culpa de nada; el
+          problema es la imaginación y el enamoramiento del
+          compareciente.</li>
+        </ol>
+        <p><strong>Dictamen:</strong> El hombre que solamente quería
+        dormir terminó enamorándose todavía más de una pijama de
+        Coca-Cola.</p>` },
+      { heading: "ARTÍCULO SEXTO. DE LAS OPERACIONES DE BESUQUEO Y OTROS PROCEDIMIENTOS GASTRONÓMICAMENTE CUESTIONABLES", html: `
+        <p>El compareciente declara su intención de besar a la futura
+        esposa con una frecuencia considerablemente superior a la
+        recomendada por cualquier autoridad de productividad.</p>
+        <p>Se incorpora la siguiente declaración:</p>
+        <em class="quote">«Te voy a besar toda, mi amor, y si hace falta te echo limón
+        para que sepas más rica».</em>
+        <p>Se aclara que dicha expresión constituye una broma romántica
+        y no una disposición gastronómica real. Queda prohibido aplicar
+        condimentos sin autorización expresa de la interesada.</p>` },
+      { heading: "ARTÍCULO SÉPTIMO. DE LA INAGOTABLE DISPOSICIÓN DEL COMPARECIENTE PARA DEMOSTRAR SU CARIÑO", html: `
+        <p>Yo, José Manuel Navarrete Vazquez, comparezco para declarar,
+        bajo protesta de decir verdad y sin posibilidad de retractación
+        por vergüenza posterior, que jamás me cansaré de quererte, de
+        buscarte, de abrazarte y de hacerte sentir lo mucho que te
+        quiero.</p>
+        <p>En virtud de lo anterior, prometo:</p>
+        <ol style="list-style-type: upper-roman; margin-left: 24px;">
+          <li>Besarte la carita, la frente, las mejillas, el cuello y
+          todos aquellos rinconcitos donde me permitas dejar mis besos.</li>
+          <li>Abrazarte por la espalda cuando estés cocinando, aunque
+          me regañes por distraerte.</li>
+          <li>Tomarte de la mano incluso cuando ya estemos sentados en
+          el sillón, sin necesidad de ir a ninguna parte.</li>
+          <li>Hacerte reír con mis tonterías cuando el día se ponga
+          pesado.</li>
+          <li>Escribirte mensajes largos cuando no pueda verte, y
+          mensajes cortos cuando esté a tu lado.</li>
+          <li>Darte las buenas noches y las buenas mañanas incluso
+          cuando no podamos estar físicamente juntos.</li>
+          <li>Recordar tus antojos, tus manías y tus cosas favoritas,
+          aunque a veces finja que no me acuerdo para que me las
+          repitas.</li>
+          <li>Demostrarte con palabras y con hechos que estás en mis
+          pensamientos más veces de las que debería admitir en
+          público.</li>
+          <li>No permitir que los años, la rutina o la antigüedad del
+          matrimonio conviertan al compareciente en un señor que
+          únicamente pregunta qué habrá de cenar y dónde dejaron las
+          llaves.</li>
+        </ol>
+        <p><strong>PÁRRAFO EXTRAORDINARIO:</strong> Las ganas de
+        quererte, de consentirte y de estar contigo no estarán sujetas
+        a caducidad contractual. No obstante, cada gesto de cariño
+        requerirá siempre la voluntad y el deseo de ambos
+        comparecientes.</p>
+        <p><strong>RESOLUCIÓN:</strong> José Manuel Navarrete Vazquez
+        queda formalmente declarado culpable de estar perdidamente
+        enamorado, considerablemente embobado y científicamente
+        incapaz de dejar de pensar en Camila Oropeza López.</p>
+        <p>No se admiten reclamaciones por exceso de mimos, exceso de
+        abrazos ni exceso de mensajes cariñosos.</p>` },
+      { heading: "ARTÍCULO OCTAVO. DE LOS ANTOJOS, CAPRICHOS Y NECESIDADES DE NATURALEZA INDETERMINADA", html: `
+        <p>Se reconoce que la futura esposa podrá experimentar hambre
+        sin tener conocimiento exacto de lo que desea consumir.</p>
+        <p>En tales circunstancias:</p>
+        <ol style="list-style-type: upper-roman; margin-left: 24px;">
+          <li>Podrá declarar que tiene hambre.</li>
+          <li>Podrá afirmar que no sabe qué quiere.</li>
+          <li>El compareciente deberá presentar alternativas
+          razonables.</li>
+          <li>La futura esposa podrá rechazar las primeras tres
+          opciones.</li>
+          <li>Podrá finalmente elegir la primera opción presentada.</li>
+          <li>El compareciente deberá aceptar que el procedimiento
+          carece de lógica convencional.</li>
+        </ol>
+        <p><strong>Disposición:</strong> El amor también consiste en
+        participar voluntariamente en investigaciones gastronómicas sin
+        resultados previsibles.</p>` },
+      { heading: "ARTÍCULO NOVENO. DEL DERECHO A ENOJARSE, HACER PESTES Y SER CONSENTIDA", html: `
+        <p>Se reconoce el derecho de Camila a tener días malos,
+        enojarse, expresar desacuerdos, hacer pucheros y manifestar sus
+        emociones.</p>
+        <p>El compareciente se compromete a:</p>
+        <ol style="list-style-type: upper-roman; margin-left: 24px;">
+          <li>No minimizar lo que sientas.</li>
+          <li>Escucharte antes de intentar solucionar todo.</li>
+          <li>Reconocer cuando se haya equivocado y pedir disculpas
+          sinceras.</li>
+          <li>Intentar hacerte reír cuando sea oportuno y no cuando
+          necesites que simplemente te escuchen.</li>
+          <li>No utilizar el cariño como premio ni retirarlo como
+          castigo.</li>
+        </ol>
+        <p><strong>Aclaración:</strong> Que el compareciente encuentre
+        adorable tu faceta enojona no significa que vaya a ignorar tus
+        sentimientos.</p>` },
+      { heading: "ARTÍCULO DÉCIMO. DE LA PÉRDIDA VOLUNTARIA DE DIGNIDAD ANTE LA FUTURA ESPOSA", html: `
+        <p>El compareciente acepta que su conducta podrá verse afectada
+        por las siguientes circunstancias:</p>
+        <ul>
+          <li>Sonreír como menso al recibir un mensaje tuyo.</li>
+          <li>Revisar el teléfono a los siete segundos de haberlo
+          dejado.</li>
+          <li>Recordar conversaciones y volver a sonreír sin motivo
+          aparente.</li>
+          <li>Querer contarte absolutamente cualquier cosa.</li>
+          <li>Perder discusiones ante una mirada tuya.</li>
+          <li>Quedarse escuchándote aunque la conversación haya
+          comenzado con un tema completamente diferente.</li>
+          <li>Extrañarte incluso después de haber hablado contigo.</li>
+        </ul>
+        <p><strong>Dictamen:</strong> No existe reparación económica por
+        los daños ocasionados a la dignidad del compareciente. Este
+        acepta voluntariamente las consecuencias.</p>` },
+      { heading: "ARTÍCULO UNDÉCIMO. DE LA PROHIBICIÓN DE DEJAR DE COQUETEAR", html: `
+        <p>Se establece que el compareciente no podrá convertirse en ese
+        esposo que únicamente habla de recibos, pendientes, compras y
+        mantenimiento del refrigerador.</p>
+        <p>Se compromete a seguir coqueteándote en la cocina, en la
+        sala, durante los viajes, en los días ordinarios y en cualquier
+        circunstancia donde todavía sea posible robarte una sonrisa.</p>
+        <p>La conquista no prescribe. La coquetería no caduca. Y el
+        compareciente no contempla solicitar jubilación de sus funciones
+        de enamorado.</p>` },
+      { heading: "ARTÍCULO DUODÉCIMO. DE LOS PRIVILEGIOS DE LA FUTURA ESPOSA", html: `
+        <p>Se reconocen a Camila los siguientes privilegios:</p>
+        <ol style="list-style-type: upper-roman; margin-left: 24px;">
+          <li>Robarse las cobijas.</li>
+          <li>Solicitar besos y abrazos.</li>
+          <li>Cambiar de opinión.</li>
+          <li>Tener antojos de naturaleza desconocida.</li>
+          <li>Tener días malos sin necesidad de fingir alegría.</li>
+          <li>Recibir cariño sin tener que ganárselo.</li>
+          <li>Rechazar cualquier gesto de cariño cuando no lo desee, sin
+          reclamos ni represalias.</li>
+          <li>Ser escuchada, respetada y tomada en cuenta.</li>
+          <li>Proponer nuevas reglas para la convivencia.</li>
+          <li>Seguir siendo ella misma, sin tener que convertirse en
+          alguien distinto para encajar en la vida del compareciente.</li>
+        </ol>` },
+      { heading: "ARTÍCULO DECIMOTERCERO. DE LAS DISPOSICIONES QUE LA FUTURA ESPOSA TENGA A BIEN IMPONER", html: `
+        <p>Se abre formalmente el presente apartado para que Camila
+        Oropeza López pueda incorporar sus propias cláusulas,
+        condiciones, exigencias, propuestas, derechos, obligaciones,
+        excepciones y sanciones de carácter romántico, doméstico,
+        alimenticio, sentimental o de cualquier naturaleza que considere
+        pertinente.</p>
+        <p>Se reconoce que la futura esposa tendrá plena libertad para
+        añadir artículos completamente nuevos, modificar las
+        disposiciones que considere injustas o insuficientes, rechazar
+        cualquier cláusula que no le agrade, establecer sus propias
+        condiciones, proponer sanciones para el compareciente, añadir
+        bromas, ocurrencias y declaraciones, o solicitar que se
+        incorporen compromisos que considere importantes.</p>` },
+      { heading: null, html: `
+        <div style="margin: 14px 0; padding: 12px; background: rgba(213,189,130,.08); border: 1px dashed rgba(185,154,90,.5); border-radius: 4px;">
+          <div style="font-family: var(--font-title); font-size: .78rem; color: #3a2c14; letter-spacing: .1em; text-transform: uppercase; text-align: center; margin-bottom: 12px; font-weight: 700;">
+            Espacio reservado para Camila
           </div>
-          <p>Se hace constar que el compareciente acepta someterse a
-          revisión, negociación y posibles modificaciones de las cláusulas
-          anteriores, siempre dentro de los límites del respeto, la
-          libertad y la voluntad de ambos.</p>
-        `
-      },
-      {
-        heading: "ARTÍCULO DECIMOCUARTO. DE LA DECLARACIÓN DE INTENCIONES MATRIMONIALES",
-        html: `
-          <p>Llegados a este punto, se suspende momentáneamente el
-          lenguaje de los procedimientos administrativos para dejar
-          constancia de algo que el compareciente considera mucho más
-          importante que todas las bromas anteriores.</p>
-          <p><strong>Camila:</strong></p>
-          <p>Quiero casarme contigo.</p>
-          <p>No porque este documento lo diga, ni porque exista una
-          cláusula que me obligue a hacerlo, sino porque cuando imagino
-          mi futuro, me gusta la idea de que estés en él.</p>
-          <p>Me gustaría ser tu esposo, tu mejor amigo, tu compañero, tu
-          confidente y esa persona con quien puedas compartir tanto los
-          días extraordinarios como los más sencillos.</p>
-          <p>Quiero compartir contigo una casa, desayunos, viajes, noches
-          tranquilas, proyectos, risas, diferencias y hasta discusiones
-          absurdas sobre quién se terminó la última porción de comida.</p>
-          <p>No quiero apresurar tus decisiones ni dar por hecho algo que
-          solamente tú puedes decidir. Quiero que, si algún día llegamos
-          a ese momento, sea porque los dos lo elegimos con la misma
-          ilusión y libertad.</p>
-          <p>Porque de todas las personas con las que podría imaginar mi
-          vida, eres tú con quien me gustaría compartirla.</p>
-        `
-      },
-      {
-        heading: "CIERRE Y CONSTANCIA",
-        html: `
-          <p>Leído que fue el presente instrumento, el compareciente
-          manifiesta su conformidad con las disposiciones que él mismo ha
-          redactado, reconoce que probablemente ha exagerado en algunas
-          cláusulas y admite que la futura esposa podría encontrar
-          motivos suficientes para exigirle una revisión completa.</p>
-          <p>Se hace constar que José Manuel Navarrete Vazquez acepta
-          voluntariamente:</p>
-          <ul>
-            <li>La posible pérdida permanente del territorio de la cama.</li>
-            <li>La desaparición misteriosa de todas las cobijas.</li>
-            <li>La influencia inexplicable de la pijama de Coca-Cola.</li>
-            <li>La obligación moral de contar lunares y reiniciar el conteo.</li>
-            <li>La pérdida ocasional de dignidad ante una sonrisa.</li>
-            <li>La responsabilidad de seguir conquistando a Camila.</li>
-            <li>Y, sobre todo, el deseo sincero de construir una vida a su
-            lado, si ambos así lo deciden.</li>
-          </ul>
-          <p><strong>DECLARACIÓN FINAL DEL COMPARECIENTE:</strong></p>
-          <em class="quote">
-            «Porque quiero ser tu esposo, pero también quiero seguir
-            siendo ese menso que te mira, te desea, te besa y se siente
-            el hombre más afortunado del mundo por tenerte cerca».
-          </em>
-          <p style="margin-top: 14px; font-family: var(--font-sub); font-style: italic; font-size: .82rem; color: #6a5836; text-align: center;">
-            JURISDICCIÓN DEL AMOR · EXPEDIENTE: 001<br>
-            Se declara al compareciente irremediablemente enamorado y
-            condenado —por voluntad propia— a seguir conquistando a
-            Camila Oropeza López.
-          </p>
-        `
-      }
+          <div class="acta-cami-field">
+            <label class="acta-cami-label" for="clause1">Primera cláusula propuesta por Camila:</label>
+            <textarea class="acta-cami-input" id="clause1" data-clause="primera" placeholder="Escribe aquí tu primera cláusula..."></textarea>
+          </div>
+          <div class="acta-cami-field">
+            <label class="acta-cami-label" for="clause2">Segunda cláusula propuesta por Camila:</label>
+            <textarea class="acta-cami-input" id="clause2" data-clause="segunda" placeholder="Escribe aquí tu segunda cláusula..."></textarea>
+          </div>
+          <div class="acta-cami-field">
+            <label class="acta-cami-label" for="clause3">Tercera cláusula propuesta por Camila:</label>
+            <textarea class="acta-cami-input" id="clause3" data-clause="tercera" placeholder="Escribe aquí tu tercera cláusula..."></textarea>
+          </div>
+          <div class="acta-cami-field">
+            <label class="acta-cami-label" for="clauseS">Sanciones que Camila considere apropiadas para José Manuel:</label>
+            <textarea class="acta-cami-input" id="clauseS" data-clause="sanciones" placeholder="Escribe aquí las sanciones que consideres apropiadas..."></textarea>
+          </div>
+          <div class="acta-cami-field">
+            <label class="acta-cami-label" for="clauseO">Otras observaciones, condiciones o disposiciones:</label>
+            <textarea class="acta-cami-input" id="clauseO" data-clause="observaciones" placeholder="Escribe aquí cualquier otra cosa que quieras agregar..."></textarea>
+          </div>
+        </div>
+        <p>Se hace constar que el compareciente acepta someterse a
+        revisión, negociación y posibles modificaciones de las cláusulas
+        anteriores, siempre dentro de los límites del respeto, la
+        libertad y la voluntad de ambos.</p>` },
+      { heading: "ARTÍCULO DECIMOCUARTO. DE LA DECLARACIÓN DE INTENCIONES MATRIMONIALES", html: `
+        <p>Llegados a este punto, se suspende momentáneamente el
+        lenguaje de los procedimientos administrativos para dejar
+        constancia de algo que el compareciente considera mucho más
+        importante que todas las bromas anteriores.</p>
+        <p><strong>Camila:</strong></p>
+        <p>Quiero casarme contigo.</p>
+        <p>No porque este documento lo diga, ni porque exista una
+        cláusula que me obligue a hacerlo, sino porque cuando imagino
+        mi futuro, me gusta la idea de que estés en él.</p>
+        <p>Me gustaría ser tu esposo, tu mejor amigo, tu compañero, tu
+        confidente y esa persona con quien puedas compartir tanto los
+        días extraordinarios como los más sencillos.</p>
+        <p>Quiero compartir contigo una casa, desayunos, viajes, noches
+        tranquilas, proyectos, risas, diferencias y hasta discusiones
+        absurdas sobre quién se terminó la última porción de comida.</p>
+        <p>No quiero apresurar tus decisiones ni dar por hecho algo que
+        solamente tú puedes decidir. Quiero que, si algún día llegamos
+        a ese momento, sea porque los dos lo elegimos con la misma
+        ilusión y libertad.</p>
+        <p>Porque de todas las personas con las que podría imaginar mi
+        vida, eres tú con quien me gustaría compartirla.</p>` },
+      { heading: "CIERRE Y CONSTANCIA", html: `
+        <p>Leído que fue el presente instrumento, el compareciente
+        manifiesta su conformidad con las disposiciones que él mismo ha
+        redactado, reconoce que probablemente ha exagerado en algunas
+        cláusulas y admite que la futura esposa podría encontrar
+        motivos suficientes para exigirle una revisión completa.</p>
+        <p>Se hace constar que José Manuel Navarrete Vazquez acepta
+        voluntariamente:</p>
+        <ul>
+          <li>La posible pérdida permanente del territorio de la cama.</li>
+          <li>La desaparición misteriosa de todas las cobijas.</li>
+          <li>La influencia inexplicable de la pijama de Coca-Cola.</li>
+          <li>La pérdida ocasional de dignidad ante una sonrisa.</li>
+          <li>La responsabilidad de seguir conquistando a Camila.</li>
+          <li>Y, sobre todo, el deseo sincero de construir una vida a su
+          lado, si ambos así lo deciden.</li>
+        </ul>
+        <p><strong>DECLARACIÓN FINAL DEL COMPARECIENTE:</strong></p>
+        <em class="quote">«Porque quiero ser tu esposo, pero también quiero seguir
+        siendo ese menso que te mira, te admira, te besa y se siente
+        el hombre más afortunado del mundo por tenerte cerca».</em>
+        <p style="margin-top: 14px; font-family: var(--font-sub); font-style: italic; font-size: .82rem; color: #6a5836; text-align: center;">
+          JURISDICCIÓN DEL AMOR · EXPEDIENTE: 001<br>
+          Se declara al compareciente irremediablemente enamorado y
+          condenado —por voluntad propia— a seguir conquistando a
+          Camila Oropeza López.
+        </p>` }
     ]
   },
 
-  /* --------------------------------------------------------------
-     P10 — NUESTROS VOTOS (más coqueto)
-     -------------------------------------------------------------- */
+  /* P10 — VOTOS */
   {
     id: "p10", number: 10, type: "votos",
     title: "NUESTROS VOTOS",
@@ -2179,9 +1663,7 @@ const MAIN_PAGES = [
     body: []
   },
 
-  /* --------------------------------------------------------------
-     P11 — COMIDAS Y RECETARIO
-     -------------------------------------------------------------- */
+  /* P11 */
   {
     id: "p11", number: 11,
     title: "Un pequeño libro de sabores",
@@ -2199,9 +1681,7 @@ const MAIN_PAGES = [
     ]
   },
 
-  /* --------------------------------------------------------------
-     P12 — VIGENCIA Y MODIFICACIONES
-     -------------------------------------------------------------- */
+  /* P12 */
   {
     id: "p12", number: 12,
     title: "Un acuerdo que puede seguir creciendo",
@@ -2216,9 +1696,7 @@ const MAIN_PAGES = [
     ]
   },
 
-  /* --------------------------------------------------------------
-     P13 — EL FUTURO IMAGINADO (muy romántico)
-     -------------------------------------------------------------- */
+  /* P13 */
   {
     id: "p13", number: 13,
     title: "Las cosas bonitas que todavía podríamos vivir",
@@ -2228,13 +1706,11 @@ const MAIN_PAGES = [
       { heading: "13.2 — Un hogar", html: `<p>Me gusta imaginar un hogar. No uno perfecto —los hogares perfectos no existen, y si existieran serían un poco aburridos—. Me gusta imaginar un lugar con libros en las mesas y tazas en los fregaderos, con costumbres que se formaron sin querer y espacios personales que se respetan. Me gusta imaginar una cocina donde discutamos por quién lava los platos, un sillón donde te quedes dormida viendo películas, una cama donde tú ocupes el 80% del espacio y yo me haga pequeñito a tu lado.</p><p>Un hogar se construye con paciencia. No hay manera de apurarlo. Se va formando con gestos repetidos, con detalles que se vuelven importantes, con conversaciones que a veces se complican y siempre se intentan resolver. Y cuando lo imagino, mi niña, me gusta la idea de que sea contigo.</p>` },
       { heading: "13.3 — La pequeña estrella", html: `<p>Hay algo que debo confesarte: a veces me gusta imaginar una niña. Tendría tus ojos. Tendría algunos de tus gestos y algunos míos, combinados de manera impredecible. Me gusta imaginar su curiosidad, sus preguntas, su manera de crecer. Me gusta imaginar la casa con sus ruidos, con sus juguetes, con sus carcajadas. Me gusta imaginar a ti siendo mamá —y ya me imagino lo hermosa que te verías, mi vida.</p><p>No te lo cuento para apresurar nada, mi niña. Te lo cuento porque cuando pienso en un futuro bonito, muchas veces apareces tú en él, y a veces apareces acompañada. Es una posibilidad, no una expectativa. Es una manera de imaginar, no un plan que espere cumplirse. Si algún día se da, será el regalo más grande. Si no se da, seguiré teniendo lo mejor: a ti.</p>` },
       { heading: "13.4 — Ser un equipo", html: `<p>Me gusta imaginar que podemos ser un equipo. No uno perfecto: uno que discute y aprende, que se equivoca y corrige, que escucha antes de opinar. Un equipo que reconoce que la otra persona piensa distinto y no intenta convencerla. Un equipo que sabe que la relación no es un torneo: es un espacio.</p><em class="quote">No somos enemigos cuando tenemos un problema. Somos dos personas que pueden aprender a resolverlo juntas.</em>` },
-      { heading: "13.5 — Una intención duradera", html: `<p>No quiero ser una etapa en tu vida. Quiero ser una presencia que la atraviese. Quiero que lo nuestro sea, si lo queremos ambos, algo que resista el paso del tiempo sin endurecerse, algo que pueda seguir creciendo sin exigir nada. Quiero ser tu futuro esposo si tú quieres que lo sea; quiero ser tu compañero de vida si tú quieres que lo sea; quiero ser tu amigo, tu amante, tu cómplice, tu refugio, tu casa.</p><em class="quote">No quiero ser solamente parte de una etapa bonita de tu vida. Me gustaría que pudiéramos construir muchas etapas bonitas juntos.</em>` }
+      { heading: "13.5 — Una intención duradera", html: `<p>No quiero ser una etapa en tu vida. Quiero ser una presencia que la atraviese. Quiero que lo nuestro sea, si lo queremos ambos, algo que resista el paso del tiempo sin endurecerse, algo que pueda seguir creciendo sin exigir nada. Quiero ser tu futuro esposo si tú quieres que lo sea; quiero ser tu compañero de vida si tú quieres que lo sea; quiero ser tu amigo, tu cómplice, tu refugio, tu casa.</p><em class="quote">No quiero ser solamente parte de una etapa bonita de tu vida. Me gustaría que pudiéramos construir muchas etapas bonitas juntos.</em>` }
     ]
   },
 
-  /* --------------------------------------------------------------
-     P14 — DEDICATORIA FINAL (culminación emocional)
-     -------------------------------------------------------------- */
+  /* P14 — DEDICATORIA FINAL */
   {
     id: "p14", number: 14,
     title: "Para ti, hoy y en todas las páginas que todavía no existen",
@@ -2272,11 +1748,11 @@ const MAIN_PAGES = [
         ternura. Me gusta que pienses mucho. Me gusta que escribas. Me
         gusta que, cuando estás en confianza, se te escape una manera de
         reír que no se parece a ninguna otra.</p>
-        <p>Me gusta tu cuerpo. Me gusta tu cara. Me gusta cómo te ves
-        recién despierta, cómo te ves en pijama, cómo te ves cuando te
-        arreglas para salir. Me gusta cómo te ves cuando no estás
-        arreglada y no piensas arreglarte. Me gustas tú, mi amor, en
-        todas tus versiones, en todos tus días, en todas tus horas.</p>
+        <p>Me gusta tu forma de ser. Me gusta cómo te ves recién
+        despierta, cómo te ves en pijama, cómo te ves cuando te arreglas
+        para salir. Me gusta cómo te ves cuando no estás arreglada y no
+        piensas arreglarte. Me gustas tú, mi amor, en todas tus
+        versiones, en todos tus días, en todas tus horas.</p>
         <p>No te escribo esto para que sientas algo específico. No te lo
         escribo para obligar a nada. Te lo escribo porque quería que
         estuviera dicho, aunque después no sepas qué hacer con ello. Las
@@ -2304,6 +1780,97 @@ const MAIN_PAGES = [
 ];
 
 /* ================================================================
+   PÁGINA ESPECIAL: DESPEDIDA FINAL (después de la dedicatoria)
+   ================================================================ */
+const FAREWELL_PAGE = {
+  id: "farewell",
+  title: "Hasta pronto, mi amor",
+  subtitle: "No es un adiós — es una cuenta regresiva",
+  body: [{
+    heading: null,
+    html: `
+      <p>Mi niña bonita:</p>
+      <p>No quiero que esto sea un adiós. No lo es. Es un "hasta pronto".
+      Es la clase de "hasta pronto" que se dice con el corazón apretado,
+      con la garganta cerrada y con la certeza absoluta de que el reencuentro
+      vale la pena. Porque te vas a Europa, mi vida, y aunque sé que es algo
+      que has deseado, aunque sé que te lo mereces, también sé que mi corazón
+      se va contigo. Que se va contigo aunque me quede el cuerpo aquí, en
+      esta ciudad que sin ti va a parecer más gris.</p>
+      <p>Quiero decirte algo antes de que hagas las maletas: te voy a extrañar.
+      Te voy a extrañar con toda mi alma. No de esa forma superficial en la que
+      se extraña a alguien cuando no está, sino con la clase de extrañar que
+      se siente en el pecho, en las manos que buscan las tuyas sin encontrarlas,
+      en las noches cuando el teléfono no vibra con tus mensajes y el silencio
+      se vuelve demasiado grande. Te voy a extrañar en las mañanas cuando no
+      estés para hacerte el desayuno, en las tardes cuando no estés para
+      contarme cómo te fue, en las noches cuando no estés para decirte
+      "buenas noches, mi amor" antes de dormir. Te voy a extrañar en cada
+      pequeño momento del día que antes compartíamos sin darnos cuenta y que
+      ahora voy a recorrer solo.</p>
+      <p>Pero quiero que sepas algo, y quiero que lo sepas con toda la
+      certeza de la que soy capaz: no te voy a pedir que te quedes. No te
+      voy a pedir que acortes el viaje. No te voy a pedir que me dediques
+      cada minuto de tu aventura. Porque tú no eres mía, mi amor, tú eres
+      tuya. Y lo que tenemos no es una jaula, es un lugar seguro desde el
+      que ambos podemos salir a explorar el mundo y saber que siempre hay
+      un lugar al que volver.</p>
+      <p>Vete. Vete a Europa con toda la emoción, con toda la curiosidad,
+      con todas las ganas de descubrir sabores nuevos, calles nuevas,
+      personas nuevas, versiones nuevas de ti misma. Vete y sé feliz.
+      Vete y toma mil fotos. Vete y come mil cosas que nunca habías probado.
+      Vete y pierde el vuelo, y ríete de eso. Vete y llora si lo necesitas.
+      Vete y extrañame también, si te nace. Vete y no te sientas culpable
+      ni un solo segundo de estar viviendo algo que mereces.</p>
+      <p>Porque mientras tú exploras el mundo, yo voy a estar aquí. No
+      esperándote quieto como quien espera en una banca. Voy a estar aquí
+      viviendo mi vida también, recordándote a cada rato, escribiéndote
+      mensajes que no siempre voy a enviar porque quiero que sean tuyos
+      cuando los leas, pensando en ti cuando algo me haga reír y quiero
+      contártelo, guardándote pedacitos de mi día para cuando vuelvas.
+      Voy a estar aquí, sí, pero no detenido. Voy a estar aquí porque
+      quiero estar aquí, porque tú eres mi lugar, mi amor, y todos los
+      caminos me traen de vuelta a ti.</p>
+      <p>Quiero decirte también, aunque suene cursi, que este contrato
+      no se queda en casa. Se va contigo. Se va en cada página que te
+      promete cosas bonitas. Se va en cada promesa de que el cariño no
+      caduca, de que la conquista no termina, de que la coquetería no
+      se jubila. Se va contigo a Europa, mi vida, y todos los días te
+      va a recordar que alguien en México te está queriendo con toda
+      la fuerza de su corazón.</p>
+      <p>Y cuando regreses —porque vas a regresar, mi amor, no lo dudo
+      ni un segundo—, quiero que sepas que voy a estar aquí. Con el
+      mismo cariño, con la misma emoción, con las mismas ganas de
+      recibirte que el primer día. Voy a estar aquí para escuchar todas
+      tus historias de Europa, para verte mostrar las fotos, para comer
+      contigo las cosas que traigas, para hacerte el desayuno que se te
+      antoje. Voy a estar aquí para decirte que sí, que valió la pena,
+      que siempre vale la pena cuando se trata de ti.</p>
+      <p>Hasta pronto, mi niña. Hasta pronto, mi luna. Hasta pronto, mi
+      dormilona europea. Hasta pronto, mi futura esposa que se va de
+      viaje. Te extraño ya, incluso antes de que te vayas. Te extraño con
+      toda mi alma. Y no lo digo como queja, lo digo como declaración.
+      Porque el que extraña es porque quiere, y yo te quiero, mi amor,
+      de la manera más completa y más bonita de la que soy capaz.</p>
+      <p>Vete con mi corazón. Vete con mi bendición. Vete con la promesa
+      de que aquí estoy. Y vuelve —cuando quieras, cuando puedas,
+      cuando te nazca— vuelve, mi amor, que aquí te espero. Aquí te
+      espero con la mesa puesta, con la cama hecha por la mitad porque
+      tú siempre te quedas con la otra mitad, con el corazón abierto y
+      dispuesto. Aquí te espero, mi vida, y no hay lugar del mundo
+      donde quisiera estar más que contigo cuando regreses.</p>
+      <em class="quote">Hasta pronto, mi amor. Te extrañaré con toda mi alma.</em>
+      <em class="quote">Vete tranquila, mi niña. Se lleva mi corazón con ella. Y va bien acompañado.</em>
+      <em class="quote">Con todo mi amor, siempre tuyo,<br>José Manuel</em>
+      <p style="text-align:right;font-family:var(--font-hand);font-size:1.7rem;color:#3a2c14;margin-top:14px;">
+        José Manuel
+      </p>
+    `
+  }],
+  seal: true
+};
+
+/* ================================================================
    HOJA SEPARADORA
    ================================================================ */
 const SEPARATOR = {
@@ -2313,13 +1880,10 @@ const SEPARATOR = {
 };
 
 /* ================================================================
-   CATORCE ANEXOS (con pequeños toques románticos)
+   CATORCE ANEXOS
    ================================================================ */
 const ANNEXES = [
-  {
-    id: "a1", number: "001",
-    title: "Un pequeño recorrido por los sabores de Europa",
-    subtitle: "Comidas en tu viaje a Europa",
+  { id: "a1", number: "001", title: "Un pequeño recorrido por los sabores de Europa", subtitle: "Comidas en tu viaje a Europa",
     intro: "Hay ciudades que se recuerdan por sus calles. Otras por su gente. Algunas, más afortunadas, se recuerdan por un sabor específico. Este anexo es un espacio para conservar esos sabores: los que ya probaste, los que probarás, los que imaginas. Y si algún día puedo acompañarte a probarlos, mi amor, prometo hacerte reír con mi mal acento y mis intentos fallidos de pedir en otro idioma.",
     sections: [
       { heading: "Desayunos", html: "<p>Los desayunos de un viaje tienen un carácter particular. Se hacen en lugares desconocidos, con palabras que a veces no se entienden, con la sensación de estar empezando algo. A veces son apurados; a veces son la excusa para sentarse a mirar cómo amanece en otra ciudad. Me gustaría amanecer contigo en todas ellas.</p>" },
@@ -2337,10 +1901,7 @@ const ANNEXES = [
       { heading: "Sobre el viaje y este anexo", html: "<p>El viaje pertenece a Cami y ella decide qué desea compartir. Este anexo es una posibilidad, no una exigencia. No es un diario obligatorio, no es un registro, no es un formulario. Si algún día quieres archivarlo sin eliminar su contenido original del documento, puedes hacerlo. Y si prefieres dejarlo como está, también.</p>" }
     ]
   },
-  {
-    id: "a2", number: "002",
-    title: "Tu espacio, tus palabras y tus decisiones",
-    subtitle: "Nuestra voz y nuestro acuerdo",
+  { id: "a2", number: "002", title: "Tu espacio, tus palabras y tus decisiones", subtitle: "Nuestra voz y nuestro acuerdo",
     intro: "Escribir es una forma de escucharse. Este anexo no pretende ser un cuestionario: es un mapa de posibles. Un territorio donde puedes imaginar lo que quisieras decir, sin que nada de lo que escribas se convierta en obligación. Tómalo como un cuaderno de trabajo. Como un borrador de ti misma. Como una carta que todavía no sabes si vas a enviar. Y si nunca la envías, también está bien.",
     sections: [
       { heading: "A. Lo que sí me gusta", html: "<p>Un espacio para reconocer lo que resuena contigo. Lo que te gusta del documento, de las ideas, de las propuestas. Lo que te hace sentir bien. No hace falta justificarlo: basta con nombrarlo.</p>" },
@@ -2355,10 +1916,7 @@ const ANNEXES = [
       { heading: "J. Mi declaración final", html: "<p>Un espacio para tu declaración final. Lo que quieras decir como cierre, como resumen, como conclusión personal.</p>" }
     ]
   },
-  {
-    id: "a3", number: "003",
-    title: "Recetas que merecen quedarse",
-    subtitle: "Nuestro recetario",
+  { id: "a3", number: "003", title: "Recetas que merecen quedarse", subtitle: "Nuestro recetario",
     intro: "Algunas recetas no se cocinan: se guardan. Se tienen ahí, para cuando haga falta, para cuando el día pida ese sabor específico. Este anexo es un espacio para conservar esas recetas: las que ya forman parte de tu vida, las que viste en algún lugar, las que quieres inventar. No es un recetario formal. Es una colección de antojos escritos. Y algún día, mi amor, las prepararemos juntos.",
     sections: [
       { heading: "Desayunos", html: "<p>Recetas para empezar el día con algo agradable. Pueden ser sencillas o elaboradas, rápidas o con calma. Lo importante es que existan, para poder recurrir a ellas cuando apetezca.</p>" },
@@ -2373,10 +1931,7 @@ const ANNEXES = [
       { heading: "Elementos de una receta", html: `<p>Las recetas suelen tener algunos elementos que las hacen reconocibles y reproducibles:</p><ul><li>Nombre.</li><li>Ingredientes.</li><li>Cantidades.</li><li>Preparación.</li><li>Tiempo.</li><li>Dificultad.</li><li>Categoría.</li><li>Observaciones.</li><li>Variaciones.</li></ul><p>Estos elementos no son una obligación ni un formulario. Son simplemente los ingredientes de una receta escrita.</p>` }
     ]
   },
-  {
-    id: "a4", number: "004",
-    title: "Buenos días, dormilona",
-    subtitle: "Mis desayunos favoritos",
+  { id: "a4", number: "004", title: "Buenos días, dormilona", subtitle: "Mis desayunos favoritos",
     intro: "Hay una intimidad particular en los desayunos. Es la primera comida del día, la que se hace en el momento más vulnerable: todavía a medio despertar, todavía sin máscara. Por eso importa. Por eso merece un anexo propio. Y por eso, mi amor, los desayunos que prepare para ti serán siempre hechos con toda la ternura que pueda.",
     sections: [
       { heading: "Desayunos rápidos", html: "<p>Para los días en los que no hay mucho tiempo pero sí hambre. Prácticos, sencillos, sin complicaciones.</p>" },
@@ -2392,10 +1947,7 @@ const ANNEXES = [
       { heading: null, html: `<em class="quote">No todos los días tienen que empezar de la misma manera. A veces basta con encontrar algo que te guste y disfrutarlo. Y si quieres, mi amor, yo te lo preparo.</em>` }
     ]
   },
-  {
-    id: "a5", number: "005",
-    title: "Una lista de cosas nuevas por descubrir",
-    subtitle: "Comidas que queremos probar",
+  { id: "a5", number: "005", title: "Una lista de cosas nuevas por descubrir", subtitle: "Comidas que queremos probar",
     intro: "Los descubrimientos tienen algo de aventura. Probar algo nuevo es aceptar, por un momento, no saber de antemano si va a gustarte. Es una pequeña forma de valentía. Este anexo recoge esas aventuras posibles: platillos, ingredientes, lugares, técnicas. No es un diario de lo probado. Es una lista de lo que todavía se puede probar.",
     sections: [
       { heading: "Platillos", html: "<p>Platillos que nos llaman la atención, que hemos oído mencionar, que nos gustaría probar algún día.</p>" },
@@ -2408,10 +1960,7 @@ const ANNEXES = [
       { heading: "Posibilidades", html: "<p>Todo lo que queda por venir. Todo lo que todavía no se ha probado. Todo lo que se puede descubrir.</p>" }
     ]
   },
-  {
-    id: "a6", number: "006",
-    title: "Pequeñas cosas que también importan",
-    subtitle: "Pequeños cuidados",
+  { id: "a6", number: "006", title: "Pequeñas cosas que también importan", subtitle: "Pequeños cuidados",
     intro: "Cuidarse no es solamente comer. Es también descansar, hidratarse, darse permiso para no hacer nada, hablar con alguien cuando apetece, guardar silencio cuando también apetece. Este anexo es un reconocimiento de esos cuidados invisibles. No hay alertas, no hay puntuaciones, no hay objetivos. Solo un espacio para reconocer lo que ya haces por ti sin darle importancia.",
     sections: [
       { heading: "Descanso", html: "<p>Dormir bien es fundamental. No es pereza, no es un lujo. Es una necesidad básica del cuerpo y de la mente.</p>" },
@@ -2427,10 +1976,7 @@ const ANNEXES = [
       { heading: null, html: `<em class="quote">No necesitas hacer todo. No necesitas hacerlo perfecto. También está bien detenerte, descansar y volver a empezar cuando quieras.</em>` }
     ]
   },
-  {
-    id: "a7", number: "007",
-    title: "Recuerdos que merecen una página",
-    subtitle: "Nuestros momentos favoritos",
+  { id: "a7", number: "007", title: "Recuerdos que merecen una página", subtitle: "Nuestros momentos favoritos",
     intro: "Algunos momentos piden ser recordados. No los momentos importantes —esos se recuerdan solos—. Los pequeños: una frase, un gesto, una tarde sin plan. Este anexo es una invitación a fijarlos. No exige fotos, no exige fechas. Solo un espacio donde los recuerdos puedan quedarse en palabras. Y si algún día quieres contarme uno de esos momentos, mi amor, yo lo guardaré también en mi memoria.",
     sections: [
       { heading: "Conversaciones", html: "<p>Algunas conversaciones merecen recordarse. Las que te hicieron pensar, las que te hicieron reír, las que te hicieron sentir acompañada.</p>" },
@@ -2443,10 +1989,7 @@ const ANNEXES = [
       { heading: "Recuerdos compartidos", html: "<p>Los recuerdos que son de los dos. Los que se construyen juntos. Los que se conservan con cariño.</p>" }
     ]
   },
-  {
-    id: "a8", number: "008",
-    title: "Cosas que todavía nos gustaría vivir",
-    subtitle: "Nuestros planes y sueños",
+  { id: "a8", number: "008", title: "Cosas que todavía nos gustaría vivir", subtitle: "Nuestros planes y sueños",
     intro: "Los sueños no necesitan ser compartidos para ser soñados. Algunos son individuales, otros de dos. Este anexo reconoce ambos: los sueños que uno guarda para sí y los que podrían, si se quiere, ser de a dos. No es un plan de vida. Es un espacio para dejar escritas las cosas que todavía no han pasado.",
     sections: [
       { heading: "Viajes", html: "<p>Lugares que nos gustaría conocer, itinerarios que nos gustaría explorar, experiencias que nos gustaría vivir. Europa, mi vida, está en la lista.</p>" },
@@ -2462,10 +2005,7 @@ const ANNEXES = [
       { heading: null, html: `<em class="quote">Hay sueños que quizá terminemos compartiendo, otros que cada uno vivirá a su manera y algunos que todavía ni siquiera conocemos. Lo bonito es poder hablar de ellos.</em>` }
     ]
   },
-  {
-    id: "a9", number: "009",
-    title: "Ese lugar que algún día podríamos llamar hogar",
-    subtitle: "Nuestro hogar imaginado",
+  { id: "a9", number: "009", title: "Ese lugar que algún día podríamos llamar hogar", subtitle: "Nuestro hogar imaginado",
     intro: "Un hogar no es una casa. Es un lugar donde se puede estar sin actuar, donde se puede ser sin explicar. Este anexo es una imaginación: no impone cómo debería ser un hogar compartido, simplemente lo piensa. Imagina colores, imagina espacios, imagina costumbres. Es un ejercicio de ilusión, no una promesa. Y cuando lo imagino, mi amor, siempre estás tú.",
     sections: [
       { heading: "Ambiente", html: "<p>Cómo se siente el espacio. Cómo te gustaría que fuera la atmósfera de un hogar compartido.</p>" },
@@ -2481,10 +2021,7 @@ const ANNEXES = [
       { heading: "Significado de hogar", html: "<p>Un hogar no es solamente una dirección. Es un lugar donde se está bien, donde se puede ser uno mismo, donde se es respetado.</p>" }
     ]
   },
-  {
-    id: "a10", number: "010",
-    title: "Una pequeña estrella de los dos",
-    subtitle: "Posibilidad imaginada de una familia futura",
+  { id: "a10", number: "010", title: "Una pequeña estrella de los dos", subtitle: "Posibilidad imaginada de una familia futura",
     intro: "Hay cosas que se imaginan sin que eso signifique esperarlas. La posibilidad de una familia futura es una de esas. Este anexo no la presenta como expectativa. La presenta como imaginación. Con la delicadeza que merece todo lo que se piensa con cariño.",
     sections: [
       { heading: "Valores", html: "<p>Los valores que se transmitirían. El respeto, la libertad, el cariño, la honestidad, la curiosidad.</p>" },
@@ -2500,10 +2037,7 @@ const ANNEXES = [
       { heading: "Sobre imaginar", html: `<p>A veces me gusta imaginar cómo sería ver una pequeña parte de nosotros en alguien más. Imaginar sus ojos, su sonrisa, sus ocurrencias y todas las cosas que podría descubrir. No es una exigencia ni una expectativa; es solamente una de esas posibilidades bonitas que alguna vez han pasado por mi imaginación cuando pienso en un futuro compartido.</p><p>Me gusta imaginar que tendría los hermosos ojos de Cami. Me gusta imaginar sus expresiones, su curiosidad, su manera de crecer. Me gusta imaginar los momentos que compartiríamos.</p><p>Pero esto no es una presión. Es una ilusión. Es una posibilidad. Si algún día se da, será bonito. Si no se da, también está bien.</p>` }
     ]
   },
-  {
-    id: "a11", number: "011",
-    title: "Cartas que todavía no he terminado de escribir",
-    subtitle: "Palabras que quiero decirte",
+  { id: "a11", number: "011", title: "Cartas que todavía no he terminado de escribir", subtitle: "Palabras que quiero decirte",
     intro: "Hay palabras que se piensan durante días y nunca se dicen. Otras que se dicen sin pensar. Este anexo reconoce ambas: las que quedaron sin decir y las que ya forman parte de lo dicho. Es un espacio para las palabras que todavía faltan.",
     sections: [
       { heading: "Dedicatorias", html: "<p>Las palabras escritas para alguien específico. Las dedicatorias que se piensan con cuidado, que se escriben con calma.</p>" },
@@ -2516,10 +2050,7 @@ const ANNEXES = [
       { heading: "Recuerdos escritos", html: "<p>Los recuerdos que se conservan por escrito. Los momentos que se fijan en palabras.</p>" }
     ]
   },
-  {
-    id: "a12", number: "012",
-    title: "Un lugar para decir las cosas con calma",
-    subtitle: "Nuestro espacio para hablar",
+  { id: "a12", number: "012", title: "Un lugar para decir las cosas con calma", subtitle: "Nuestro espacio para hablar",
     intro: "Algunas cosas se dicen mejor por escrito. No porque sean menos importantes, sino porque requieren espacio. Este anexo es ese espacio: un lugar donde las conversaciones pueden comenzar despacio, sin necesidad de encontrar la palabra exacta de inmediato.",
     sections: [
       { heading: "Preocupaciones", html: "<p>Las cosas que preocupan. Las que se piensan sin decirlas. Las que merecen ser compartidas.</p>" },
@@ -2533,10 +2064,7 @@ const ANNEXES = [
       { heading: "Ideas compartidas", html: "<p>Las ideas que se construyen juntos. Las que surgen del diálogo. Las que mejoran al compartirse.</p>" }
     ]
   },
-  {
-    id: "a13", number: "013",
-    title: "La historia de cómo fue cambiando este documento",
-    subtitle: "Historial y versiones",
+  { id: "a13", number: "013", title: "La historia de cómo fue cambiando este documento", subtitle: "Historial y versiones",
     intro: "Los documentos cambian. Con el tiempo, con las lecturas, con las aportaciones. Este anexo es una nota sobre ese cambio: una explicación simbólica de cómo este libro puede transformarse en algo distinto con el paso del tiempo.",
     sections: [
       { heading: "Sobre las versiones", html: "<p>Los documentos pueden cambiar. Pueden evolucionar. Pueden crecer con las aportaciones de las personas que los leen.</p><p>Este documento comenzó con las palabras de José. Pero después de la lectura de Cami, puede incorporar sus observaciones, propuestas y comentarios.</p>" },
@@ -2546,10 +2074,7 @@ const ANNEXES = [
       { heading: "Sobre el futuro del documento", html: "<p>Este documento puede crecer con el tiempo. Puede recibir nuevas aportaciones, nuevas ideas, nuevas versiones. Puede evolucionar con la relación. Puede crecer con las personas.</p>" }
     ]
   },
-  {
-    id: "a14", number: "014",
-    title: "Lo que este documento terminó significando para mí",
-    subtitle: "Nuestra declaración final",
+  { id: "a14", number: "014", title: "Lo que este documento terminó significando para mí", subtitle: "Nuestra declaración final",
     intro: "Este anexo no tiene una declaración ya escrita. No podría: la declaración es tuya. Lo que aquí hay es el reconocimiento de que cada lector de un documento se lleva algo distinto. Lo que este libro signifique para ti lo sabrás cuando lo termines de leer.",
     sections: [
       { heading: "Qué significa participar", html: "<p>Participar puede significar muchas cosas. Leer, firmar, comentar, proponer, agregar, modificar. Cualquier forma de participación es válida. Cualquier forma de no participación también.</p>" },
@@ -2565,7 +2090,7 @@ const ANNEXES = [
 ];
 
 /* ================================================================
-   VOTOS — textos y estructura
+   VOTOS
    ================================================================ */
 const VOTOS_JOSE_TEXTO = [
   `Yo, José Manuel, te prometo escucharte incluso en aquello que parezca pequeño. Prometo aprender a comprenderte en lugar de pretender tener siempre la razón. Prometo celebrar tus logros sin competir con ellos, y respetar tus silencios como respetaría tus palabras.`,
@@ -2613,28 +2138,16 @@ function toast(msg, ms = 2200) {
   toast._t = setTimeout(() => t.classList.remove("show"), ms);
 }
 
-/* ================================================================
-   SVGs
-   ================================================================ */
+/* SVGs */
 const PAW_CAT = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="50" cy="70" rx="20" ry="16" fill="#3a2c14" opacity=".78"/><ellipse cx="28" cy="48" rx="8" ry="10" fill="#3a2c14" opacity=".78"/><ellipse cx="43" cy="38" rx="8" ry="10" fill="#3a2c14" opacity=".78"/><ellipse cx="57" cy="38" rx="8" ry="10" fill="#3a2c14" opacity=".78"/><ellipse cx="72" cy="48" rx="8" ry="10" fill="#3a2c14" opacity=".78"/></svg>`;
 const PAW_DOG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="50" cy="72" rx="22" ry="18" fill="#3a2c14" opacity=".82"/><ellipse cx="24" cy="52" rx="9" ry="12" fill="#3a2c14" opacity=".82"/><ellipse cx="40" cy="38" rx="9" ry="12" fill="#3a2c14" opacity=".82"/><ellipse cx="60" cy="38" rx="9" ry="12" fill="#3a2c14" opacity=".82"/><ellipse cx="76" cy="52" rx="9" ry="12" fill="#3a2c14" opacity=".82"/></svg>`;
 const STAR_EMBLEM = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="starGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F5EBD8" stop-opacity="1"/><stop offset="55%" stop-color="#D5BD82" stop-opacity=".55"/><stop offset="100%" stop-color="#B99A5A" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="url(#starGlow)"/><path d="M60 20 L66 54 L100 60 L66 66 L60 100 L54 66 L20 60 L54 54 Z" fill="#D5BD82"/><circle cx="26" cy="26" r="2" fill="#F5EBD8" opacity=".85"/><circle cx="94" cy="26" r="2" fill="#F5EBD8" opacity=".85"/><circle cx="26" cy="94" r="2" fill="#F5EBD8" opacity=".85"/><circle cx="94" cy="94" r="2" fill="#F5EBD8" opacity=".85"/></svg>`;
 const SEAL_GOLD = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="sealGold" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#f3e2b8"/><stop offset="100%" stop-color="#B99A5A"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sealGold)" stroke="#8f7a3a" stroke-width="2"/><circle cx="50" cy="50" r="34" fill="none" stroke="#8f7a3a" stroke-width="1" opacity=".6"/><path d="M50 22 L54 42 L74 50 L54 58 L50 78 L46 58 L26 50 L46 42 Z" fill="#3a2c14" opacity=".75"/></svg>`;
 const GOD_STAR = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="godGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#D5BD82"/><stop offset="100%" stop-color="#B99A5A" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="40" fill="url(#godGlow)"/><path d="M50 18 L54 44 L82 50 L54 56 L50 82 L46 56 L18 50 L46 44 Z" fill="#FFFFFF"/><circle cx="50" cy="50" r="4" fill="#FFFFFF"/></svg>`;
 
-/* ================================================================
-   HELPERS FIRMAS
-   ================================================================ */
-function getSignatureFor(pageId) {
-  return STATE.signatures.perPage[pageId] || null;
-}
-function hasSignatureFor(pageId) {
-  return !!STATE.signatures.drawn[pageId];
-}
+function getSignatureFor(pageId) { return STATE.signatures.perPage[pageId] || null; }
+function hasSignatureFor(pageId) { return !!STATE.signatures.drawn[pageId]; }
 
-/* ================================================================
-   PAGINACIÓN
-   ================================================================ */
 function stripHtml(html) {
   const div = document.createElement("div");
   div.innerHTML = html;
@@ -2654,11 +2167,9 @@ function htmlTextLength(html) {
 }
 
 function paginateMainPage(pageData) {
-  // Special pages
   if (pageData.type === "portada-oficial" || pageData.type === "votos") {
     return [{ sections: pageData.body, partNum: 1, totalParts: 1, isLast: true }];
   }
-  // Acta: group sections into chunks of ~2600 chars for pagination
   if (pageData.type === "acta") {
     const MAX = 2600;
     const groups = [];
@@ -2677,13 +2188,9 @@ function paginateMainPage(pageData) {
     }
     if (current.length > 0) groups.push(current);
     return groups.map((sections, idx) => ({
-      sections,
-      partNum: idx + 1,
-      totalParts: groups.length,
-      isLast: idx === groups.length - 1
+      sections, partNum: idx + 1, totalParts: groups.length, isLast: idx === groups.length - 1
     }));
   }
-  // Standard pagination
   const totalChars = pageData.body.reduce((acc, s) => acc + htmlTextLength(s.html), 0);
   if (totalChars <= 3200 || pageData.body.length <= 2) {
     return [{ sections: pageData.body, partNum: 1, totalParts: 1, isLast: true }];
@@ -2694,13 +2201,12 @@ function paginateMainPage(pageData) {
   for (let i = 0; i < numParts; i++) {
     parts.push({
       sections: pageData.body.slice(i * perPart, (i + 1) * perPart),
-      partNum: i + 1,
-      totalParts: numParts,
-      isLast: i === numParts - 1
+      partNum: i + 1, totalParts: numParts, isLast: i === numParts - 1
     });
   }
   return parts;
 }
+
 function paginateAnnex(annexData) {
   const totalChars = annexData.sections.reduce((acc, s) => acc + htmlTextLength(s.html), 0);
   if (totalChars <= 3400 || annexData.sections.length <= 2) {
@@ -2712,17 +2218,12 @@ function paginateAnnex(annexData) {
   for (let i = 0; i < numParts; i++) {
     parts.push({
       sections: annexData.sections.slice(i * perPart, (i + 1) * perPart),
-      partNum: i + 1,
-      totalParts: numParts,
-      isLast: i === numParts - 1
+      partNum: i + 1, totalParts: numParts, isLast: i === numParts - 1
     });
   }
   return parts;
 }
 
-/* ================================================================
-   RENDER — bloques
-   ================================================================ */
 function renderCamiCanvasBlock(pageId, opts = {}) {
   const { compact = false, optional = false } = opts;
   return `
@@ -2742,7 +2243,6 @@ function renderCamiCanvasBlock(pageId, opts = {}) {
   `;
 }
 
-/* Firmas normales: Izq José+Sis · Der Camila+Señor Gato */
 function renderSignatures(pageId) {
   return `
     <div class="signatures" data-page="${pageId}">
@@ -2772,7 +2272,6 @@ function renderSignatures(pageId) {
   `;
 }
 
-/* Firmas ACTA (corregido): Izq José+Sis · Centro Dios · Der Camila+Señor Gato */
 function renderActaSignatures(pageId) {
   return `
     <div class="sig-marriage" data-page="${pageId}">
@@ -2807,9 +2306,6 @@ function renderActaSignatures(pageId) {
   `;
 }
 
-/* ================================================================
-   RENDER — páginas
-   ================================================================ */
 function renderExterior() {
   return `
     <article class="page cover-exterior" data-kind="exterior">
@@ -2865,10 +2361,8 @@ function renderActaPart(pageData, part) {
     }
     return `<div class="acta-article"><div class="acta-article-text">${section.html}</div></div>`;
   }).join("");
-
   const isLast = part.isLast;
   const isFirst = part.partNum === 1;
-
   const headerHtml = isFirst ? `
     <div class="acta-header">
       <div class="emblem">${STAR_EMBLEM}</div>
@@ -2881,11 +2375,9 @@ function renderActaPart(pageData, part) {
       <div class="header-line">Acta Solemne de Pre-Casamiento · continuación (${part.partNum}/${part.totalParts})</div>
     </div>
   `;
-
   const numDisplay = part.totalParts > 1
     ? `— 9 · ${part.partNum}/${part.totalParts} —`
     : `— 9 —`;
-
   return `
     <article class="page page-acta" data-page="${pageData.id}" data-part="${part.partNum}">
       <div class="acta-corner acta-corner-tl">✦</div>
@@ -2968,7 +2460,6 @@ function renderSinglePart(pageData, part) {
     const h = section.heading ? `<h3>${section.heading}</h3>` : "";
     return `${h}${section.html}`;
   }).join("");
-
   const numDisplay = part.totalParts > 1
     ? `— ${pageData.number} · ${part.partNum}/${part.totalParts} —`
     : `— ${pageData.number} —`;
@@ -2981,7 +2472,6 @@ function renderSinglePart(pageData, part) {
   const sealHtml = pageData.seal && part.isLast
     ? `<div style="text-align:center;margin:16px 0;"><div style="width:70px;height:70px;margin:0 auto;">${SEAL_GOLD}</div></div>`
     : "";
-
   return `
     <article class="page" data-page="${pageData.id}" data-part="${part.partNum}">
       <div class="page-header">
@@ -3042,7 +2532,6 @@ function renderAnnexPart(annexData, part) {
   const headerSuffix = part.totalParts > 1
     ? ` (${part.partNum}/${part.totalParts})`
     : "";
-
   return `
     <article class="page annex" data-page="${annexData.id}" data-part="${part.partNum}">
       <div class="page-header">
@@ -3071,11 +2560,49 @@ function renderAnnex(annexData) {
 }
 
 /* ================================================================
+   RENDER — PÁGINA DE DESPEDIDA
+   ================================================================ */
+function renderFarewellPage(pageData, part) {
+  const bodyHtml = part.sections.map(section => {
+    const h = section.heading ? `<h3>${section.heading}</h3>` : "";
+    return `${h}${section.html}`;
+  }).join("");
+  const numDisplay = part.totalParts > 1
+    ? `— Hasta pronto · ${part.partNum}/${part.totalParts} —`
+    : `— Hasta pronto —`;
+  const titleSuffix = part.totalParts > 1 && part.partNum > 1
+    ? ` <span style="font-size:.6em;opacity:.65;font-weight:normal;">(continuación)</span>`
+    : "";
+  const headerSuffix = part.totalParts > 1
+    ? ` (${part.partNum}/${part.totalParts})`
+    : "";
+  const sealHtml = part.isLast
+    ? `<div style="text-align:center;margin:16px 0;"><div style="width:70px;height:70px;margin:0 auto;">${SEAL_GOLD}</div></div>`
+    : "";
+  return `
+    <article class="page" data-page="${pageData.id}" data-part="${part.partNum}">
+      <div class="page-header">
+        <div class="header-line">Contrato del Buen Comer · Hasta pronto${headerSuffix}</div>
+        <h2 class="chapter-title">${pageData.title}${titleSuffix}</h2>
+        <div class="chapter-sub">${pageData.subtitle}</div>
+      </div>
+      <div class="page-body">
+        ${bodyHtml}
+        ${sealHtml}
+      </div>
+      <div class="page-signatures">
+        ${renderSignatures(pageData.id)}
+      </div>
+      <div class="page-num">${numDisplay}</div>
+    </article>
+  `;
+}
+
+/* ================================================================
    CUESTIONARIO
    ================================================================ */
 const QUESTIONNAIRE = {
-  A: {
-    title: "SECCIÓN A — Sobre el documento",
+  A: { title: "SECCIÓN A — Sobre el documento",
     questions: [
       { id: "a1", q: "¿Qué te pareció este contrato?" },
       { id: "a2", q: "¿Qué fue lo primero que pensaste cuando lo abriste?" },
@@ -3089,8 +2616,7 @@ const QUESTIONNAIRE = {
       { id: "a10", q: "¿Qué cambiarías del documento?" }
     ]
   },
-  B: {
-    title: "SECCIÓN B — Lo que cambiarías",
+  B: { title: "SECCIÓN B — Lo que cambiarías",
     questions: [
       { id: "b1", q: "Textos que cambiaría" },
       { id: "b2", q: "Frases que modificaría" },
@@ -3102,8 +2628,7 @@ const QUESTIONNAIRE = {
       { id: "b8", q: "Si pudieras modificar cualquier parte de este contrato, ¿qué cambiarías y por qué?", big: true }
     ]
   },
-  C: {
-    title: "SECCIÓN C — Lo que agregarías",
+  C: { title: "SECCIÓN C — Lo que agregarías",
     questions: [
       { id: "c1", q: "¿Qué te gustaría agregar?" },
       { id: "c2", q: "¿Qué sección crees que falta?" },
@@ -3115,21 +2640,18 @@ const QUESTIONNAIRE = {
     ]
   },
   D: { title: "SECCIÓN D — Tus propuestas", proposals: true },
-  E: {
-    title: "SECCIÓN E — Lo que quieres que sepa",
+  E: { title: "SECCIÓN E — Lo que quieres que sepa",
     intro: "Quizá hay algo que quieras explicarme, contarme o simplemente dejar escrito. No tienes que encontrar las palabras perfectas. Este espacio es tuyo.",
     questions: [{ id: "e1", q: "Hay algo que quiero decirte", big: true }]
   },
-  F: {
-    title: "SECCIÓN F — Tu respuesta a mis palabras",
+  F: { title: "SECCIÓN F — Tu respuesta a mis palabras",
     intro: "Un espacio para responder libremente a las dedicatorias y reflexiones de José. No presupone que sientas lo mismo, no exige declaraciones románticas, no exige promesas.",
     questions: [
       { id: "f1", q: "Tu respuesta a la dedicatoria inicial", big: true },
       { id: "f2", q: "Tu respuesta a la dedicatoria final", big: true }
     ]
   },
-  G: {
-    title: "SECCIÓN G — Tu versión del acuerdo",
+  G: { title: "SECCIÓN G — Tu versión del acuerdo",
     questions: [
       { id: "g1", q: "Qué conservarías" },
       { id: "g2", q: "Qué modificarías" },
@@ -3166,7 +2688,6 @@ function renderQuestionnairePage() {
     `).join("");
     return `<div class="q-section" data-sec="${key}"><h3>${sec.title}</h3>${intro}${qs}</div>`;
   }).join("");
-
   return `
     <article class="page questionnaire" data-kind="participation">
       <div class="page-header">
@@ -3245,6 +2766,7 @@ function renderFinalPage() {
 
 /* ================================================================
    CONSTRUCCIÓN DE LISTA DE PÁGINAS
+   orden: exterior → 14 páginas → SEPARADOR → 14 anexos → CUESTIONARIO → DEDICATORIA → DESPEDIDA (farewell) → FINAL
    ================================================================ */
 function buildPages() {
   const pages = [];
@@ -3270,6 +2792,14 @@ function buildPages() {
   });
   pages.push({ kind: "participation", id: "participation" });
   pages.push({ kind: "dedication", id: "dedication" });
+  // Nueva página: DESPEDIDA antes del cierre
+  const farewellParts = paginateMainPage(FAREWELL_PAGE);
+  farewellParts.forEach((part, idx) => {
+    pages.push({
+      kind: "farewell", data: FAREWELL_PAGE, id: FAREWELL_PAGE.id,
+      part: part, partIndex: idx
+    });
+  });
   pages.push({ kind: "final", id: "final" });
   STATE.pages = pages;
   STATE.totalMainPages = MAIN_PAGES.length;
@@ -3299,6 +2829,7 @@ function renderCurrentPage() {
     case "annex": html = renderAnnexPart(entry.data, entry.part); break;
     case "participation": html = renderQuestionnairePage(); break;
     case "dedication": html = renderDedicationPage(); break;
+    case "farewell": html = renderFarewellPage(entry.data, entry.part); break;
     case "final": html = renderFinalPage(); break;
   }
   container.innerHTML = html;
@@ -3309,7 +2840,7 @@ function renderCurrentPage() {
 }
 
 /* ================================================================
-   CANVAS INLINE — firma de Camila
+   CANVAS INLINE
    ================================================================ */
 function initSignatureCanvases() {
   document.querySelectorAll(".sig-canvas").forEach(canvas => {
@@ -3319,7 +2850,6 @@ function initSignatureCanvases() {
     ctx.lineWidth = 2.2;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-
     const saved = getSignatureFor(pageId);
     if (saved) {
       const img = new Image();
@@ -3329,10 +2859,8 @@ function initSignatureCanvases() {
       };
       img.src = saved;
     }
-
     let drawing = false;
     let lastX = 0, lastY = 0;
-
     function getPos(e) {
       const r = canvas.getBoundingClientRect();
       const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
@@ -3368,7 +2896,6 @@ function initSignatureCanvases() {
       STATE.signatures.perPage[pageId] = canvas.toDataURL("image/png");
       STATE.signatures.drawn[pageId] = true;
     }
-
     if (window.PointerEvent) {
       canvas.addEventListener("pointerdown", start);
       canvas.addEventListener("pointermove", move);
@@ -3384,7 +2911,6 @@ function initSignatureCanvases() {
       canvas.addEventListener("touchend", end);
     }
   });
-
   document.querySelectorAll("[data-sig-clear]").forEach(btn => {
     btn.addEventListener("click", () => {
       const pageId = btn.dataset.sigClear;
@@ -3396,7 +2922,6 @@ function initSignatureCanvases() {
       delete STATE.signatures.drawn[pageId];
     });
   });
-
   document.querySelectorAll("[data-sig-apply-all]").forEach(btn => {
     btn.addEventListener("click", () => {
       const pageId = btn.dataset.sigApplyAll;
@@ -3427,9 +2952,6 @@ function applySignatureToAll(dataURL) {
   });
 }
 
-/* ================================================================
-   AFTER RENDER
-   ================================================================ */
 function afterRender() {
   initSignatureCanvases();
   document.querySelectorAll("[data-qid]").forEach(t => {
@@ -3437,7 +2959,6 @@ function afterRender() {
     if (STATE.questionnaire[id]) t.value = STATE.questionnaire[id];
     t.addEventListener("input", () => { STATE.questionnaire[id] = t.value; });
   });
-  // Camila clauses
   document.querySelectorAll("[data-clause]").forEach(t => {
     const key = t.dataset.clause;
     if (STATE.actaClauses[key]) t.value = STATE.actaClauses[key];
@@ -3496,9 +3017,6 @@ function bindProposals() {
   });
 }
 
-/* ================================================================
-   UI
-   ================================================================ */
 function updateUI() {
   const entry = STATE.pages[STATE.currentIndex];
   const label = document.getElementById("pageLabel");
@@ -3520,9 +3038,14 @@ function updateUI() {
   }
   else if (entry.kind === "participation") text = "Participación";
   else if (entry.kind === "dedication") text = "Dedicatoria";
+  else if (entry.kind === "farewell") {
+    const base = "Hasta pronto";
+    text = entry.part.totalParts > 1
+      ? `${base} (${entry.part.partNum}/${entry.part.totalParts})`
+      : base;
+  }
   else if (entry.kind === "final") text = "Cierre";
   label.textContent = text;
-
   const total = STATE.pages.length;
   const pct = ((STATE.currentIndex + 1) / total) * 100;
   fill.style.width = pct + "%";
@@ -3547,6 +3070,7 @@ function renderIndex() {
     if (p.kind === "main" && p.number === 1 && p.part.partNum === 1) html += `<div class="idx-group">Contrato principal</div>`;
     if (p.kind === "annex" && p.number === "001" && p.part.partNum === 1) html += `<div class="idx-group">Anexos</div>`;
     if (p.kind === "participation") html += `<div class="idx-group">Participación</div>`;
+    if (p.kind === "farewell" && p.part.partNum === 1) html += `<div class="idx-group">Despedida</div>`;
     let label = "";
     if (p.kind === "exterior") label = "Portada exterior";
     else if (p.kind === "main") {
@@ -3560,6 +3084,10 @@ function renderIndex() {
     }
     else if (p.kind === "participation") label = "Cuestionario de Cami";
     else if (p.kind === "dedication") label = "Dedicatoria para José";
+    else if (p.kind === "farewell") {
+      const partSuffix = p.part.totalParts > 1 ? ` (${p.part.partNum}/${p.part.totalParts})` : "";
+      label = `Hasta pronto, mi amor${partSuffix}`;
+    }
     else if (p.kind === "final") label = "Cierre y descarga";
     html += `<button type="button" data-goto="${i}">${escapeHtml(label)}</button>`;
   });
@@ -3572,7 +3100,6 @@ function renderIndex() {
   });
 }
 
-/* MÚSICA */
 function initMusic() {
   const audio = document.getElementById("audio");
   const btn = document.getElementById("btnPlayPause");
@@ -3604,9 +3131,7 @@ function initMusic() {
   });
 }
 
-/* ================================================================
-   PDF
-   ================================================================ */
+/* PDF */
 function openPdfModal() {
   const modal = document.getElementById("pdfModal");
   const summary = document.getElementById("pdfSummary");
@@ -3619,6 +3144,9 @@ function openPdfModal() {
     if (p.kind === "annex" && !hasSignatureFor(p.id)) {
       if (!pending.includes(`Anexo ${p.data.number}`)) pending.push(`Anexo ${p.data.number}`);
     }
+    if (p.kind === "farewell" && p.part.isLast && !hasSignatureFor(p.id)) {
+      if (!pending.includes("Despedida")) pending.push("Despedida");
+    }
   });
   summary.innerHTML = `
     <p><strong>Resumen del documento final:</strong></p>
@@ -3628,7 +3156,9 @@ function openPdfModal() {
       <li>Hoja separadora</li>
       <li>14 anexos</li>
       <li>Sección de participación</li>
-      <li>Dedicatoria final</li>
+      <li>Dedicatoria de Cami</li>
+      <li><strong>Hasta pronto (despedida final)</strong></li>
+      <li>Cierre</li>
     </ul>
     ${pending.length
       ? `<p style="color:#a33;margin-top:8px;"><strong>${pending.length} hojas pendientes de firma:</strong> ${pending.slice(0,8).join(", ")}${pending.length>8?"…":""}</p>`
@@ -3647,7 +3177,6 @@ async function generatePDF(withShare = false) {
   modal.hidden = false;
   progress.value = 0;
   status.textContent = "Preparando el documento…";
-
   try {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -3674,7 +3203,6 @@ async function generatePDF(withShare = false) {
       });
       y += (opts.after ?? 6);
     };
-
     const writeHeading = (text) => {
       if (y + 40 > pageH - margin - 110) addPage();
       y += 8;
@@ -3690,7 +3218,6 @@ async function generatePDF(withShare = false) {
       y += 6;
       doc.setTextColor(0);
     };
-
     const writePaw = (kind, x, yy) => {
       doc.setFillColor(58, 44, 20);
       if (kind === "cat") {
@@ -3758,7 +3285,6 @@ async function generatePDF(withShare = false) {
       doc.setFontSize(6.5);
       doc.setTextColor(122, 104, 66);
       doc.text("Testigo simbólico", rightCenter, y + 74, { align: "center" });
-
       y += 95;
       doc.setTextColor(0);
     };
@@ -3773,10 +3299,9 @@ async function generatePDF(withShare = false) {
       const leftCenter = margin + colW / 2;
       const centerCenter = margin + colW + colW / 2;
       const rightCenter = margin + colW * 2 + colW / 2;
-      const leftX = margin;
       const rightX = margin + colW * 2;
 
-      // José izquierda
+      // José izq
       doc.setFont("times", "italic");
       doc.setFontSize(14);
       doc.setTextColor(28, 20, 8);
@@ -3804,7 +3329,7 @@ async function generatePDF(withShare = false) {
       doc.setTextColor(58, 44, 20);
       doc.text("DIOS", centerCenter, y + 58, { align: "center" });
 
-      // Camila derecha
+      // Camila der
       const sig = getSignatureFor(pageId);
       if (sig && sig.startsWith("data:image")) {
         try { doc.addImage(sig, "PNG", rightX + 12, y - 4, 85, 26); } catch (e) {}
@@ -3821,7 +3346,6 @@ async function generatePDF(withShare = false) {
       doc.setFontSize(6);
       doc.setTextColor(122, 104, 66);
       doc.text("Testigo simbólico", rightCenter, y + 72, { align: "center" });
-
       y += 95;
       doc.setTextColor(0);
     };
@@ -3886,7 +3410,8 @@ async function generatePDF(withShare = false) {
       "Hoja separadora de anexos",
       "Anexos 001 a 014",
       "Sección de participación de Cami",
-      "Dedicatoria de Cami para José"
+      "Dedicatoria de Cami para José",
+      "Hasta pronto, mi amor (despedida final)"
     ];
     idx.forEach(line => {
       if (y + 20 > pageH - margin) addPage();
@@ -3901,7 +3426,6 @@ async function generatePDF(withShare = false) {
       progress.value = ((i + 1) / 20) * 100;
 
       if (p.type === "acta") {
-        // Acta ceremonial multi-página
         const parts = paginateMainPage(p);
         for (const part of parts) {
           addPage();
@@ -3985,7 +3509,6 @@ async function generatePDF(withShare = false) {
         doc.setTextColor(106, 88, 54);
         doc.text("Lo que quiero prometerte · Lo que quiero escuchar de ti", pageW / 2, y, { align: "center" });
         y += 30;
-
         const startY = y;
         const colW = (contentW - 20) / 2;
         const leftX = margin;
@@ -4104,7 +3627,6 @@ async function generatePDF(withShare = false) {
         doc.setFontSize(6.5);
         doc.setTextColor(122, 104, 66);
         doc.text("Testigo simbólico", pageW / 2, by, { align: "center" });
-
         doc.setFont("times", "italic");
         doc.setFontSize(9);
         doc.setTextColor(106, 88, 54);
@@ -4112,7 +3634,6 @@ async function generatePDF(withShare = false) {
         continue;
       }
 
-      // Normal page
       const parts = paginateMainPage(p);
       for (const part of parts) {
         addPage();
@@ -4123,7 +3644,6 @@ async function generatePDF(withShare = false) {
         doc.setFontSize(8);
         doc.setTextColor(122, 104, 66);
         doc.text(`Contrato del Buen Comer · Página ${p.number}${partSuffix}`, pageW / 2, margin - 14, { align: "center" });
-
         doc.setFont("times", "bold");
         doc.setFontSize(16);
         doc.setTextColor(58, 44, 20);
@@ -4140,15 +3660,12 @@ async function generatePDF(withShare = false) {
         doc.setDrawColor(185, 154, 90);
         doc.line(margin + 40, y, pageW - margin - 40, y);
         y += 10;
-
         doc.setTextColor(41, 37, 31);
         for (const sec of part.sections) {
           if (sec.heading) writeHeading(sec.heading);
           writeText(stripHtml(sec.html), { size: 10.5 });
         }
-
         writeSignatures(p.id);
-
         const numDisplay = part.totalParts > 1
           ? `— ${p.number} · ${part.partNum}/${part.totalParts} —`
           : `— ${p.number} —`;
@@ -4195,7 +3712,6 @@ async function generatePDF(withShare = false) {
         doc.setFontSize(8);
         doc.setTextColor(122, 104, 66);
         doc.text(`Anexo ${a.number} · Contrato del Buen Comer${partSuffix}`, pageW / 2, margin - 14, { align: "center" });
-
         doc.setFont("times", "bold");
         doc.setFontSize(15);
         doc.setTextColor(58, 44, 20);
@@ -4210,21 +3726,18 @@ async function generatePDF(withShare = false) {
         doc.setDrawColor(185, 154, 90);
         doc.line(margin + 40, y, pageW - margin - 40, y);
         y += 8;
-
         if (part.partNum === 1) {
           doc.setFont("times", "italic");
           doc.setFontSize(10);
           doc.setTextColor(81, 64, 111);
           writeText(a.intro, { size: 10, style: "italic" });
         }
-
         doc.setTextColor(41, 37, 31);
         for (const sec of part.sections) {
           writeHeading(sec.heading);
           writeText(stripHtml(sec.html), { size: 10 });
         }
         writeSignatures(a.id);
-
         const numDisplay = part.totalParts > 1
           ? `— Anexo ${a.number} · ${part.partNum}/${part.totalParts} —`
           : `— Anexo ${a.number} —`;
@@ -4250,7 +3763,6 @@ async function generatePDF(withShare = false) {
     doc.setFontSize(10);
     doc.setTextColor(106, 88, 54);
     writeText("Este espacio es para ti. Para conocer lo que piensas, lo que cambiarías, lo que agregarías y todas esas cosas que quizá quieras decirme después de recorrer estas páginas.", { size: 10, style: "italic" });
-
     for (const [secKey, sec] of Object.entries(QUESTIONNAIRE)) {
       if (sec.proposals) {
         if (y + 40 > pageH - margin) addPage();
@@ -4302,7 +3814,7 @@ async function generatePDF(withShare = false) {
 
     /* DEDICATORIA DE CAMI */
     status.textContent = "Generando dedicatoria de Cami…";
-    progress.value = 90;
+    progress.value = 88;
     addPage();
     doc.setFillColor(245, 235, 216);
     doc.rect(0, 0, pageW, pageH, "F");
@@ -4330,10 +3842,53 @@ async function generatePDF(withShare = false) {
     }
     writeSignatures("dedication");
 
+    /* DESPEDIDA — HASTA PRONTO */
+    status.textContent = "Generando página de despedida…";
+    progress.value = 94;
+    const fwParts = paginateMainPage(FAREWELL_PAGE);
+    for (const part of fwParts) {
+      addPage();
+      doc.setFillColor(245, 235, 216);
+      doc.rect(0, 0, pageW, pageH, "F");
+      const partSuffix = part.totalParts > 1 ? ` (${part.partNum}/${part.totalParts})` : "";
+      doc.setFont("times", "italic");
+      doc.setFontSize(8);
+      doc.setTextColor(122, 104, 66);
+      doc.text(`Contrato del Buen Comer · Hasta pronto${partSuffix}`, pageW / 2, margin - 14, { align: "center" });
+      doc.setFont("times", "bold");
+      doc.setFontSize(16);
+      doc.setTextColor(58, 44, 20);
+      const tLines = doc.splitTextToSize(FAREWELL_PAGE.title, contentW);
+      tLines.forEach(l => { doc.text(l, pageW / 2, y + 8, { align: "center" }); y += 20; });
+      y += 4;
+      if (FAREWELL_PAGE.subtitle) {
+        doc.setFont("times", "italic");
+        doc.setFontSize(11);
+        doc.setTextColor(106, 88, 54);
+        doc.text(FAREWELL_PAGE.subtitle, pageW / 2, y, { align: "center" });
+        y += 16;
+      }
+      doc.setDrawColor(185, 154, 90);
+      doc.line(margin + 40, y, pageW - margin - 40, y);
+      y += 10;
+      doc.setTextColor(41, 37, 31);
+      for (const sec of part.sections) {
+        if (sec.heading) writeHeading(sec.heading);
+        writeText(stripHtml(sec.html), { size: 10.5 });
+      }
+      writeSignatures(FAREWELL_PAGE.id);
+      const numDisplay = part.totalParts > 1
+        ? `— Hasta pronto · ${part.partNum}/${part.totalParts} —`
+        : `— Hasta pronto —`;
+      doc.setFont("times", "italic");
+      doc.setFontSize(9);
+      doc.setTextColor(106, 88, 54);
+      doc.text(numDisplay, pageW / 2, pageH - 24, { align: "center" });
+    }
+
     /* CIERRE */
     progress.value = 100;
     status.textContent = "Documento generado. Descargando…";
-
     const filename = "Contrato_del_Buen_Comer_Camila_y_Jose.pdf";
     const blob = doc.output("blob");
     const file = new File([blob], filename, { type: "application/pdf" });
@@ -4373,9 +3928,7 @@ async function generatePDF(withShare = false) {
   }
 }
 
-/* ================================================================
-   INIT
-   ================================================================ */
+/* INIT */
 function init() {
   buildPages();
   initMusic();
