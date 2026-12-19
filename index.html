@@ -54,6 +54,96 @@ body::before{
   100%{transform:translateY(-115vh) rotate(320deg) scale(1.15);opacity:0;}
 }
 
+/* ═══════════════ PANTALLAS (SCREENS) ═══════════════ */
+.screen{display:none;}
+.screen.active{display:block;animation:screenFadeIn .55s ease both;}
+@keyframes screenFadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ═══════════════ PANTALLA INICIO ═══════════════ */
+#screenInicio{
+  min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 24px;text-align:center;position:relative;z-index:2;
+}
+#screenInicio .book-eyebrow{margin-bottom:26px;}
+#screenInicio .book-title{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.24em;margin-bottom:10px;}
+#screenInicio .book-subtitle{font-size:clamp(1.6rem,5vw,2.4rem);margin-bottom:14px;}
+#screenInicio .quote{max-width:620px;margin-bottom:44px;}
+.btn-inicio{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:22px 68px;margin-top:8px;
+  font-family:var(--font-title);font-size:clamp(.95rem,2.5vw,1.1rem);
+  letter-spacing:.38em;text-transform:uppercase;
+  color:#fffdf8;
+  background:linear-gradient(135deg,#b08d57,#8c6b4a);
+  border:none;border-radius:100px;cursor:pointer;
+  box-shadow:0 15px 40px rgba(140,107,74,.42), inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;
+  -webkit-appearance:none;-webkit-tap-highlight-color:transparent;
+  animation:inicioPulse 2.6s ease-in-out infinite;
+}
+.btn-inicio:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(140,107,74,.52), inset 0 1px 0 rgba(255,255,255,.22);}
+.btn-inicio:active{transform:translateY(-1px) scale(.97);}
+.btn-inicio-heart{font-size:1.25rem;line-height:1;animation:beat 2.8s ease-in-out infinite;display:inline-block;}
+@keyframes inicioPulse{
+  0%,100%{box-shadow:0 15px 40px rgba(140,107,74,.42), 0 0 0 0 rgba(176,141,87,.42), inset 0 1px 0 rgba(255,255,255,.22);}
+  50%{box-shadow:0 15px 40px rgba(140,107,74,.42), 0 0 0 14px rgba(176,141,87,0), inset 0 1px 0 rgba(255,255,255,.22);}
+}
+
+/* ═══════════════ PANTALLA MENÚ ═══════════════ */
+#screenMenu{
+  min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 20px;text-align:center;position:relative;z-index:2;
+}
+.menu-header{margin-bottom:8px;}
+.menu-header .book-eyebrow{margin-bottom:20px;}
+.menu-header .book-title{font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:.22em;}
+.menu-header .book-subtitle{font-size:clamp(1.4rem,4.4vw,2rem);}
+.menu-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:24px;max-width:900px;width:100%;margin-top:14px;
+}
+.menu-card{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:38px 22px;min-height:190px;
+  background:linear-gradient(180deg,#fffefa 0%,#fffdf8 40%,#fbf5ea 100%);
+  border:1px solid rgba(176,141,87,.4);
+  border-radius:4px;cursor:pointer;
+  box-shadow:0 12px 28px rgba(96,72,40,.12), inset 0 0 30px rgba(216,195,160,.12);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease;
+  -webkit-appearance:none;-webkit-tap-highlight-color:transparent;
+  position:relative;
+}
+.menu-card::before{content:'';position:absolute;inset:8px;border:1px solid rgba(176,141,87,.18);border-radius:2px;pointer-events:none;}
+.menu-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(96,72,40,.2);border-color:rgba(176,141,87,.65);}
+.menu-card:active{transform:translateY(-2px) scale(.99);}
+.menu-card-icon{font-size:2.4rem;line-height:1;}
+.menu-card-title{
+  font-family:var(--font-title);font-size:clamp(.82rem,2.2vw,.96rem);
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);line-height:1.4;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+
+/* ═══════════════ BOTÓN VOLVER ═══════════════ */
+.back-btn{
+  position:fixed;top:14px;left:14px;z-index:55;
+  padding:10px 18px;
+  font-family:var(--font-title);font-size:.66rem;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(176,141,87,.5);
+  border-radius:100px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(96,72,40,.18);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:transform .25s ease,box-shadow .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(96,72,40,.26);}
+.back-btn:active{transform:scale(.95);}
+
 /* ═══════════════ ORNAMENTOS Y COMPONENTES ═══════════════ */
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:40px 0;color:var(--gold);}
 .orn span{height:1px;width:clamp(50px,14vw,90px);background:linear-gradient(90deg,transparent,var(--gold-soft),var(--gold));opacity:.85;}
@@ -91,8 +181,9 @@ body::before{
 .bp-center p{text-align:center;font-size:clamp(.98rem,2.6vw,1.08rem);line-height:1.95;color:var(--ink-soft);font-weight:300;margin-bottom:16px;}
 .bp-center p:last-child{margin-bottom:0;}
 
-/* ═══════════════ LIBRO DEL CONTRATO ═══════════════ */
+/* ═══════════════ LIBRO ═══════════════ */
 .book-wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:18px 12px 0;}
+.screen .book-wrap{padding-top:70px;}
 .book-pages{
   display:flex;overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;scroll-behavior:smooth;
@@ -100,6 +191,7 @@ body::before{
   height:calc(100dvh - 170px);min-height:460px;max-height:900px;
   border-radius:4px;
 }
+.screen .book-pages{height:calc(100dvh - 230px);}
 .book-pages::-webkit-scrollbar{display:none;}
 .book-page{
   flex:0 0 100%;width:100%;height:100%;
@@ -134,7 +226,7 @@ body::before{
   margin:0 auto 10px;line-height:1.25;text-shadow:0 1px 0 rgba(255,255,255,.85);position:relative;padding-bottom:16px;
 }
 .book-page-num::before{content:'';position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold),var(--gold),transparent);border-radius:2px;opacity:.9;}
-.book-page-num::after{content:'❖';position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);font-size:.5rem;color:var(--gold);background:var(--paper);padding:0 6px;line-height:1;}
+.book-page-num::after{content:'❖';position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);font-size:.5rem;color:var(--gold);background:#fdf8ee;padding:0 6px;line-height:1;}
 .book-page-sub{text-align:center;font-family:var(--font-title);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;}
 .bp-part{text-align:center;font-family:var(--font-title);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
 
@@ -175,9 +267,9 @@ body::before{
 }
 .book-down-hint.visible{opacity:.92;transform:translateY(0);pointer-events:auto;}
 
-/* ═══════════════ DOCUMENTO SCROLL (BLANK + ACTA + VOTOS) ═══════════════ */
+/* ═══════════════ DOCUMENTO SCROLL ═══════════════ */
 .document{
-  position:relative;z-index:2;max-width:860px;margin:30px auto 0;
+  position:relative;z-index:2;max-width:860px;margin:70px auto 0;
   padding:76px 64px 84px;
   background:linear-gradient(180deg,#fffefa 0%,var(--paper) 35%,var(--paper-2) 100%);
   border-radius:3px;
@@ -368,7 +460,7 @@ body::before{
 .install-modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
 .install-modal-actions .btn{font-size:.66rem;padding:12px 22px;}
 
-/* ═══════════════ VISTA CELULAR (scroll section) ═══════════════ */
+/* ═══════════════ VISTA CELULAR ═══════════════ */
 body[data-view="mobile"] .document{min-width:0;width:100%;max-width:100%;padding:26px 14px 42px;box-shadow:0 8px 24px rgba(96,72,40,.14);}
 body[data-view="mobile"] .document::before{inset:6px;}
 body[data-view="mobile"] .document::after{inset:12px;}
@@ -431,10 +523,12 @@ body[data-view="mobile"] .toolbar{right:10px;bottom:10px;gap:6px;}
 body[data-view="mobile"] .btn{padding:10px 15px;font-size:.56rem;letter-spacing:.1em;}
 body[data-view="mobile"] .btn .v-icon{font-size:.8rem;}
 
-/* ═══════════════ RESPONSIVE PARA EL LIBRO ═══════════════ */
+/* ═══════════════ RESPONSIVE ═══════════════ */
 @media (max-width:700px){
   .book-wrap{padding:10px 6px 0;}
+  .screen .book-wrap{padding-top:64px;}
   .book-pages{height:calc(100dvh - 130px);min-height:440px;}
+  .screen .book-pages{height:calc(100dvh - 190px);}
   .book-page{padding:6px;}
   .bp-paper{padding:28px 16px 44px;}
   .bp-paper::before{inset:6px;}
@@ -482,6 +576,10 @@ body[data-view="mobile"] .btn .v-icon{font-size:.8rem;}
   .book-status{min-width:90px;gap:4px;}
   .bp-swipe-hint{font-size:.66rem;margin-top:18px;}
   .book-down-hint{font-size:.66rem;margin-top:4px;padding:6px 0;}
+  .back-btn{padding:8px 14px;font-size:.58rem;letter-spacing:.12em;top:10px;left:10px;}
+  .menu-card{padding:28px 16px;min-height:150px;}
+  .menu-card-icon{font-size:2rem;}
+  .btn-inicio{padding:18px 50px;font-size:.92rem;letter-spacing:.3em;}
 }
 @media (max-width:480px){
   .install-modal-content{padding:30px 22px 22px;}
@@ -495,7 +593,16 @@ body[data-view="mobile"] .btn .v-icon{font-size:.8rem;}
 body.exporting .book-pages{display:block;overflow:visible;height:auto;max-height:none;scroll-snap-type:none;}
 body.exporting .book-page{display:block;width:auto;height:auto;overflow:visible;padding:0 0 28px;break-after:page;page-break-after:always;}
 body.exporting .bp-paper{min-height:auto;animation:none !important;box-shadow:none !important;}
-body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-down-hint{display:none !important;}
+body.exporting .book-controls,
+body.exporting .music-fab,
+body.exporting .book-down-hint,
+body.exporting .toolbar,
+body.exporting #particles,
+body.exporting .toast,
+body.exporting .install-modal,
+body.exporting .back-btn,
+body.exporting #appIconSource{display:none !important;}
+body.exporting .screen:not(.active){display:none !important;}
 
 /* ═══════════════ IMPRESIÓN ═══════════════ */
 @media print{
@@ -504,7 +611,8 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
     background:#fff !important;padding:0 !important;overflow:visible !important;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
-  body::before,#particles,.toolbar,.toast,.install-modal,.music-fab,.book-controls,.book-down-hint{display:none !important;}
+  body::before,#particles,.toolbar,.toast,.install-modal,.music-fab,.book-controls,.book-down-hint,.back-btn{display:none !important;}
+  .screen:not(.active){display:none !important;}
   .book-wrap{max-width:100% !important;padding:0 !important;margin:0 !important;}
   .book-pages{display:block !important;overflow:visible !important;height:auto !important;max-height:none !important;}
   .book-page{display:block !important;width:auto !important;height:auto !important;overflow:visible !important;padding:0 !important;break-after:page;page-break-after:always;}
@@ -567,630 +675,696 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   </svg>
 </div>
 
-<!-- Canción de fondo — UN SOLO source con el nombre exacto del archivo -->
+<!-- Canción de fondo -->
 <audio id="bgMusic" loop preload="auto" playsinline src="canción1.mp3"></audio>
 
 <!-- Botón flotante de música -->
-<button class="music-fab" id="musicBtn" type="button" aria-label="Reproducir o pausar música">
+<button class="music-fab" id="musicBtn" type="button" aria-label="Reproducir o pausar música" style="display:none;">
   <span class="mf-icon" id="musicIcon">🔇</span>
   <span class="mf-label">canción1</span>
 </button>
 
 <!-- ═══════════════════════════════════════════════════════════
-     LIBRO: CONTRATO DEL BUEN COMER
+     PANTALLA INICIO
      ═══════════════════════════════════════════════════════════ -->
-<section class="book-wrap" id="bookWrap" aria-label="Contrato del Buen Comer">
-  <div class="book-pages" id="bookPages">
-
-    <!-- 0. PORTADA -->
-    <article class="book-page" data-book-page="0">
-      <div class="bp-paper bp-paper-cover">
-        <p class="book-eyebrow">Instrumento Privado · CBC-001/2026</p>
-        <h1 class="book-title">Contrato del Buen Comer</h1>
-        <p class="book-subtitle">José Manuel &amp; Camila</p>
-        <div class="orn"><span></span><i>❖</i><span></span></div>
-        <p class="quote">Acuerdo particular de cariño, desayunos, travesuras y otras necesidades del corazón.</p>
-        <div class="folio-box">
-          <p><strong>Folio:</strong> CBC-69-BESOS-MANOS-Y-OTRAS-INTENCIONES-001</p>
-          <p><strong>Expediente:</strong> Clasificado por exceso de enamoramiento y propuestas indecorosas.</p>
-          <p><strong>Nivel de riesgo:</strong> Alto cuando las partes se encuentren a solas y demasiado cerquita.</p>
-          <p><strong>Fecha de celebración:</strong> 18 de diciembre de 2026.</p>
-          <p><strong>Estado del documento:</strong> Vigente hasta nuevo aviso, antojo o negociación especial.</p>
-        </div>
-        <p class="quote">Celebrado entre dos personas que se quieren muchísimo y que han decidido convertir algo tan cotidiano como desayunar en una bonita excusa para cuidarse, consentirse y compartir algunas travesuras… especialmente cuando por fin puedan hacerlo en persona.</p>
-        <div class="orn"><span></span><i>❖</i><span></span></div>
-        <p class="lead"><strong>PARTE I. CUERPO PRINCIPAL DEL CONTRATO</strong></p>
-        <p class="bp-swipe-hint">Desliza para pasar página <span>→</span></p>
-      </div>
-    </article>
-
-    <!-- 1. PRESENTACIÓN -->
-    <article class="book-page" data-book-page="1">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 1</h2>
-        <p class="book-page-sub">Presentación</p>
-        <div class="bp-center">
-          <p>A ver, mi amor, resulta que aquí tu hombre ha decidido ponerse un poquito creativo y preparar este pequeño contrato. ¿Y por qué? Pues porque quiero consentirte, cuidarte y acompañarte en eso de empezar a desayunar mejor… y de paso, ir dejando por escrito todas las ganas que tengo de consentirte de verdad cuando por fin estemos juntos.</p>
-          <p>Tú me has contado que quieres mejorar tus desayunos y cuidar un poquito más de ti, así que se me ocurrió hacer algo bonito con esa idea… algo que también me dé permiso de ser un poco más atrevido contigo, aunque por ahora solo pueda serlo con palabras.</p>
-          <p>La idea es sencilla: que disfrutes tus desayunitos, que tengas algo rico para comenzar el día y que poco a poco vayas haciendo de ese momento una costumbre bonita. Puede ser un buevito, una frutita, un cerealito con lechita, un vasito de chocho milk o cualquier cosa que se te antoje… o lo que se nos antoje a los dos cuando algún día desayunemos juntos.</p>
-          <p>Y claro, aquí tu hombre está dispuesto a cooperar con ideas, recetas, antojitos y una que otra recompensa bastante convincente. Aunque debo advertirte que este documento contiene algunas cláusulas sospechosamente coquetas, ciertas propuestas indecorosas y una que otra intención que quizá no sea precisamente desayunar… sino algo mucho más sabroso, para cuando por fin pueda cumplirlas en persona.</p>
-          <p>Quiero que este contrato sea algo bonito para los dos, algo que puedas abrir cuando quieras, leer de vez en cuando y que te saque una sonrisita… o que te ponga un poquito colorada. Que encuentres en sus páginas un poquito de humor, mucho cariño y recordatorios de que hay alguien que quiere verte bien y que disfruta muchísimo consentirte.</p>
-          <p>Así que nada, mi niña bonita, queda inaugurado nuestro Contrato del Buen Comer. Tú pones de tu parte cuando quieras y yo pongo todo mi amor, mis ocurrencias y mis ganas de consentirte.</p>
-          <p class="bp-hand">¡Trato hecho, señorita! ❤️</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 2. IDENTIFICACIÓN DE LAS PARTES -->
-    <article class="book-page" data-book-page="2">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 2</h2>
-        <p class="book-page-sub">Identificación de las Partes</p>
-        <div class="bp-center">
-          <p>Para efectos de este acuerdo, comparecen las siguientes personas:</p>
-          <p><strong style="color:var(--accent);">PRIMERA PARTE:</strong> Camila Oropeza López, también conocida por los siguientes títulos honoríficos: mi amor, mi vida, mi preciosa, mi niña bonita, mi corazón, mi consentida y la dueña de mis pensamientos.</p>
-          <p><strong style="color:var(--accent);">SEGUNDA PARTE:</strong> José Manuel Navarrete Vázquez, también conocido como el amor de tu vida, tu hombre, tu enamorado, tu prenovio y tu masho, cuya principal especialidad consiste en estar demasiado enamorado de la primera parte y buscar cualquier pretexto para consentirla.</p>
-          <p><strong style="color:var(--accent);">Denominación conjunta:</strong> Cuchurrumino y Cuchurrumina.</p>
-        </div>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Naturaleza de la relación contractual</h4>
-          <p>Ambas partes reconocen que este acuerdo se celebra desde el cariño, la confianza, el respeto y las ganas de acompañarse… y de jugar un poquito más de lo que conviene cuando la distancia deje de interponerse.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 2 · Ausencia de obligaciones afectivas</h4>
-          <p>Ninguna disposición de este documento podrá interpretarse como una obligación de comer, una exigencia o una condición para recibir amor.</p>
-        </article>
-      </div>
-    </article>
-
-    <!-- 3. OBJETO DEL CONTRATO -->
-    <article class="book-page" data-book-page="3">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 3</h2>
-        <p class="book-page-sub">Objeto del Contrato</p>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Objeto principal</h4>
-          <p>El presente contrato tiene por objeto acompañar a mi amor en su propósito de procurar una alimentación más ordenada y comenzar sus mañanas con un desayunito.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 2 · Finalidad afectiva</h4>
-          <p>La segunda parte se compromete a brindar apoyo, cariño, paciencia y palabras bonitas durante este propósito, procurando que el cuidado personal nunca se convierta en una preocupación o una carga.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 3 · Desayunos oficialmente reconocidos</h4>
-          <p>Para efectos ilustrativos, se considerarán desayunos válidos, entre otros:</p>
-          <ul>
-            <li>Un buevito preparado como más se te antoje.</li>
-            <li>Una frutita.</li>
-            <li>Un cerealito con lechita.</li>
-            <li>Un vasito de chocho milk.</li>
-            <li>Un pancito, unas tortillitas o cualquier otra cosita rica.</li>
-            <li>Cualquier desayuno que te haga decir: «Ay, qué rico».</li>
-          </ul>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 4 · Libertad de elección</h4>
-          <p>La primera parte conservará siempre la libertad de decidir qué desea comer, cuándo hacerlo y cómo organizar sus alimentos.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 5 · Cláusula del corazón contento</h4>
-          <p>Se reconoce oficialmente la validez del antiguo principio: «Barriga llena, corazón contento». La segunda parte añade que un buen desayuno siempre es mejor cuando se disfruta sin prisas y con buena compañía.</p>
-        </article>
-      </div>
-    </article>
-
-    <!-- 4. COMPROMISOS DE JOSÉ MANUEL -->
-    <article class="book-page" data-book-page="4">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 4</h2>
-        <p class="book-page-sub">Compromisos de José Manuel</p>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Asistencia culinaria y emocional</h4>
-          <p>José Manuel procurará acompañar a Camila con ideas sencillas, recetas, antojitos y palabras de ánimo.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 2 · Paciencia absoluta</h4>
-          <p>Si algún día no se puede desayunar como se había pensado, no habrá reclamos, malos gestos ni interrogatorios. Se vuelve a intentar cuando se pueda. Este contrato no es una auditoría alimenticia, señoría.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 3 · Atención a los antojos</h4>
-          <p>La segunda parte procurará escuchar las preferencias de la primera parte y recordar aquellas cositas que le gustan.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 4 · Reconocimiento de avances</h4>
-          <p>Cualquier pequeño esfuerzo podrá celebrarse con palabras bonitas, una invitación especial o alguna recompensa de naturaleza afectiva, sin que estas se conviertan en una condición.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 5 · Recordatorios cariñosos</h4>
-          <p>Se autoriza a la segunda parte a utilizar expresiones tales como:</p>
-          <ul>
-            <li>«Buenos días, mi niña bonita. ¿Ya desayunaste?».</li>
-            <li>«Ándale, mi amor, vamos a desayunar algo rico».</li>
-            <li>«¿Qué se le antoja hoy a la señorita más preciosa?».</li>
-            <li>«Un buevito y una frutita no suenan nada mal».</li>
-            <li>«No se me vaya a quedar sin desayunar mi niña bonita».</li>
-            <li>«¿Y si primero te doy una buena besuqueada y después desayunamos… cuando por fin pueda dártela?».</li>
-            <li>«A ver, señorita, ¿qué se le antoja: un desayunito o una propuesta indecorosa para cuando nos veamos?».</li>
-          </ul>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 6 · Cláusula de coquetería autorizada</h4>
-          <p>La segunda parte queda facultada para formular propuestas de naturaleza ligeramente traviesa, incluyendo, sin limitarse a:</p>
-          <ul>
-            <li>«Una manoseada y un cerealito, ¿o qué?… cuando por fin pueda dártela».</li>
-            <li>«Yo preparo el desayuno, pero tú me debes el postre… y no me refiero al de la mesa, cuando por fin estemos juntos».</li>
-            <li>«¿Y si te consiento la pancita y después vemos qué más se nos antoja… el día que por fin te tenga cerca?».</li>
-            <li>«No sé qué se me antoja más: prepararte el desayuno o tenerte cerquita y bien agarradita cuando por fin podamos vernos».</li>
-            <li>«Señorita, tengo una propuesta indecorosa y no precisamente culinaria… y la guardo para cuando por fin estemos juntos».</li>
-            <li>«¿Y esa carita? Ven, que tu hombre tiene ganas de besuquearte… y de manosearte un rato el día que por fin te tenga enfrente».</li>
-            <li>«Una nalgadita de buenos días tampoco estaría nada mal… y si se convierte en más, mejor, cuando por fin pueda dártela».</li>
-          </ul>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 7 · Recompensas extraordinarias</h4>
-          <p>Se reconocen como posibles recompensas una buena besuqueada, una manoseada, caricias, una nalgadita juguetona, una sesión de besos bastante prolongada y cualquier otra muestra de intimidad que ambos deseen compartir… cuando por fin la distancia deje de interponerse y las ganas de ambos coincidan.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 8 · Consentimiento obligatorio</h4>
-          <p>Las propuestas anteriores son invitaciones y bromas, nunca obligaciones. Cualquier contacto físico o acercamiento íntimo dependerá siempre de la voluntad y comodidad de ambos… aunque la segunda parte promete ser muy persuasivo el día que por fin puedan verse.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 9 · Prohibición de regaños</h4>
-          <p>Queda prohibido utilizar este documento para hacer sentir culpable a la primera parte por no desayunar, cambiar de opinión o tener un día complicado.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 10 · Amor sin condiciones</h4>
-          <p>La segunda parte declara que su cariño no depende de los desayunos, los horarios ni de ninguna disposición de este contrato.</p>
-        </article>
-      </div>
-    </article>
-
-    <!-- 5. COMPROMISOS DE CAMILA -->
-    <article class="book-page" data-book-page="5">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 5</h2>
-        <p class="book-page-sub">Compromisos de Camila</p>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Espacio de libre expresión</h4>
-          <p>Este apartado queda reservado exclusivamente para la primera parte.</p>
-          <p>Mi amor, este espacio te pertenece por completo. Aquí podrás escribir tus propios compromisos, propuestas, ideas, peticiones y cualquier otra disposición que quieras incorporar a nuestro acuerdo.</p>
-          <p>Puedes pedir más desayunitos, más citas, más atención, más consentimientos o incluso agregar alguna cláusula especial para que tu hombre tenga que cumplir alguno de tus antojitos.</p>
-          <p>No hay respuestas correctas, no hay obligaciones y no tienes que escribir nada que no quieras.</p>
-          <p style="text-align:center;font-family:var(--font-title);font-size:.8rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-top:22px;margin-bottom:6px;">Disposiciones propuestas por la primera parte:</p>
-          <textarea class="cami-textarea" id="cami-compromisos" placeholder="Escribe aquí tus compromisos, propuestas, ideas, peticiones… lo que tú quieras agregar a nuestro acuerdo. ✍️" aria-label="Compromisos de Camila" spellcheck="true" autocomplete="off"></textarea>
-          <p class="cami-textarea-note">Se guarda automáticamente en tu dispositivo</p>
-          <p style="text-align:center;font-style:italic;color:var(--gold);margin-top:18px;letter-spacing:.02em;">Huella de la primera parte: _______________________________</p>
-        </article>
-      </div>
-    </article>
-
-    <!-- 6. DERECHOS Y GARANTÍAS -->
-    <article class="book-page" data-book-page="6">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 6</h2>
-        <p class="book-page-sub">Derechos y Garantías</p>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Derecho a decidir</h4>
-          <p>Camila podrá elegir libremente sus alimentos, horarios y preferencias.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 2 · Derecho a cambiar de opinión</h4>
-          <p>Si primero quiere fresas y después quiere otra cosa, podrá cambiar de opinión. Si pide un antojito y luego ya no se le antoja, se respetará su decisión. No habrá multas por antojos cancelados.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 3 · Derecho a descansar</h4>
-          <p>Se reconoce que hay días de sueño, cansancio y pendientes. El descanso también es una forma de cuidarse.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 4 · Derecho a recibir cariño</h4>
-          <p>La primera parte podrá solicitar muestras de afecto, atención, compañía y cualquier otra forma de cariño que le haga sentir querida.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 5 · Garantía de consentimiento</h4>
-          <p>Ninguna muestra de afecto o acercamiento íntimo deberá darse por sentada. Todo se compartirá porque ambos quieran.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 6 · Garantía de amor permanente</h4>
-          <p>No necesitas desayunar para que te quiera, cumplir una cláusula para que quiera estar contigo ni presentar comprobantes de ninguna clase.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 7 · Garantía de autonomía</h4>
-          <p>La primera parte conservará siempre su libertad, sus espacios y el derecho de expresar lo que quiere y lo que no quiere.</p>
-        </article>
-      </div>
-    </article>
-
-    <!-- 7. DISPOSICIONES PARA EL FUTURO -->
-    <article class="book-page" data-book-page="7">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 7</h2>
-        <p class="book-page-sub">Disposiciones para el Futuro</p>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Proyecto de desayunos en pareja</h4>
-          <p>Se establece como una de las aspiraciones más bonitas de la segunda parte la posibilidad de compartir algún día las mañanas bajo el mismo techo.</p>
-          <p>Se contempla la siguiente escena:</p>
-          <p class="dialogue-quote">«Buenos días, mi niña bonita. Ya está tu desayunito».</p>
-          <p>Y ahí estará mi amor, toda dormidita, despeinada, con su pijama de Coca, probablemente pidiendo otros cinco minutitos antes de levantarse.</p>
-          <p>Y claro que se los voy a dar. Me acercaré a darte un beso, te abrazaré mientras despiertas y te recordaré que te ves preciosa incluso con el cabello todo despeinado.</p>
-          <p>Después te llevaré algo rico para desayunar, porque no pienso dejar que mi niña bonita tenga que levantarse si todavía quiere quedarse un ratito más entre las cobijitas.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 2 · Obligación voluntaria de consentir</h4>
-          <p>Tu hombre procurará aprender a preparar tus comidas favoritas, conocer tus antojos y descubrir nuevas maneras de hacerte sonreír.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 3 · Cláusula de maternidad y antojos</h4>
-          <p>Se deja constancia de una de las ilusiones que tu hombre guarda para el futuro: que, cuando llegue el momento adecuado y ambos decidamos formar nuestra familia, yo pueda embarazarte y acompañarte durante esa etapa tan especial.</p>
-          <p>Y pum: te embaracé. Así, de repente, sin aviso y con todo el amor del mundo. Y desde luego, mi amor, no pienso dejarte sola con todo lo que implica. Me comprometo a cuidarte, estar pendiente de cómo te sientes, acompañarte a tus consultas, procurar que descanses y ayudarte en todo lo que necesites.</p>
-          <p>También queda establecido que tus antojos tendrán atención preferencial. Si se te antojan fresas, habrá fresas; si quieres algo a medianoche, buscaremos la manera de conseguirlo; si un día quieres una cosa y al siguiente otra completamente distinta, pues habrá que adaptarse. ¡Usted no se preocupe, mi amor!</p>
-          <p>Y algo más: yo me encargaré personalmente de tus alimentos, de tus comidas, de tus antojos y de cada capricho que se te antoje. Yo cocino, yo te consiento, yo me ocupo de que no te falte nada. Quiero consentirte durante esa etapa, ayudarte con lo que necesites y procurar que te sientas acompañada, querida y cuidada. Y cuando tengas días difíciles, también quiero estar ahí para hacerte las cosas un poquito más fáciles.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 4 · Cláusula de proximidad</h4>
-          <p>Se reconoce que compartir una casa también implicará abrazos espontáneos, besos en la cocina, caricias mientras se prepara la comida y alguna que otra interrupción sospechosa durante las labores domésticas.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 5 · Disposición de doble intención</h4>
-          <p>Se deja abierta la posibilidad de que, en nuestro futuro hogar, un desayuno termine en una larga sesión de besuqueadas y otras actividades de mutuo agrado. La hora de finalización quedará sujeta a las circunstancias y, sobre todo, a las ganas de ambos.</p>
-        </article>
-      </div>
-    </article>
-
-    <!-- 8. MODIFICACIONES DEL CONTRATO -->
-    <article class="book-page" data-book-page="8">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 8</h2>
-        <p class="book-page-sub">Modificaciones del Contrato</p>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Derecho de modificación</h4>
-          <p>La primera parte podrá modificar, ampliar o corregir sus propias aportaciones cuando lo considere conveniente.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 2 · Protección de la autoría</h4>
-          <p>Una vez que Camila haya escrito o modificado su apartado, José Manuel se compromete a respetar íntegramente sus palabras y decisiones. No podrá alterar lo que ella haya escrito sin su autorización.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 3 · Nuevas cláusulas</h4>
-          <p>Podrán incorporarse disposiciones adicionales relacionadas con desayunos en cama, tardes de antojitos, citas, caricias, planes y otras actividades de mutuo interés.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 4 · Cláusula de negociación</h4>
-          <p>Cualquier modificación que implique aumentar los privilegios de la primera parte podrá ser aceptada por la segunda parte sin necesidad de demasiadas deliberaciones.</p>
-          <p>Se advierte que la segunda parte podría mostrarse especialmente cooperativa ante solicitudes de atención y consentimientos.</p>
-        </article>
-      </div>
-    </article>
-
-    <!-- 9. VIGENCIA Y TERMINACIÓN -->
-    <article class="book-page" data-book-page="9">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 9</h2>
-        <p class="book-page-sub">Vigencia y Terminación</p>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Vigencia</h4>
-          <p>El presente contrato tendrá vigencia simbólica desde el momento en que ambas partes decidan aceptarlo.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 2 · Terminación</h4>
-          <p>Cualquiera de las partes podrá dejar sin efecto este acuerdo cuando así lo desee, sin reclamos ni consecuencias afectivas.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 3 · Cláusula de supervivencia</h4>
-          <p>Aunque el contrato llegue a terminar, el cariño, la confianza y las ganas de compartir momentos juntos podrán continuar sin necesidad de renovar el documento.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 4 · Disposición final</h4>
-          <p>Este contrato no sustituye la libertad personal de ninguna de las partes. Su finalidad es acompañar, consentir y recordar que cuidarse también puede ser algo bonito.</p>
-        </article>
-      </div>
-    </article>
-
-    <!-- 10. ACEPTACIÓN Y FORMALIZACIÓN -->
-    <article class="book-page" data-book-page="10">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Página 10</h2>
-        <p class="book-page-sub">Aceptación y Formalización</p>
-        <div class="bp-center">
-          <p>Leído el presente documento, ambas partes reconocen que su propósito es acompañar un pequeño deseo de bienestar con grandes cantidades de cariño, complicidad y algunas ocurrencias bastante particulares.</p>
-          <p>La primera parte queda en completa libertad de aceptar, modificar o rechazar cualquier disposición.</p>
-          <p>La segunda parte manifiesta que su intención es cuidar, consentir, acompañar y hacer sonreír a Camila, sin convertir este acuerdo en una exigencia.</p>
-          <p>Y como todo contrato de semejante importancia merece sus formalidades, se reservan los siguientes espacios para dejar constancia simbólica de su aceptación.</p>
-        </div>
-        <div class="sig-block" id="contrato-signatures"></div>
-      </div>
-    </article>
-
-    <!-- 11. TESTIGOS DE HONOR -->
-    <article class="book-page" data-book-page="11">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Testigos de Honor</h2>
-        <p class="book-page-sub">Representantes oficiales</p>
-        <div class="witness-grid">
-          <div class="witness">
-            <p class="w-name">Sis</p>
-            <p class="w-role">Representante oficial de José Manuel</p>
-          </div>
-          <div class="witness">
-            <p class="w-name">Señor Gato</p>
-            <p class="w-role">Representante oficial de Camila</p>
-          </div>
-        </div>
-        <div class="orn small"><span></span><i>✦</i><span></span></div>
-        <h4 class="a-title" style="text-align:center;border-bottom:none;margin-bottom:16px;">Declaración Final de las Partes</h4>
-        <div class="bp-center">
-          <p>Nosotros, Cuchurrumino y Cuchurrumina, reconocemos que este documento se acepta con cariño, humor, confianza y muchas ganas de compartir cosas bonitas… y algunas no tan inocentes, cuando por fin la distancia lo permita.</p>
-          <p>Sellado con huellitas, un poquito de picardía y sujeto a futuras negociaciones.</p>
-        </div>
-        <p class="bp-hand" style="margin-top:24px;">Cuchurrumino y Cuchurrumina. ❤️</p>
-      </div>
-    </article>
-
-    <!-- 12. ANEXO 001 -->
-    <article class="book-page" data-book-page="12">
-      <div class="bp-paper">
-        <p class="bp-part">Parte II · Anexos Especiales</p>
-        <h2 class="book-page-num">Anexo 001</h2>
-        <p class="book-page-sub">Disposiciones para el Cuidado de Mi Amor Durante su Viaje</p>
-        <div class="folio-box">
-          <p><strong>Folio complementario:</strong> VIAJE-001-CUIDADO-Y-EXTRAÑAMIENTO.</p>
-          <p><strong>Clasificación:</strong> Asunto de interés sentimental.</p>
-          <p><strong>Autoridad emisora:</strong> Tu hombre, que te va a extrañar muchísimo.</p>
-        </div>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 1 · Alimentación y desayunos</h4>
-          <p>Se recomienda a mi niña bonita procurar comer adecuadamente durante su viaje. No se vale sobrevivir todo el día con dos galletitas y un traguito de agua, señorita. Disfruta la comida, prueba cosas ricas y procura no olvidarte de desayunar cuando tengas oportunidad.</p>
-          <p>No hace falta que sigas un menú específico. Simplemente busca algo que te guste, que se te antoje y que te ayude a tener energía para disfrutar el día.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 2 · Hidratación y descanso</h4>
-          <p>Se recomienda tomar agüita, descansar cuando sea necesario y no exigirte demasiado. Disfruta, camina, conoce y diviértete, pero también date tus pausitas. No tienes que terminar agotada para aprovechar cada día.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 3 · Seguridad y precauciones</h4>
-          <p>Se solicita prestar atención a tus pertenencias, cuidar tus cosas, procurar utilizar rutas seguras y evitar caminar distraída mirando el teléfono. Ten cuidado con las personas que no conoces y no te alejes con alguien en quien no tengas confianza.</p>
-          <p>Más vale tener un poquito de cuidado que pasar un mal rato. Quiero que disfrutes cada lugar, pero también quiero que estés segura, mi amor.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 4 · Disfrute del viaje</h4>
-          <p>Queda expresamente autorizado que Camila disfrute muchísimo, tome fotografías si quiere, conozca lugares, pruebe comidas, se ría, descanse y haga recuerdos preciosos.</p>
-          <p>No existe obligación de enviar fotografías, reportes, ubicaciones ni comprobantes de ninguna clase. Este documento no es una oficina de vigilancia, aunque su autor sí sea un enamorado bastante preguntón de vez en cuando.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 5 · Comunicación sin obligaciones</h4>
-          <p>No tendrás que estar pendiente del teléfono ni sentirte obligada a llamar o escribir. Si tienes ganas de contarme algo, me encantará leerte. Si estás ocupada disfrutando, yo voy a entenderlo.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 6 · Regreso seguro</h4>
-          <p>Se solicita tu regreso con bien, con muchas historias que contar y con esa sonrisa tuya que tanto me gusta.</p>
-        </article>
-        <article class="articulo">
-          <h4 class="a-title">Artículo 7 · Cláusula de extrañamiento</h4>
-          <p>Se informa a la primera parte que, durante su ausencia, la segunda parte podría presentar síntomas de extrañamiento, tales como pensar en ella, recordar sus conversaciones, querer contarle cosas y acumular unas cuantas ganas de volver a tenerla cerquita.</p>
-          <p>El tratamiento recomendado consiste en paciencia, una buena conversación y una bienvenida bastante especial cuando llegue el momento.</p>
-        </article>
-        <div class="orn small"><span></span><i>✦</i><span></span></div>
-        <div class="bp-center">
-          <p>Mi amor, disfruta muchísimo. Cuídate, come rico, toma agüita, descansa y vive cada momento. No te preocupes por nada de este lado. Quiero que tengas una experiencia preciosa y que regreses con bien.</p>
-        </div>
-        <p class="bp-hand">Te voy a extrañar muchísimo, mi niña bonita. ❤️</p>
-        <p style="text-align:center;font-style:italic;color:var(--gold);margin-top:18px;letter-spacing:.02em;">Huella ilustrativa de aceptación del anexo: ______________________</p>
-      </div>
-    </article>
-
-    <!-- 13. ANEXO 002 -->
-    <article class="book-page" data-book-page="13">
-      <div class="bp-paper">
-        <h2 class="book-page-num">Anexo 002</h2>
-        <p class="book-page-sub">Hasta Pronto, Camila</p>
-        <div class="folio-box">
-          <p><strong>Folio sentimental:</strong> HASTA-PRONTO-TE-ESPERO-001.</p>
-          <p><strong>Estado:</strong> Corazón temporalmente en espera.</p>
-          <p><strong>Destinataria:</strong> La dueña de mis pensamientos bonitos.</p>
-          <p><strong>Remitente:</strong> Tu hombre, que ya está contando los días para volver a compartir contigo.</p>
-        </div>
-        <p class="bp-hand" style="margin-bottom:18px;text-align:left;font-size:1.5rem;">Mi amor:</p>
-        <div class="bp-center" style="text-align:left;">
-          <p style="text-align:justify;">No sé muy bien cómo comenzar esta carta, porque cuando se trata de ti siempre termino teniendo muchísimas cosas que decir. Quisiera encontrar las palabras exactas para explicarte cuánto te voy a extrañar, cuánto voy a pensar en ti y lo mucho que voy a desear que estés bien durante todos esos días. Pero creo que, aunque escribiera páginas y páginas, todavía me quedarían cosas por decirte.</p>
-          <p style="text-align:justify;">Quiero que disfrutes muchísimo este viaje, mi niña bonita. Quiero que conozcas, que sonrías, que te sorprendas con cada lugar y que tengas momentos tan bonitos que, cuando los recuerdes, vuelvas a sonreír. Me gustaría que cada día te deje algo especial, alguna experiencia que guardes con cariño y alguna historia que después puedas contarme. No quiero que te preocupes por mí ni que sientas que tienes que estar pendiente de escribirme. Tú disfruta, mi amor. Vive cada momento con tranquilidad. Yo voy a estar feliz de saber que estás conociendo cosas nuevas y haciendo recuerdos bonitos.</p>
-          <p style="text-align:justify;">Claro que te voy a extrañar. Muchísimo. Voy a extrañar nuestras conversaciones, nuestras ocurrencias, nuestras partidas de CODcito, esas pequeñas costumbres que hemos ido haciendo nuestras y hasta esos ratitos en los que simplemente estamos ahí, acompañándonos a nuestra manera. También voy a extrañar escucharte, saber de ti y tener la oportunidad de compartir contigo cualquier tontería del día. Quizá en algún momento me den ganas de contarte algo y me acuerde de que estás lejos, o vea alguna cosa que me gustaría enseñarte. Y seguramente pensaré: «Esto se lo tengo que contar a Camí». Porque así eres tú, mi amor: te has ido haciendo un lugar muy bonito en mis pensamientos, incluso en esas cosas pequeñas que parecen no tener importancia.</p>
-          <p style="text-align:justify;">Y aunque te extrañe, quiero que sepas que no voy a convertir esa distancia en una preocupación para ti. No quiero que sientas que tienes que responderme rápido, que tienes que llamarme o que debes estar pendiente de mí. Si puedes y te nace hablar conmigo, me va a dar muchísima alegría. Si estás ocupada, si estás cansada o si simplemente quieres disfrutar de lo que estás viviendo, también estará bien. Quiero que tengas la libertad de vivir tu viaje plenamente. Mi cariño no necesita que estés conectada todo el tiempo para seguir aquí.</p>
-          <p style="text-align:justify;">Hay algo que siempre te digo y que quiero volver a escribirte porque para mí tiene un significado muy especial: todo este amor que tengo no es mío, es tuyo. Por eso soy tan directo cuando te digo que te quiero, por eso busco tantas maneras de expresártelo y por eso a veces termino escribiéndote muchísimo. No quiero guardarme todo ese cariño como si fuera algo que tuviera que esconder. Siento que todo ese amor que llevo dentro te pertenece, y me gusta entregártelo en palabras, en detalles, en ocurrencias y en todas esas pequeñas maneras que encuentro para recordarte lo importante que eres para mí.</p>
-          <p style="text-align:justify;">Quiero que sepas que aquí voy a estar, mi preciosa. Voy a esperar tus historias, tus anécdotas, tus ocurrencias y todo aquello que quieras compartir conmigo cuando regreses. Y cuando vuelvas, voy a recibirte con el mismo amor de siempre y con más, porque mientras pasan los días este cariño sigue creciendo. Es como una bolita de nieve que comienza siendo pequeña y que, conforme va rodando, va recogiendo más y más nieve. Así siento que crece lo que tengo por ti: con cada conversación, cada recuerdo, cada risa y cada momento que compartimos, se va haciendo más grande.</p>
-          <p style="text-align:justify;">Y cuando regreses, además de escuchar todas tus historias, voy a tener una cantidad considerable de tiempo que recuperar contigo. Quiero volver a compartir nuestras ocurrencias, tenerte cerquita y, si la señorita lo permite, darte una buena besuqueada de bienvenida. Porque sí, mi amor, también hay ciertas actividades que no se pueden realizar correctamente a través de una pantalla.</p>
-          <p style="text-align:justify;">También pienso en todas esas cosas que todavía tenemos pendientes. En ese primer abrazo que algún día podremos darnos, en ese momento en que por fin ya no tengamos que imaginarnos cómo sería estar cerquita, en poder mirarte y tenerte frente a mí. Me hace ilusión pensar que algún día podremos compartir muchas de esas cosas sencillas que ahora vivimos a la distancia. Y mientras llega ese momento, quiero seguir construyendo contigo, sin prisas, con paciencia y con muchísimo cariño.</p>
-          <p style="text-align:justify;">Mi niña bonita, cuídate mucho. Come rico, descansa, toma agüita y disfruta. No te olvides de ti entre tantos lugares y tantas experiencias nuevas. Quiero que estés bien, que te sientas tranquila y que puedas disfrutar cada día. Y si en algún momento te acuerdas de mí, espero que sea con una sonrisita, sabiendo que por aquí hay alguien que te quiere muchísimo y que está deseando volver a compartir contigo.</p>
-          <p style="text-align:justify;">Le pido a Dios que te acompañe, que te cuide en cada camino, que te dé tranquilidad y que permita que tengas un viaje precioso. Que regreses con bien, con muchas historias y con el corazón contento. Yo, por mi parte, voy a seguir aquí, queriéndote, pensando en ti y encontrando nuevas maneras de hacerte llegar todo ese amor que, como siempre te digo, no es mío: es tuyo.</p>
-          <p style="text-align:justify;">Te voy a extrañar muchísimo, mi amor. Más de lo que seguramente voy a saber explicarte cuando llegue el momento. Pero también me va a dar mucha alegría imaginarte disfrutando, descubriendo y viviendo algo bonito. Así que vete tranquila, mi vida. Disfruta mucho. No te preocupes por la distancia; por aquí hay un corazón que te espera con muchísimo cariño.</p>
-          <p style="text-align:justify;">Hasta pronto, mi niña bonita. Que Dios te cuide siempre.</p>
-          <p style="text-align:justify;">Y recuerda que, aunque este contrato tenga cláusulas de desayunos, algunas propuestas bastante sospechosas y uno que otro artículo de doble intención, hay una sola cosa que quiero que te quede clarísima: te quiero, quiero verte bien y me hace ilusión seguir compartiendo contigo todo lo bonito que podamos construir.</p>
-        </div>
-        <p style="font-family:var(--font-hand);font-size:1.5rem;color:var(--accent);text-align:center;margin-top:24px;">Con todo mi amor,</p>
-        <p style="font-family:var(--font-hand);font-size:1.7rem;color:var(--accent);text-align:center;margin-top:6px;">José Manuel Navarrete Vázquez</p>
-        <p style="text-align:center;font-style:italic;color:var(--ink-soft);margin-top:4px;">Tu hombre, tu masho, que te ama demasiado.</p>
-      </div>
-    </article>
-
-    <!-- 14. DISPOSICIÓN FINAL -->
-    <article class="book-page" data-book-page="14">
-      <div class="bp-paper bp-paper-cover">
-        <h2 class="book-page-num">Disposición Final</h2>
-        <div class="orn"><span></span><i>❖</i><span></span></div>
-        <div class="bp-center">
-          <p>El presente documento queda sellado simbólicamente con una huellita, una sonrisa y algunas intenciones pendientes de cumplirse cuando las circunstancias y ambos lo permitan.</p>
-        </div>
-        <p class="bp-hand" style="margin-top:22px;font-size:1.8rem;">Cuchurrumino y Cuchurrumina. ❤️</p>
-        <div class="orn"><span></span><i>❖</i><span></span></div>
-        <p class="bp-swipe-hint" style="margin-top:18px;">Fin del Contrato del Buen Comer</p>
-      </div>
-    </article>
-
-  </div>
-
-  <!-- CONTROLES DEL LIBRO -->
-  <div class="book-controls">
-    <button class="book-nav" id="bookPrev" type="button" aria-label="Página anterior">‹</button>
-    <div class="book-status">
-      <span class="book-page-indicator" id="bookIndicator">1 / 15</span>
-      <div class="book-dots" id="bookDots" aria-hidden="true"></div>
-    </div>
-    <button class="book-nav" id="bookNext" type="button" aria-label="Página siguiente">›</button>
-  </div>
-  <button class="book-down-hint" id="bookDownHint" type="button">Desliza hacia abajo para continuar con el Acta de Pre-noviazgo ↓</button>
-</section>
+<div id="screenInicio" class="screen active">
+  <p class="book-eyebrow">Instrumento Privado · CBC-001/2026</p>
+  <h1 class="book-title">Nuestro Amor</h1>
+  <p class="book-subtitle">José Manuel &amp; Camila</p>
+  <div class="orn"><span></span><i>❖</i><span></span></div>
+  <p class="quote">Acuerdo particular de cariño, desayunos, travesuras y otras necesidades del corazón.</p>
+  <div class="orn"><span></span><i>❖</i><span></span></div>
+  <button class="btn-inicio" id="btnIniciar" type="button" aria-label="Iniciar">
+    <span class="btn-inicio-heart" aria-hidden="true">♥</span>
+    <span>Iniciar</span>
+  </button>
+</div>
 
 <!-- ═══════════════════════════════════════════════════════════
-     DOCUMENTO SCROLL: BLANK + ACTA + VOTOS
+     PANTALLA MENÚ
      ═══════════════════════════════════════════════════════════ -->
-<main class="document" id="scrollDoc">
+<div id="screenMenu" class="screen">
+  <div class="menu-header">
+    <p class="book-eyebrow">Elige una sección</p>
+    <h1 class="book-title">Nuestro Amor</h1>
+    <p class="book-subtitle">José Manuel &amp; Camila</p>
+  </div>
+  <div class="orn"><span></span><i>❖</i><span></span></div>
+  <div class="menu-cards">
+    <button class="menu-card" data-goto="screenContrato" type="button">
+      <span class="menu-card-icon" aria-hidden="true">📜</span>
+      <span class="menu-card-title">Contrato del Buen Comer</span>
+    </button>
+    <button class="menu-card" data-goto="screenAnexos" type="button">
+      <span class="menu-card-icon" aria-hidden="true">📎</span>
+      <span class="menu-card-title">Anexos</span>
+    </button>
+    <button class="menu-card" data-goto="screenRegalo" type="button">
+      <span class="menu-card-icon" aria-hidden="true">🎁</span>
+      <span class="menu-card-title">Un Regalo</span>
+    </button>
+  </div>
+</div>
 
-  <!-- PÁGINA EN BLANCO CON MENSAJE -->
-  <section class="blank-page reveal" aria-label="Página en blanco con mensaje">
-    <span class="bp-orn-top" aria-hidden="true">✦ ✦ ✦</span>
-    <div class="bp-heart" aria-hidden="true">❤</div>
-    <p class="bp-message">Quiero que sepas que lo nuestro es en serio.</p>
-    <div class="bp-divider" aria-hidden="true">
-      <span class="line"></span><span class="glyph">❦</span><span class="line"></span>
+<!-- ═══════════════════════════════════════════════════════════
+     SECCIÓN: CONTRATO DEL BUEN COMER (páginas 0–11)
+     ═══════════════════════════════════════════════════════════ -->
+<div id="screenContrato" class="screen">
+  <button class="back-btn" data-back type="button" aria-label="Volver al menú">← Volver</button>
+  <section class="book-wrap" aria-label="Contrato del Buen Comer">
+    <div class="book-pages" id="bookPagesContrato">
+
+      <!-- 0. PORTADA -->
+      <article class="book-page" data-book-page="0">
+        <div class="bp-paper bp-paper-cover">
+          <p class="book-eyebrow">Instrumento Privado · CBC-001/2026</p>
+          <h1 class="book-title">Contrato del Buen Comer</h1>
+          <p class="book-subtitle">José Manuel &amp; Camila</p>
+          <div class="orn"><span></span><i>❖</i><span></span></div>
+          <p class="quote">Acuerdo particular de cariño, desayunos, travesuras y otras necesidades del corazón.</p>
+          <div class="folio-box">
+            <p><strong>Folio:</strong> CBC-69-BESOS-MANOS-Y-OTRAS-INTENCIONES-001</p>
+            <p><strong>Expediente:</strong> Clasificado por exceso de enamoramiento y propuestas indecorosas.</p>
+            <p><strong>Nivel de riesgo:</strong> Alto cuando las partes se encuentren a solas y demasiado cerquita.</p>
+            <p><strong>Fecha de celebración:</strong> 18 de diciembre de 2026.</p>
+            <p><strong>Estado del documento:</strong> Vigente hasta nuevo aviso, antojo o negociación especial.</p>
+          </div>
+          <p class="quote">Celebrado entre dos personas que se quieren muchísimo y que han decidido convertir algo tan cotidiano como desayunar en una bonita excusa para cuidarse, consentirse y compartir algunas travesuras… especialmente cuando por fin puedan hacerlo en persona.</p>
+          <div class="orn"><span></span><i>❖</i><span></span></div>
+          <p class="lead"><strong>PARTE I. CUERPO PRINCIPAL DEL CONTRATO</strong></p>
+          <p class="bp-swipe-hint">Desliza para pasar página <span>→</span></p>
+        </div>
+      </article>
+
+      <!-- 1. PRESENTACIÓN -->
+      <article class="book-page" data-book-page="1">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 1</h2>
+          <p class="book-page-sub">Presentación</p>
+          <div class="bp-center">
+            <p>A ver, mi amor, resulta que aquí tu hombre ha decidido ponerse un poquito creativo y preparar este pequeño contrato. ¿Y por qué? Pues porque quiero consentirte, cuidarte y acompañarte en eso de empezar a desayunar mejor… y de paso, ir dejando por escrito todas las ganas que tengo de consentirte de verdad cuando por fin estemos juntos.</p>
+            <p>Tú me has contado que quieres mejorar tus desayunos y cuidar un poquito más de ti, así que se me ocurrió hacer algo bonito con esa idea… algo que también me dé permiso de ser un poco más atrevido contigo, aunque por ahora solo pueda serlo con palabras.</p>
+            <p>La idea es sencilla: que disfrutes tus desayunitos, que tengas algo rico para comenzar el día y que poco a poco vayas haciendo de ese momento una costumbre bonita. Puede ser un buevito, una frutita, un cerealito con lechita, un vasito de chocho milk o cualquier cosa que se te antoje… o lo que se nos antoje a los dos cuando algún día desayunemos juntos.</p>
+            <p>Y claro, aquí tu hombre está dispuesto a cooperar con ideas, recetas, antojitos y una que otra recompensa bastante convincente. Aunque debo advertirte que este documento contiene algunas cláusulas sospechosamente coquetas, ciertas propuestas indecorosas y una que otra intención que quizá no sea precisamente desayunar… sino algo mucho más sabroso, para cuando por fin pueda cumplirlas en persona.</p>
+            <p>Quiero que este contrato sea algo bonito para los dos, algo que puedas abrir cuando quieras, leer de vez en cuando y que te saque una sonrisita… o que te ponga un poquito colorada. Que encuentres en sus páginas un poquito de humor, mucho cariño y recordatorios de que hay alguien que quiere verte bien y que disfruta muchísimo consentirte.</p>
+            <p>Así que nada, mi niña bonita, queda inaugurado nuestro Contrato del Buen Comer. Tú pones de tu parte cuando quieras y yo pongo todo mi amor, mis ocurrencias y mis ganas de consentirte.</p>
+            <p class="bp-hand">¡Trato hecho, señorita! ❤️</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. IDENTIFICACIÓN DE LAS PARTES -->
+      <article class="book-page" data-book-page="2">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 2</h2>
+          <p class="book-page-sub">Identificación de las Partes</p>
+          <div class="bp-center">
+            <p>Para efectos de este acuerdo, comparecen las siguientes personas:</p>
+            <p><strong style="color:var(--accent);">PRIMERA PARTE:</strong> Camila Oropeza López, también conocida por los siguientes títulos honoríficos: mi amor, mi vida, mi preciosa, mi niña bonita, mi corazón, mi consentida y la dueña de mis pensamientos.</p>
+            <p><strong style="color:var(--accent);">SEGUNDA PARTE:</strong> José Manuel Navarrete Vázquez, también conocido como el amor de tu vida, tu hombre, tu enamorado, tu prenovio y tu masho, cuya principal especialidad consiste en estar demasiado enamorado de la primera parte y buscar cualquier pretexto para consentirla.</p>
+            <p><strong style="color:var(--accent);">Denominación conjunta:</strong> Cuchurrumino y Cuchurrumina.</p>
+          </div>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Naturaleza de la relación contractual</h4>
+            <p>Ambas partes reconocen que este acuerdo se celebra desde el cariño, la confianza, el respeto y las ganas de acompañarse… y de jugar un poquito más de lo que conviene cuando la distancia deje de interponerse.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 2 · Ausencia de obligaciones afectivas</h4>
+            <p>Ninguna disposición de este documento podrá interpretarse como una obligación de comer, una exigencia o una condición para recibir amor.</p>
+          </article>
+        </div>
+      </article>
+
+      <!-- 3. OBJETO DEL CONTRATO -->
+      <article class="book-page" data-book-page="3">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 3</h2>
+          <p class="book-page-sub">Objeto del Contrato</p>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Objeto principal</h4>
+            <p>El presente contrato tiene por objeto acompañar a mi amor en su propósito de procurar una alimentación más ordenada y comenzar sus mañanas con un desayunito.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 2 · Finalidad afectiva</h4>
+            <p>La segunda parte se compromete a brindar apoyo, cariño, paciencia y palabras bonitas durante este propósito, procurando que el cuidado personal nunca se convierta en una preocupación o una carga.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 3 · Desayunos oficialmente reconocidos</h4>
+            <p>Para efectos ilustrativos, se considerarán desayunos válidos, entre otros:</p>
+            <ul>
+              <li>Un buevito preparado como más se te antoje.</li>
+              <li>Una frutita.</li>
+              <li>Un cerealito con lechita.</li>
+              <li>Un vasito de chocho milk.</li>
+              <li>Un pancito, unas tortillitas o cualquier otra cosita rica.</li>
+              <li>Cualquier desayuno que te haga decir: «Ay, qué rico».</li>
+            </ul>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 4 · Libertad de elección</h4>
+            <p>La primera parte conservará siempre la libertad de decidir qué desea comer, cuándo hacerlo y cómo organizar sus alimentos.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 5 · Cláusula del corazón contento</h4>
+            <p>Se reconoce oficialmente la validez del antiguo principio: «Barriga llena, corazón contento». La segunda parte añade que un buen desayuno siempre es mejor cuando se disfruta sin prisas y con buena compañía.</p>
+          </article>
+        </div>
+      </article>
+
+      <!-- 4. COMPROMISOS DE JOSÉ MANUEL -->
+      <article class="book-page" data-book-page="4">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 4</h2>
+          <p class="book-page-sub">Compromisos de José Manuel</p>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Asistencia culinaria y emocional</h4>
+            <p>José Manuel procurará acompañar a Camila con ideas sencillas, recetas, antojitos y palabras de ánimo.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 2 · Paciencia absoluta</h4>
+            <p>Si algún día no se puede desayunar como se había pensado, no habrá reclamos, malos gestos ni interrogatorios. Se vuelve a intentar cuando se pueda. Este contrato no es una auditoría alimenticia, señoría.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 3 · Atención a los antojos</h4>
+            <p>La segunda parte procurará escuchar las preferencias de la primera parte y recordar aquellas cositas que le gustan.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 4 · Reconocimiento de avances</h4>
+            <p>Cualquier pequeño esfuerzo podrá celebrarse con palabras bonitas, una invitación especial o alguna recompensa de naturaleza afectiva, sin que estas se conviertan en una condición.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 5 · Recordatorios cariñosos</h4>
+            <p>Se autoriza a la segunda parte a utilizar expresiones tales como:</p>
+            <ul>
+              <li>«Buenos días, mi niña bonita. ¿Ya desayunaste?».</li>
+              <li>«Ándale, mi amor, vamos a desayunar algo rico».</li>
+              <li>«¿Qué se le antoja hoy a la señorita más preciosa?».</li>
+              <li>«Un buevito y una frutita no suenan nada mal».</li>
+              <li>«No se me vaya a quedar sin desayunar mi niña bonita».</li>
+              <li>«¿Y si primero te doy una buena besuqueada y después desayunamos… cuando por fin pueda dártela?».</li>
+              <li>«A ver, señorita, ¿qué se le antoja: un desayunito o una propuesta indecorosa para cuando nos veamos?».</li>
+            </ul>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 6 · Cláusula de coquetería autorizada</h4>
+            <p>La segunda parte queda facultada para formular propuestas de naturaleza ligeramente traviesa, incluyendo, sin limitarse a:</p>
+            <ul>
+              <li>«Una manoseada y un cerealito, ¿o qué?… cuando por fin pueda dártela».</li>
+              <li>«Yo preparo el desayuno, pero tú me debes el postre… y no me refiero al de la mesa, cuando por fin estemos juntos».</li>
+              <li>«¿Y si te consiento la pancita y después vemos qué más se nos antoja… el día que por fin te tenga cerca?».</li>
+              <li>«No sé qué se me antoja más: prepararte el desayuno o tenerte cerquita y bien agarradita cuando por fin podamos vernos».</li>
+              <li>«Señorita, tengo una propuesta indecorosa y no precisamente culinaria… y la guardo para cuando por fin estemos juntos».</li>
+              <li>«¿Y esa carita? Ven, que tu hombre tiene ganas de besuquearte… y de manosearte un rato el día que por fin te tenga enfrente».</li>
+              <li>«Una nalgadita de buenos días tampoco estaría nada mal… y si se convierte en más, mejor, cuando por fin pueda dártela».</li>
+            </ul>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 7 · Recompensas extraordinarias</h4>
+            <p>Se reconocen como posibles recompensas una buena besuqueada, una manoseada, caricias, una nalgadita juguetona, una sesión de besos bastante prolongada y cualquier otra muestra de intimidad que ambos deseen compartir… cuando por fin la distancia deje de interponerse y las ganas de ambos coincidan.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 8 · Consentimiento obligatorio</h4>
+            <p>Las propuestas anteriores son invitaciones y bromas, nunca obligaciones. Cualquier contacto físico o acercamiento íntimo dependerá siempre de la voluntad y comodidad de ambos… aunque la segunda parte promete ser muy persuasivo el día que por fin puedan verse.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 9 · Prohibición de regaños</h4>
+            <p>Queda prohibido utilizar este documento para hacer sentir culpable a la primera parte por no desayunar, cambiar de opinión o tener un día complicado.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 10 · Amor sin condiciones</h4>
+            <p>La segunda parte declara que su cariño no depende de los desayunos, los horarios ni de ninguna disposición de este contrato.</p>
+          </article>
+        </div>
+      </article>
+
+      <!-- 5. COMPROMISOS DE CAMILA -->
+      <article class="book-page" data-book-page="5">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 5</h2>
+          <p class="book-page-sub">Compromisos de Camila</p>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Espacio de libre expresión</h4>
+            <p>Este apartado queda reservado exclusivamente para la primera parte.</p>
+            <p>Mi amor, este espacio te pertenece por completo. Aquí podrás escribir tus propios compromisos, propuestas, ideas, peticiones y cualquier otra disposición que quieras incorporar a nuestro acuerdo.</p>
+            <p>Puedes pedir más desayunitos, más citas, más atención, más consentimientos o incluso agregar alguna cláusula especial para que tu hombre tenga que cumplir alguno de tus antojitos.</p>
+            <p>No hay respuestas correctas, no hay obligaciones y no tienes que escribir nada que no quieras.</p>
+            <p style="text-align:center;font-family:var(--font-title);font-size:.8rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-top:22px;margin-bottom:6px;">Disposiciones propuestas por la primera parte:</p>
+            <textarea class="cami-textarea" id="cami-compromisos" placeholder="Escribe aquí tus compromisos, propuestas, ideas, peticiones… lo que tú quieras agregar a nuestro acuerdo. ✍️" aria-label="Compromisos de Camila" spellcheck="true" autocomplete="off"></textarea>
+            <p class="cami-textarea-note">Se guarda automáticamente en tu dispositivo</p>
+            <p style="text-align:center;font-style:italic;color:var(--gold);margin-top:18px;letter-spacing:.02em;">Huella de la primera parte: _______________________________</p>
+          </article>
+        </div>
+      </article>
+
+      <!-- 6. DERECHOS Y GARANTÍAS -->
+      <article class="book-page" data-book-page="6">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 6</h2>
+          <p class="book-page-sub">Derechos y Garantías</p>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Derecho a decidir</h4>
+            <p>Camila podrá elegir libremente sus alimentos, horarios y preferencias.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 2 · Derecho a cambiar de opinión</h4>
+            <p>Si primero quiere fresas y después quiere otra cosa, podrá cambiar de opinión. Si pide un antojito y luego ya no se le antoja, se respetará su decisión. No habrá multas por antojos cancelados.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 3 · Derecho a descansar</h4>
+            <p>Se reconoce que hay días de sueño, cansancio y pendientes. El descanso también es una forma de cuidarse.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 4 · Derecho a recibir cariño</h4>
+            <p>La primera parte podrá solicitar muestras de afecto, atención, compañía y cualquier otra forma de cariño que le haga sentir querida.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 5 · Garantía de consentimiento</h4>
+            <p>Ninguna muestra de afecto o acercamiento íntimo deberá darse por sentada. Todo se compartirá porque ambos quieran.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 6 · Garantía de amor permanente</h4>
+            <p>No necesitas desayunar para que te quiera, cumplir una cláusula para que quiera estar contigo ni presentar comprobantes de ninguna clase.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 7 · Garantía de autonomía</h4>
+            <p>La primera parte conservará siempre su libertad, sus espacios y el derecho de expresar lo que quiere y lo que no quiere.</p>
+          </article>
+        </div>
+      </article>
+
+      <!-- 7. DISPOSICIONES PARA EL FUTURO -->
+      <article class="book-page" data-book-page="7">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 7</h2>
+          <p class="book-page-sub">Disposiciones para el Futuro</p>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Proyecto de desayunos en pareja</h4>
+            <p>Se establece como una de las aspiraciones más bonitas de la segunda parte la posibilidad de compartir algún día las mañanas bajo el mismo techo.</p>
+            <p>Se contempla la siguiente escena:</p>
+            <p class="dialogue-quote">«Buenos días, mi niña bonita. Ya está tu desayunito».</p>
+            <p>Y ahí estará mi amor, toda dormidita, despeinada, con su pijama de Coca, probablemente pidiendo otros cinco minutitos antes de levantarse.</p>
+            <p>Y claro que se los voy a dar. Me acercaré a darte un beso, te abrazaré mientras despiertas y te recordaré que te ves preciosa incluso con el cabello todo despeinado.</p>
+            <p>Después te llevaré algo rico para desayunar, porque no pienso dejar que mi niña bonita tenga que levantarse si todavía quiere quedarse un ratito más entre las cobijitas.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 2 · Obligación voluntaria de consentir</h4>
+            <p>Tu hombre procurará aprender a preparar tus comidas favoritas, conocer tus antojos y descubrir nuevas maneras de hacerte sonreír.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 3 · Cláusula de maternidad y antojos</h4>
+            <p>Se deja constancia de una de las ilusiones que tu hombre guarda para el futuro: que, cuando llegue el momento adecuado y ambos decidamos formar nuestra familia, yo pueda embarazarte y acompañarte durante esa etapa tan especial.</p>
+            <p>Y pum: te embaracé. Así, de repente, sin aviso y con todo el amor del mundo. Y desde luego, mi amor, no pienso dejarte sola con todo lo que implica. Me comprometo a cuidarte, estar pendiente de cómo te sientes, acompañarte a tus consultas, procurar que descanses y ayudarte en todo lo que necesites.</p>
+            <p>También queda establecido que tus antojos tendrán atención preferencial. Si se te antojan fresas, habrá fresas; si quieres algo a medianoche, buscaremos la manera de conseguirlo; si un día quieres una cosa y al siguiente otra completamente distinta, pues habrá que adaptarse. ¡Usted no se preocupe, mi amor!</p>
+            <p>Y algo más: yo me encargaré personalmente de tus alimentos, de tus comidas, de tus antojos y de cada capricho que se te antoje. Yo cocino, yo te consiento, yo me ocupo de que no te falte nada. Quiero consentirte durante esa etapa, ayudarte con lo que necesites y procurar que te sientas acompañada, querida y cuidada. Y cuando tengas días difíciles, también quiero estar ahí para hacerte las cosas un poquito más fáciles.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 4 · Cláusula de proximidad</h4>
+            <p>Se reconoce que compartir una casa también implicará abrazos espontáneos, besos en la cocina, caricias mientras se prepara la comida y alguna que otra interrupción sospechosa durante las labores domésticas.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 5 · Disposición de doble intención</h4>
+            <p>Se deja abierta la posibilidad de que, en nuestro futuro hogar, un desayuno termine en una larga sesión de besuqueadas y otras actividades de mutuo agrado. La hora de finalización quedará sujeta a las circunstancias y, sobre todo, a las ganas de ambos.</p>
+          </article>
+        </div>
+      </article>
+
+      <!-- 8. MODIFICACIONES DEL CONTRATO -->
+      <article class="book-page" data-book-page="8">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 8</h2>
+          <p class="book-page-sub">Modificaciones del Contrato</p>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Derecho de modificación</h4>
+            <p>La primera parte podrá modificar, ampliar o corregir sus propias aportaciones cuando lo considere conveniente.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 2 · Protección de la autoría</h4>
+            <p>Una vez que Camila haya escrito o modificado su apartado, José Manuel se compromete a respetar íntegramente sus palabras y decisiones. No podrá alterar lo que ella haya escrito sin su autorización.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 3 · Nuevas cláusulas</h4>
+            <p>Podrán incorporarse disposiciones adicionales relacionadas con desayunos en cama, tardes de antojitos, citas, caricias, planes y otras actividades de mutuo interés.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 4 · Cláusula de negociación</h4>
+            <p>Cualquier modificación que implique aumentar los privilegios de la primera parte podrá ser aceptada por la segunda parte sin necesidad de demasiadas deliberaciones.</p>
+            <p>Se advierte que la segunda parte podría mostrarse especialmente cooperativa ante solicitudes de atención y consentimientos.</p>
+          </article>
+        </div>
+      </article>
+
+      <!-- 9. VIGENCIA Y TERMINACIÓN -->
+      <article class="book-page" data-book-page="9">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 9</h2>
+          <p class="book-page-sub">Vigencia y Terminación</p>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Vigencia</h4>
+            <p>El presente contrato tendrá vigencia simbólica desde el momento en que ambas partes decidan aceptarlo.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 2 · Terminación</h4>
+            <p>Cualquiera de las partes podrá dejar sin efecto este acuerdo cuando así lo desee, sin reclamos ni consecuencias afectivas.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 3 · Cláusula de supervivencia</h4>
+            <p>Aunque el contrato llegue a terminar, el cariño, la confianza y las ganas de compartir momentos juntos podrán continuar sin necesidad de renovar el documento.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 4 · Disposición final</h4>
+            <p>Este contrato no sustituye la libertad personal de ninguna de las partes. Su finalidad es acompañar, consentir y recordar que cuidarse también puede ser algo bonito.</p>
+          </article>
+        </div>
+      </article>
+
+      <!-- 10. ACEPTACIÓN Y FORMALIZACIÓN -->
+      <article class="book-page" data-book-page="10">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Página 10</h2>
+          <p class="book-page-sub">Aceptación y Formalización</p>
+          <div class="bp-center">
+            <p>Leído el presente documento, ambas partes reconocen que su propósito es acompañar un pequeño deseo de bienestar con grandes cantidades de cariño, complicidad y algunas ocurrencias bastante particulares.</p>
+            <p>La primera parte queda en completa libertad de aceptar, modificar o rechazar cualquier disposición.</p>
+            <p>La segunda parte manifiesta que su intención es cuidar, consentir, acompañar y hacer sonreír a Camila, sin convertir este acuerdo en una exigencia.</p>
+            <p>Y como todo contrato de semejante importancia merece sus formalidades, se reservan los siguientes espacios para dejar constancia simbólica de su aceptación.</p>
+          </div>
+          <div class="sig-block" id="contrato-signatures"></div>
+        </div>
+      </article>
+
+      <!-- 11. TESTIGOS DE HONOR -->
+      <article class="book-page" data-book-page="11">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Testigos de Honor</h2>
+          <p class="book-page-sub">Representantes oficiales</p>
+          <div class="witness-grid">
+            <div class="witness">
+              <p class="w-name">Sis</p>
+              <p class="w-role">Representante oficial de José Manuel</p>
+            </div>
+            <div class="witness">
+              <p class="w-name">Señor Gato</p>
+              <p class="w-role">Representante oficial de Camila</p>
+            </div>
+          </div>
+          <div class="orn small"><span></span><i>✦</i><span></span></div>
+          <h4 class="a-title" style="text-align:center;border-bottom:none;margin-bottom:16px;">Declaración Final de las Partes</h4>
+          <div class="bp-center">
+            <p>Nosotros, Cuchurrumino y Cuchurrumina, reconocemos que este documento se acepta con cariño, humor, confianza y muchas ganas de compartir cosas bonitas… y algunas no tan inocentes, cuando por fin la distancia lo permita.</p>
+            <p>Sellado con huellitas, un poquito de picardía y sujeto a futuras negociaciones.</p>
+          </div>
+          <p class="bp-hand" style="margin-top:24px;">Cuchurrumino y Cuchurrumina. ❤️</p>
+        </div>
+      </article>
+
     </div>
-    <p class="bp-sub">
-      No te veo como un pasatiempo. No eres una casualidad en mi vida.<br>
-      Te veo y veo mi futuro completo. Quiero todo contigo — cada mañana,<br>
-      cada noche, cada sueño, cada locura. Y no pienso soltarte nunca.
+    <div class="book-controls">
+      <button class="book-nav" id="contratoPrev" type="button" aria-label="Página anterior">‹</button>
+      <div class="book-status">
+        <span class="book-page-indicator" id="contratoIndicator">1 / 12</span>
+        <div class="book-dots" id="contratoDots" aria-hidden="true"></div>
+      </div>
+      <button class="book-nav" id="contratoNext" type="button" aria-label="Página siguiente">›</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECCIÓN: ANEXOS (páginas 12–14)
+     ═══════════════════════════════════════════════════════════ -->
+<div id="screenAnexos" class="screen">
+  <button class="back-btn" data-back type="button" aria-label="Volver al menú">← Volver</button>
+  <section class="book-wrap" aria-label="Anexos">
+    <div class="book-pages" id="bookPagesAnexos">
+
+      <!-- 12. ANEXO 001 -->
+      <article class="book-page" data-book-page="12">
+        <div class="bp-paper">
+          <p class="bp-part">Parte II · Anexos Especiales</p>
+          <h2 class="book-page-num">Anexo 001</h2>
+          <p class="book-page-sub">Disposiciones para el Cuidado de Mi Amor Durante su Viaje</p>
+          <div class="folio-box">
+            <p><strong>Folio complementario:</strong> VIAJE-001-CUIDADO-Y-EXTRAÑAMIENTO.</p>
+            <p><strong>Clasificación:</strong> Asunto de interés sentimental.</p>
+            <p><strong>Autoridad emisora:</strong> Tu hombre, que te va a extrañar muchísimo.</p>
+          </div>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 1 · Alimentación y desayunos</h4>
+            <p>Se recomienda a mi niña bonita procurar comer adecuadamente durante su viaje. No se vale sobrevivir todo el día con dos galletitas y un traguito de agua, señorita. Disfruta la comida, prueba cosas ricas y procura no olvidarte de desayunar cuando tengas oportunidad.</p>
+            <p>No hace falta que sigas un menú específico. Simplemente busca algo que te guste, que se te antoje y que te ayude a tener energía para disfrutar el día.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 2 · Hidratación y descanso</h4>
+            <p>Se recomienda tomar agüita, descansar cuando sea necesario y no exigirte demasiado. Disfruta, camina, conoce y diviértete, pero también date tus pausitas. No tienes que terminar agotada para aprovechar cada día.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 3 · Seguridad y precauciones</h4>
+            <p>Se solicita prestar atención a tus pertenencias, cuidar tus cosas, procurar utilizar rutas seguras y evitar caminar distraída mirando el teléfono. Ten cuidado con las personas que no conoces y no te alejes con alguien en quien no tengas confianza.</p>
+            <p>Más vale tener un poquito de cuidado que pasar un mal rato. Quiero que disfrutes cada lugar, pero también quiero que estés segura, mi amor.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 4 · Disfrute del viaje</h4>
+            <p>Queda expresamente autorizado que Camila disfrute muchísimo, tome fotografías si quiere, conozca lugares, pruebe comidas, se ría, descanse y haga recuerdos preciosos.</p>
+            <p>No existe obligación de enviar fotografías, reportes, ubicaciones ni comprobantes de ninguna clase. Este documento no es una oficina de vigilancia, aunque su autor sí sea un enamorado bastante preguntón de vez en cuando.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 5 · Comunicación sin obligaciones</h4>
+            <p>No tendrás que estar pendiente del teléfono ni sentirte obligada a llamar o escribir. Si tienes ganas de contarme algo, me encantará leerte. Si estás ocupada disfrutando, yo voy a entenderlo.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 6 · Regreso seguro</h4>
+            <p>Se solicita tu regreso con bien, con muchas historias que contar y con esa sonrisa tuya que tanto me gusta.</p>
+          </article>
+          <article class="articulo">
+            <h4 class="a-title">Artículo 7 · Cláusula de extrañamiento</h4>
+            <p>Se informa a la primera parte que, durante su ausencia, la segunda parte podría presentar síntomas de extrañamiento, tales como pensar en ella, recordar sus conversaciones, querer contarle cosas y acumular unas cuantas ganas de volver a tenerla cerquita.</p>
+            <p>El tratamiento recomendado consiste en paciencia, una buena conversación y una bienvenida bastante especial cuando llegue el momento.</p>
+          </article>
+          <div class="orn small"><span></span><i>✦</i><span></span></div>
+          <div class="bp-center">
+            <p>Mi amor, disfruta muchísimo. Cuídate, come rico, toma agüita, descansa y vive cada momento. No te preocupes por nada de este lado. Quiero que tengas una experiencia preciosa y que regreses con bien.</p>
+          </div>
+          <p class="bp-hand">Te voy a extrañar muchísimo, mi niña bonita. ❤️</p>
+          <p style="text-align:center;font-style:italic;color:var(--gold);margin-top:18px;letter-spacing:.02em;">Huella ilustrativa de aceptación del anexo: ______________________</p>
+        </div>
+      </article>
+
+      <!-- 13. ANEXO 002 -->
+      <article class="book-page" data-book-page="13">
+        <div class="bp-paper">
+          <h2 class="book-page-num">Anexo 002</h2>
+          <p class="book-page-sub">Hasta Pronto, Camila</p>
+          <div class="folio-box">
+            <p><strong>Folio sentimental:</strong> HASTA-PRONTO-TE-ESPERO-001.</p>
+            <p><strong>Estado:</strong> Corazón temporalmente en espera.</p>
+            <p><strong>Destinataria:</strong> La dueña de mis pensamientos bonitos.</p>
+            <p><strong>Remitente:</strong> Tu hombre, que ya está contando los días para volver a compartir contigo.</p>
+          </div>
+          <p class="bp-hand" style="margin-bottom:18px;text-align:left;font-size:1.5rem;">Mi amor:</p>
+          <div class="bp-center" style="text-align:left;">
+            <p style="text-align:justify;">No sé muy bien cómo comenzar esta carta, porque cuando se trata de ti siempre termino teniendo muchísimas cosas que decir. Quisiera encontrar las palabras exactas para explicarte cuánto te voy a extrañar, cuánto voy a pensar en ti y lo mucho que voy a desear que estés bien durante todos esos días. Pero creo que, aunque escribiera páginas y páginas, todavía me quedarían cosas por decirte.</p>
+            <p style="text-align:justify;">Quiero que disfrutes muchísimo este viaje, mi niña bonita. Quiero que conozcas, que sonrías, que te sorprendas con cada lugar y que tengas momentos tan bonitos que, cuando los recuerdes, vuelvas a sonreír. Me gustaría que cada día te deje algo especial, alguna experiencia que guardes con cariño y alguna historia que después puedas contarme. No quiero que te preocupes por mí ni que sientas que tienes que estar pendiente de escribirme. Tú disfruta, mi amor. Vive cada momento con tranquilidad. Yo voy a estar feliz de saber que estás conociendo cosas nuevas y haciendo recuerdos bonitos.</p>
+            <p style="text-align:justify;">Claro que te voy a extrañar. Muchísimo. Voy a extrañar nuestras conversaciones, nuestras ocurrencias, nuestras partidas de CODcito, esas pequeñas costumbres que hemos ido haciendo nuestras y hasta esos ratitos en los que simplemente estamos ahí, acompañándonos a nuestra manera. También voy a extrañar escucharte, saber de ti y tener la oportunidad de compartir contigo cualquier tontería del día. Quizá en algún momento me den ganas de contarte algo y me acuerde de que estás lejos, o vea alguna cosa que me gustaría enseñarte. Y seguramente pensaré: «Esto se lo tengo que contar a Camí». Porque así eres tú, mi amor: te has ido haciendo un lugar muy bonito en mis pensamientos, incluso en esas cosas pequeñas que parecen no tener importancia.</p>
+            <p style="text-align:justify;">Y aunque te extrañe, quiero que sepas que no voy a convertir esa distancia en una preocupación para ti. No quiero que sientas que tienes que responderme rápido, que tienes que llamarme o que debes estar pendiente de mí. Si puedes y te nace hablar conmigo, me va a dar muchísima alegría. Si estás ocupada, si estás cansada o si simplemente quieres disfrutar de lo que estás viviendo, también estará bien. Quiero que tengas la libertad de vivir tu viaje plenamente. Mi cariño no necesita que estés conectada todo el tiempo para seguir aquí.</p>
+            <p style="text-align:justify;">Hay algo que siempre te digo y que quiero volver a escribirte porque para mí tiene un significado muy especial: todo este amor que tengo no es mío, es tuyo. Por eso soy tan directo cuando te digo que te quiero, por eso busco tantas maneras de expresártelo y por eso a veces termino escribiéndote muchísimo. No quiero guardarme todo ese cariño como si fuera algo que tuviera que esconder. Siento que todo ese amor que llevo dentro te pertenece, y me gusta entregártelo en palabras, en detalles, en ocurrencias y en todas esas pequeñas maneras que encuentro para recordarte lo importante que eres para mí.</p>
+            <p style="text-align:justify;">Quiero que sepas que aquí voy a estar, mi preciosa. Voy a esperar tus historias, tus anécdotas, tus ocurrencias y todo aquello que quieras compartir conmigo cuando regreses. Y cuando vuelvas, voy a recibirte con el mismo amor de siempre y con más, porque mientras pasan los días este cariño sigue creciendo. Es como una bolita de nieve que comienza siendo pequeña y que, conforme va rodando, va recogiendo más y más nieve. Así siento que crece lo que tengo por ti: con cada conversación, cada recuerdo, cada risa y cada momento que compartimos, se va haciendo más grande.</p>
+            <p style="text-align:justify;">Y cuando regreses, además de escuchar todas tus historias, voy a tener una cantidad considerable de tiempo que recuperar contigo. Quiero volver a compartir nuestras ocurrencias, tenerte cerquita y, si la señorita lo permite, darte una buena besuqueada de bienvenida. Porque sí, mi amor, también hay ciertas actividades que no se pueden realizar correctamente a través de una pantalla.</p>
+            <p style="text-align:justify;">También pienso en todas esas cosas que todavía tenemos pendientes. En ese primer abrazo que algún día podremos darnos, en ese momento en que por fin ya no tengamos que imaginarnos cómo sería estar cerquita, en poder mirarte y tenerte frente a mí. Me hace ilusión pensar que algún día podremos compartir muchas de esas cosas sencillas que ahora vivimos a la distancia. Y mientras llega ese momento, quiero seguir construyendo contigo, sin prisas, con paciencia y con muchísimo cariño.</p>
+            <p style="text-align:justify;">Mi niña bonita, cuídate mucho. Come rico, descansa, toma agüita y disfruta. No te olvides de ti entre tantos lugares y tantas experiencias nuevas. Quiero que estés bien, que te sientas tranquila y que puedas disfrutar cada día. Y si en algún momento te acuerdas de mí, espero que sea con una sonrisita, sabiendo que por aquí hay alguien que te quiere muchísimo y que está deseando volver a compartir contigo.</p>
+            <p style="text-align:justify;">Le pido a Dios que te acompañe, que te cuide en cada camino, que te dé tranquilidad y que permita que tengas un viaje precioso. Que regreses con bien, con muchas historias y con el corazón contento. Yo, por mi parte, voy a seguir aquí, queriéndote, pensando en ti y encontrando nuevas maneras de hacerte llegar todo ese amor que, como siempre te digo, no es mío: es tuyo.</p>
+            <p style="text-align:justify;">Te voy a extrañar muchísimo, mi amor. Más de lo que seguramente voy a saber explicarte cuando llegue el momento. Pero también me va a dar mucha alegría imaginarte disfrutando, descubriendo y viviendo algo bonito. Así que vete tranquila, mi vida. Disfruta mucho. No te preocupes por la distancia; por aquí hay un corazón que te espera con muchísimo cariño.</p>
+            <p style="text-align:justify;">Hasta pronto, mi niña bonita. Que Dios te cuide siempre.</p>
+            <p style="text-align:justify;">Y recuerda que, aunque este contrato tenga cláusulas de desayunos, algunas propuestas bastante sospechosas y uno que otro artículo de doble intención, hay una sola cosa que quiero que te quede clarísima: te quiero, quiero verte bien y me hace ilusión seguir compartiendo contigo todo lo bonito que podamos construir.</p>
+          </div>
+          <p style="font-family:var(--font-hand);font-size:1.5rem;color:var(--accent);text-align:center;margin-top:24px;">Con todo mi amor,</p>
+          <p style="font-family:var(--font-hand);font-size:1.7rem;color:var(--accent);text-align:center;margin-top:6px;">José Manuel Navarrete Vázquez</p>
+          <p style="text-align:center;font-style:italic;color:var(--ink-soft);margin-top:4px;">Tu hombre, tu masho, que te ama demasiado.</p>
+        </div>
+      </article>
+
+      <!-- 14. DISPOSICIÓN FINAL -->
+      <article class="book-page" data-book-page="14">
+        <div class="bp-paper bp-paper-cover">
+          <h2 class="book-page-num">Disposición Final</h2>
+          <div class="orn"><span></span><i>❖</i><span></span></div>
+          <div class="bp-center">
+            <p>El presente documento queda sellado simbólicamente con una huellita, una sonrisa y algunas intenciones pendientes de cumplirse cuando las circunstancias y ambos lo permitan.</p>
+          </div>
+          <p class="bp-hand" style="margin-top:22px;font-size:1.8rem;">Cuchurrumino y Cuchurrumina. ❤️</p>
+          <div class="orn"><span></span><i>❖</i><span></span></div>
+          <p class="bp-swipe-hint" style="margin-top:18px;">Fin del Contrato del Buen Comer</p>
+        </div>
+      </article>
+
+    </div>
+    <div class="book-controls">
+      <button class="book-nav" id="anexosPrev" type="button" aria-label="Página anterior">‹</button>
+      <div class="book-status">
+        <span class="book-page-indicator" id="anexosIndicator">1 / 3</span>
+        <div class="book-dots" id="anexosDots" aria-hidden="true"></div>
+      </div>
+      <button class="book-nav" id="anexosNext" type="button" aria-label="Página siguiente">›</button>
+    </div>
+    <button class="book-down-hint" id="bookDownHint" type="button">Desliza hacia abajo para continuar con el Acta de Pre-noviazgo ↓</button>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECCIÓN: UN REGALO (blank + acta + votos)
+     ═══════════════════════════════════════════════════════════ -->
+<div id="screenRegalo" class="screen">
+  <button class="back-btn" data-back type="button" aria-label="Volver al menú">← Volver</button>
+  <main class="document" id="scrollDoc">
+
+    <!-- PÁGINA EN BLANCO CON MENSAJE -->
+    <section class="blank-page reveal" aria-label="Página en blanco con mensaje">
+      <span class="bp-orn-top" aria-hidden="true">✦ ✦ ✦</span>
+      <div class="bp-heart" aria-hidden="true">❤</div>
+      <p class="bp-message">Quiero que sepas que lo nuestro es en serio.</p>
+      <div class="bp-divider" aria-hidden="true">
+        <span class="line"></span><span class="glyph">❦</span><span class="line"></span>
+      </div>
+      <p class="bp-sub">
+        No te veo como un pasatiempo. No eres una casualidad en mi vida.<br>
+        Te veo y veo mi futuro completo. Quiero todo contigo — cada mañana,<br>
+        cada noche, cada sueño, cada locura. Y no pienso soltarte nunca.
+      </p>
+      <span class="bp-orn-bottom" aria-hidden="true">✦ ✦ ✦</span>
+    </section>
+
+    <!-- ACTA DE PRE-NOVIAZGO -->
+    <header class="header">
+      <p class="eyebrow">Registro de Amor</p>
+      <h1>Acta de Pre-noviazgo</h1>
+      <p class="subtitle">José Manuel &amp; Camila</p>
+    </header>
+
+    <div class="orn"><span></span><i>❖</i><span></span></div>
+
+    <p class="quote reveal">
+      «Antes de conocerte, yo no sabía que se podía extrañar a alguien que todavía no había llegado. No sabía que existían mundos enteros en los ojos de otra persona, ni que un nombre podía erizar la piel. No sabía que el amor no se parece a las películas, ni a las canciones, ni a los poemas: que el amor es mucho más, y que se parece a ti. Y hoy, que te conozco, me pregunto cómo pude vivir tanto tiempo sin saber que existías».
     </p>
-    <span class="bp-orn-bottom" aria-hidden="true">✦ ✦ ✦</span>
-  </section>
 
-  <!-- ACTA DE PRE-NOVIAZGO -->
-  <header class="header">
-    <p class="eyebrow">Registro de Amor</p>
-    <h1>Acta de Pre-noviazgo</h1>
-    <p class="subtitle">José Manuel &amp; Camila</p>
-  </header>
+    <div class="orn"><span></span><i>❖</i><span></span></div>
 
-  <div class="orn"><span></span><i>❖</i><span></span></div>
+    <p class="lead reveal">Hoy, ante la inmensidad de lo que siento,<br>tomo tu mano y te digo que ya no quiero un futuro sin ti.</p>
 
-  <p class="quote reveal">
-    «Antes de conocerte, yo no sabía que se podía extrañar a alguien que todavía no había llegado. No sabía que existían mundos enteros en los ojos de otra persona, ni que un nombre podía erizar la piel. No sabía que el amor no se parece a las películas, ni a las canciones, ni a los poemas: que el amor es mucho más, y que se parece a ti. Y hoy, que te conozco, me pregunto cómo pude vivir tanto tiempo sin saber que existías».
-  </p>
+    <section class="contrayente reveal">
+      <p class="rol">Primer Contrayente</p>
+      <h2 class="nombre">José Manuel Navarrete Vázquez</h2>
+      <p class="desc">Quien comparece sin armaduras, sin miedos, sin reservas. Quien llegó a tu vida sin saber que existía un hogar en el que aún no había vivido. Quien te mira como se mira un milagro que no se merece pero que no se atreve a soltar. Quien aprendió a amar contigo, y sigue aprendiendo cada día: en cada gesto tuyo, en cada silencio compartido, en cada "te quiero" que se le escapa sin permiso. Quien se rinde ante ti no porque esté débil, sino porque en tus ojos descubrió que rendirse es la única forma de ganarlo todo. Quien promete no solo amarte, sino aprender a amarte cada día: en cada versión, en cada silencio y en cada palabra que todavía no te ha dicho.</p>
+    </section>
 
-  <div class="orn"><span></span><i>❖</i><span></span></div>
+    <section class="contrayente reveal">
+      <p class="rol">Segunda Contrayente</p>
+      <h2 class="nombre">Camila Oropeza López</h2>
+      <p class="desc">Quien comparece con la luz que ilumina mis días más oscuros, con la risa que endulza mis silencios, con la fuerza que me sostiene cuando el mundo pesa. Quien no sospecha siquiera el poder que tiene sobre mí: la capacidad de transformar un día cualquiera en el mejor de mi vida con una sola mirada. Quien me ha enseñado que el amor no es un lugar al que se llega, sino un hogar que se construye todos los días. Quien es, sin saberlo, la respuesta a todas las preguntas que todavía no había hecho. Quien es mi persona favorita en el universo, mi casualidad más bonita, mi certeza más absoluta.</p>
+    </section>
 
-  <p class="lead reveal">Hoy, ante la inmensidad de lo que siento,<br>tomo tu mano y te digo que ya no quiero un futuro sin ti.</p>
+    <div class="orn"><span></span><i>❖</i><span></span></div>
 
-  <section class="contrayente reveal">
-    <p class="rol">Primer Contrayente</p>
-    <h2 class="nombre">José Manuel Navarrete Vázquez</h2>
-    <p class="desc">Quien comparece sin armaduras, sin miedos, sin reservas. Quien llegó a tu vida sin saber que existía un hogar en el que aún no había vivido. Quien te mira como se mira un milagro que no se merece pero que no se atreve a soltar. Quien aprendió a amar contigo, y sigue aprendiendo cada día: en cada gesto tuyo, en cada silencio compartido, en cada "te quiero" que se le escapa sin permiso. Quien se rinde ante ti no porque esté débil, sino porque en tus ojos descubrió que rendirse es la única forma de ganarlo todo. Quien promete no solo amarte, sino aprender a amarte cada día: en cada versión, en cada silencio y en cada palabra que todavía no te ha dicho.</p>
-  </section>
+    <section class="act-section reveal">
+      <h3 class="section-title">Declaración de Amor y Unión</h3>
+      <p>Hoy, ante el universo que nos mira, José Manuel Navarrete Vázquez declara que elige a Camila Oropeza López. La elige libre, con el corazón entero, sin reservas ni cadenas. La elige porque estar con ella le hace bien al alma, porque sus días son más luminosos a su lado, porque ha descubierto que el amor no se impone: se ofrece, se construye, se renueva cada mañana. La elige porque podría elegir cualquier otra cosa y, sin embargo, la elige a ella, una y otra vez, con la alegría de quien sabe que está haciendo lo correcto.</p>
+      <p>Que su amor sea el comienzo de todo lo hermoso. Que él la ame con la intensidad de quien sabe que cada día es un regalo, y con la ternura de quien entiende que el amor se construye en los pequeños detalles. Que nunca olvide que ella es un universo entero y que merece ser explorado como si siempre quedara algo nuevo por descubrir. Que la sorprenda cada mañana, como si el amor fuera un descubrimiento diario.</p>
+      <p>Que la mire como si fuera la primera vez y como si fuera la última. Que la abrace con la fuerza de quien teme perderla, y con la calma de quien sabe que siempre volverá a encontrarla. Que la bese como si el tiempo se detuviera, y que cuando el mundo se detenga de verdad, estén tan cerca que no sepan dónde termina uno y empieza el otro. Que la ame como si el amor se le fuera la vida en ello, porque, a fin de cuentas, un poco se le va.</p>
+    </section>
 
-  <section class="contrayente reveal">
-    <p class="rol">Segunda Contrayente</p>
-    <h2 class="nombre">Camila Oropeza López</h2>
-    <p class="desc">Quien comparece con la luz que ilumina mis días más oscuros, con la risa que endulza mis silencios, con la fuerza que me sostiene cuando el mundo pesa. Quien no sospecha siquiera el poder que tiene sobre mí: la capacidad de transformar un día cualquiera en el mejor de mi vida con una sola mirada. Quien me ha enseñado que el amor no es un lugar al que se llega, sino un hogar que se construye todos los días. Quien es, sin saberlo, la respuesta a todas las preguntas que todavía no había hecho. Quien es mi persona favorita en el universo, mi casualidad más bonita, mi certeza más absoluta.</p>
-  </section>
+    <div class="orn small"><span></span><i>✦</i><span></span></div>
 
-  <div class="orn"><span></span><i>❖</i><span></span></div>
+    <section class="act-section reveal">
+      <h3 class="section-title">De las Pequeñas y Grandes Cosas que Yo Te Prometo</h3>
+      <p>Hoy dejo constancia de que mi amor por ti también está hecho de las cosas que nadie ve, de esas que yo quiero darte sin que me las pidas. De las veces que te miraré sin decir nada y tú lo entenderás todo. De las veces que te haré reír con esa risa que se escapa de tu alma y que yo guardaré como si fuera un tesoro. De las partidas de ese CODcito que nos une, del chivo de nuestros planes imposibles, de las bromas que solo nosotros entendemos y que nadie más encontraría graciosas. De esas conversaciones que empezarán sin motivo y terminarán sin querer terminarlas. De las veces que te buscaré en la habitación sin necesidad de decir tu nombre.</p>
+      <p>Que nunca te falten las cosas pequeñas que yo quiero darte: el café que te prepararé sin que me lo pidas, la manera en que te buscaré cuando estés cansada, la forma en que te escucharé cuando hables de tus miedos. Que nunca te falten las cosas grandes que yo quiero construir contigo: los planes que haré para nosotros, los sueños que compartiré contigo, la vida que decidiré entrelazar con la tuya sin miedo a que se nos escape entre los dedos. Que nunca te falte el asombro, ni la complicidad, ni esa sensación de que a mi lado nada puede salir del todo mal.</p>
+    </section>
 
-  <section class="act-section reveal">
-    <h3 class="section-title">Declaración de Amor y Unión</h3>
-    <p>Hoy, ante el universo que nos mira, José Manuel Navarrete Vázquez declara que elige a Camila Oropeza López. La elige libre, con el corazón entero, sin reservas ni cadenas. La elige porque estar con ella le hace bien al alma, porque sus días son más luminosos a su lado, porque ha descubierto que el amor no se impone: se ofrece, se construye, se renueva cada mañana. La elige porque podría elegir cualquier otra cosa y, sin embargo, la elige a ella, una y otra vez, con la alegría de quien sabe que está haciendo lo correcto.</p>
-    <p>Que su amor sea el comienzo de todo lo hermoso. Que él la ame con la intensidad de quien sabe que cada día es un regalo, y con la ternura de quien entiende que el amor se construye en los pequeños detalles. Que nunca olvide que ella es un universo entero y que merece ser explorado como si siempre quedara algo nuevo por descubrir. Que la sorprenda cada mañana, como si el amor fuera un descubrimiento diario.</p>
-    <p>Que la mire como si fuera la primera vez y como si fuera la última. Que la abrace con la fuerza de quien teme perderla, y con la calma de quien sabe que siempre volverá a encontrarla. Que la bese como si el tiempo se detuviera, y que cuando el mundo se detenga de verdad, estén tan cerca que no sepan dónde termina uno y empieza el otro. Que la ame como si el amor se le fuera la vida en ello, porque, a fin de cuentas, un poco se le va.</p>
-  </section>
+    <div class="orn small"><span></span><i>✦</i><span></span></div>
 
-  <div class="orn small"><span></span><i>✦</i><span></span></div>
+    <section class="act-section reveal">
+      <h3 class="section-title">De los Deseos que Habrán de Florecer</h3>
+      <p>Sueño con despertar a tu lado cada mañana y sentir que el mundo está bien. Sueño con las mañanas en las que el aroma del café se mezcle con el sonido de tu voz. Sueño con las noches en las que el silencio se llene con el sonido de tu respiración y con la certeza de que estás ahí, conmigo, en el lugar donde siempre quise estar. Sueño con mirarte dormir y pensar, sin que te enteres, que no existe nada más hermoso que tu calma.</p>
+      <p>Sueño con un hogar que huela a nosotros. Con paredes que guarden nuestras palabras, con rincones que atesoren nuestros abrazos, con una cama que conozca nuestras historias. Sueño con envejecer a tu lado y seguir mirándote como si tuvieras veinte años, con seguir encontrando nuevas razones para enamorarme de ti, con descubrir que el amor verdadero no es el que se acaba, sino el que se transforma. Sueño con que cada arruga tuya sea una historia que yo ya conozca de memoria y que aún así quiera volver a escuchar.</p>
+      <p>Y si la vida me concede el privilegio de llamarte familia, quiero que sea con la certeza de que cada día a tu lado será un día bien vivido. Quiero que nuestros hijos conozcan el amor a través de nuestros ojos, que aprendan a amar viéndonos amar. Quiero que sepan que existen historias que merecen ser contadas, y que la nuestra será una de ellas. Quiero que sepan que el amor no es un cuento de hadas, pero que el nuestro, a su manera, se le parece mucho.</p>
+    </section>
 
-  <section class="act-section reveal">
-    <h3 class="section-title">De las Pequeñas y Grandes Cosas que Yo Te Prometo</h3>
-    <p>Hoy dejo constancia de que mi amor por ti también está hecho de las cosas que nadie ve, de esas que yo quiero darte sin que me las pidas. De las veces que te miraré sin decir nada y tú lo entenderás todo. De las veces que te haré reír con esa risa que se escapa de tu alma y que yo guardaré como si fuera un tesoro. De las partidas de ese CODcito que nos une, del chivo de nuestros planes imposibles, de las bromas que solo nosotros entendemos y que nadie más encontraría graciosas. De esas conversaciones que empezarán sin motivo y terminarán sin querer terminarlas. De las veces que te buscaré en la habitación sin necesidad de decir tu nombre.</p>
-    <p>Que nunca te falten las cosas pequeñas que yo quiero darte: el café que te prepararé sin que me lo pidas, la manera en que te buscaré cuando estés cansada, la forma en que te escucharé cuando hables de tus miedos. Que nunca te falten las cosas grandes que yo quiero construir contigo: los planes que haré para nosotros, los sueños que compartiré contigo, la vida que decidiré entrelazar con la tuya sin miedo a que se nos escape entre los dedos. Que nunca te falte el asombro, ni la complicidad, ni esa sensación de que a mi lado nada puede salir del todo mal.</p>
-  </section>
+    <div class="orn"><span></span><i>❖</i><span></span></div>
 
-  <div class="orn small"><span></span><i>✦</i><span></span></div>
+    <section class="act-section reveal">
+      <h3 class="section-title">Constancia de Unión</h3>
+      <p>Por cuanto antecede, se deja constancia de este hermoso deseo de unión, con la esperanza de que el cariño aquí expresado encuentre su forma más bella en cada día compartido. Que este documento sea apenas el comienzo de todo lo que vendrá, y que las palabras escritas aquí sean menos importantes que las que nos digamos en la intimidad. Que cada página de nuestra vida sea un capítulo nuevo, y que ningún capítulo tenga un final que no sea "continuará".</p>
+      <p style="font-family:var(--font-sub);font-style:italic;color:var(--gold);letter-spacing:.02em;">Fecha de registro del acta: __________________________</p>
+      <p style="font-family:var(--font-sub);font-style:italic;color:var(--gold);letter-spacing:.02em;">Lugar: _____________________________________________</p>
+    </section>
 
-  <section class="act-section reveal">
-    <h3 class="section-title">De los Deseos que Habrán de Florecer</h3>
-    <p>Sueño con despertar a tu lado cada mañana y sentir que el mundo está bien. Sueño con las mañanas en las que el aroma del café se mezcle con el sonido de tu voz. Sueño con las noches en las que el silencio se llene con el sonido de tu respiración y con la certeza de que estás ahí, conmigo, en el lugar donde siempre quise estar. Sueño con mirarte dormir y pensar, sin que te enteres, que no existe nada más hermoso que tu calma.</p>
-    <p>Sueño con un hogar que huela a nosotros. Con paredes que guarden nuestras palabras, con rincones que atesoren nuestros abrazos, con una cama que conozca nuestras historias. Sueño con envejecer a tu lado y seguir mirándote como si tuvieras veinte años, con seguir encontrando nuevas razones para enamorarme de ti, con descubrir que el amor verdadero no es el que se acaba, sino el que se transforma. Sueño con que cada arruga tuya sea una historia que yo ya conozca de memoria y que aún así quiera volver a escuchar.</p>
-    <p>Y si la vida me concede el privilegio de llamarte familia, quiero que sea con la certeza de que cada día a tu lado será un día bien vivido. Quiero que nuestros hijos conozcan el amor a través de nuestros ojos, que aprendan a amar viéndonos amar. Quiero que sepan que existen historias que merecen ser contadas, y que la nuestra será una de ellas. Quiero que sepan que el amor no es un cuento de hadas, pero que el nuestro, a su manera, se le parece mucho.</p>
-  </section>
+    <section class="act-section reveal">
+      <h3 class="section-title">Huellas de los Contrayentes</h3>
+      <div class="sig-block" id="acta-signatures"></div>
+    </section>
 
-  <div class="orn"><span></span><i>❖</i><span></span></div>
+    <div class="orn"><span></span><i>❖</i><span></span></div>
 
-  <section class="act-section reveal">
-    <h3 class="section-title">Constancia de Unión</h3>
-    <p>Por cuanto antecede, se deja constancia de este hermoso deseo de unión, con la esperanza de que el cariño aquí expresado encuentre su forma más bella en cada día compartido. Que este documento sea apenas el comienzo de todo lo que vendrá, y que las palabras escritas aquí sean menos importantes que las que nos digamos en la intimidad. Que cada página de nuestra vida sea un capítulo nuevo, y que ningún capítulo tenga un final que no sea "continuará".</p>
-    <p style="font-family:var(--font-sub);font-style:italic;color:var(--gold);letter-spacing:.02em;">Fecha de registro del acta: __________________________</p>
-    <p style="font-family:var(--font-sub);font-style:italic;color:var(--gold);letter-spacing:.02em;">Lugar: _____________________________________________</p>
-  </section>
+    <section class="act-section reveal">
+      <h3 class="section-title">Testigos de Honor</h3>
+      <div class="witness-grid">
+        <div class="witness"><p class="w-name">Sis</p><p class="w-role">Testigo de honor de José Manuel</p></div>
+        <div class="witness"><p class="w-name">Señor Gato</p><p class="w-role">Testigo de honor de Camila</p></div>
+      </div>
+    </section>
 
-  <section class="act-section reveal">
-    <h3 class="section-title">Huellas de los Contrayentes</h3>
-    <div class="sig-block" id="acta-signatures"></div>
-  </section>
+    <div class="orn"><span></span><i>❖</i><span></span></div>
 
-  <div class="orn"><span></span><i>❖</i><span></span></div>
+    <p class="closing reveal">Y así, entre ternuras, promesas y sueños compartidos, queda escrito un pequeño testimonio de un amor que desea no tener nunca última página. Que este papel sea testigo de lo que ya sabía antes de firmarlo: que te pertenezco. Que el mundo se entere de que existimos, y que existimos porque te elegí.</p>
 
-  <section class="act-section reveal">
-    <h3 class="section-title">Testigos de Honor</h3>
-    <div class="witness-grid">
-      <div class="witness"><p class="w-name">Sis</p><p class="w-role">Testigo de honor de José Manuel</p></div>
-      <div class="witness"><p class="w-name">Señor Gato</p><p class="w-role">Testigo de honor de Camila</p></div>
-    </div>
-  </section>
+    <div class="orn"><span></span><i>❖</i><span></span></div>
 
-  <div class="orn"><span></span><i>❖</i><span></span></div>
+    <!-- NUESTROS VOTOS -->
+    <section class="act-section reveal">
+      <h3 class="section-title">Nuestros Votos</h3>
+      <p class="vows-intro">«Si el destino me concediera innumerables vidas, quisiera encontrarte en cada una de ellas y volver a enamorarme de ti. Y si no me concediera ninguna, me bastaría con esta, contigo, para justificar la eternidad».</p>
+    </section>
 
-  <p class="closing reveal">Y así, entre ternuras, promesas y sueños compartidos, queda escrito un pequeño testimonio de un amor que desea no tener nunca última página. Que este papel sea testigo de lo que ya sabía antes de firmarlo: que te pertenezco. Que el mundo se entere de que existimos, y que existimos porque te elegí.</p>
+    <section class="vow-block reveal">
+      <h4 class="vow-title">Votos de José Manuel Navarrete Vázquez</h4>
+      <p class="vow-saludo">Mi amada Camila:</p>
+      <p>Antes de ti, yo no sabía que se podía escribir un documento entero hablando de amor. No sabía que existían personas capaces de despertar en mí sentimientos que yo no había conocido ni en mis sueños más profundos. No sabía que el amor no era una emoción, sino un mundo entero en el que se puede vivir. No sabía que existías, y sin embargo, ahora que te conozco, me pregunto cómo pude vivir tanto tiempo sin ti. Hoy, ante la inmensidad de lo que siento, te prometo:</p>
+      <p>Prometo amarte con una ternura que no se agota. Con una paciencia que no se acaba. Con una admiración que no se marchita. Prometo amarte en tus días luminosos y en tus días grises. En tus victorias y en tus derrotas. En tus certezas y en tus dudas. Porque no es solo tu luz lo que me enamora, sino también tu sombra. Porque no es solo tu risa lo que me fascina, sino también tus silencios. Porque no es solo lo que muestras lo que amo, sino todo lo que guardas dentro.</p>
+      <p>Prometo mirarte como si siempre fuera la primera vez. Prometo sorprenderme con tu risa, con tus ocurrencias, con esa manera tan tuya de decir mi nombre que me hace sentir en casa. Prometo no acostumbrarme nunca a ti, porque acostumbrarse es la muerte del amor, y yo quiero que este amor viva por siempre. Prometo seguir descubriéndote, como si fueras un libro que nunca termino de leer y que siempre me deja con ganas de más.</p>
+      <p>Prometo ser tu refugio en las tormentas, tu sostén en las caídas, tu compañero en los silencios. Prometo celebrar tus triunfos como si fueran míos, y llevar tus tristezas como si también me pertenecieran. Prometo escucharte con el corazón abierto y amarte con el alma desnuda. Prometo ser el lugar donde descanses cuando el mundo te agote, y el hombro donde llores cuando necesites llorar.</p>
+      <p>Prometo no dejar nunca de conquistarte. No quiero que el tiempo apague lo que hoy arde en mi pecho, quiero que lo alimente. Quiero escribirte cartas que no necesito enviar, porque las digo con mis ojos. Quiero sorprenderte con gestos que no esperas, porque mereces lo inesperado. Quiero recordarte cada día que eres la mujer más amada del mundo, porque es mi verdad y quiero que la escuches de mis labios. Quiero que nunca dudes de cuánto te quiero, ni siquiera en tus días más oscuros.</p>
+      <p>Prometo cuidar nuestro amor con el mismo cuidado con el que cuidas el tuyo. Prometo no dar por sentado nada: ni tus abrazos, ni tus palabras, ni tu tiempo, ni tu corazón. Prometo pedir perdón cuando me equivoque, y aprender de mis errores. Prometo escucharte cuando me hables, y entenderte cuando no lo hagas. Prometo amarte incluso en los días en que no sepas amarte a ti misma, incluso cuando te cueste creer que mereces ser amada. Porque yo estaré ahí para recordártelo.</p>
+      <p>Sueño con una vida a tu lado. Con mañanas de café y tardes de risas. Con noches de películas y abrazos al dormir. Sueño con viajes a lugares que aún no conocemos y con vuelos a los lugares que ya conocemos. Sueño con un hogar que huela a hogar, y con una familia que sea más que una familia: que sea un legado de amor. Sueño con que nuestros hijos sepan que su padre y su madre se amaron de una manera que pocas veces se ve.</p>
+      <p>Pero por encima de todo, te prometo algo: no dejaré de amarte. No cuando las cosas se pongan difíciles. No cuando el mundo se ponga en contra. No cuando dudes, no cuando te alejes, no cuando ya no sepas si me amas. Te amaré sin condiciones, sin expectativas, sin reservas. Te amaré porque eres tú, y porque tú eres todo lo que siempre he querido. Te amaré como se ama a las cosas importantes: con miedo, con respeto, con la certeza de que perderte sería perderlo todo.</p>
+      <p>Camila, si he de elegir un lugar al que volver, quiero que sea a tu lado. Si he de construir un sueño, quiero que tenga espacio para los dos. Y si he de pronunciar una y otra vez el nombre de la persona que deseo amar, cuidar y admirar, quiero que siempre sea el tuyo. Porque tu nombre es la palabra más bonita que he aprendido a decir.</p>
+      <p>Te elijo con todo lo que soy, con todo lo que tengo y con todo lo hermoso que todavía espero llegar a ser. Te elijo no porque seas perfecta, sino porque eres tú, y eso es más que suficiente. Te elijo hoy, mañana y siempre. Te elijo cuando el mundo sea hermoso y cuando no lo sea. Te elijo en esta vida y, si existe otra, también ahí te volveré a elegir. Y si existe una más, también. Y una más. Y todas las que existan, porque contigo todas las vidas saben a poco.</p>
+    </section>
 
-  <div class="orn"><span></span><i>❖</i><span></span></div>
+    <div class="orn small"><span></span><i>✦</i><span></span></div>
 
-  <!-- NUESTROS VOTOS -->
-  <section class="act-section reveal">
-    <h3 class="section-title">Nuestros Votos</h3>
-    <p class="vows-intro">«Si el destino me concediera innumerables vidas, quisiera encontrarte en cada una de ellas y volver a enamorarme de ti. Y si no me concediera ninguna, me bastaría con esta, contigo, para justificar la eternidad».</p>
-  </section>
+    <section class="vow-block reveal">
+      <h4 class="vow-title">Votos de Camila Oropeza López</h4>
+      <div class="vow-space">
+        <p class="placeholder-quote">«Este espacio te pertenece, mi amor. Que tus palabras tengan la misma libertad y belleza con la que deseo escuchar tu corazón. Que escribas lo que sientas, no lo que creas que debes sentir. Que te desnudes el alma ante mí, porque eso es lo que quiero: no tu perfección, sino tu verdad. Y que sepas que, digas lo que digas, yo ya te amo desde antes de leerlo».</p>
+        <textarea class="cami-textarea" id="cami-votos" placeholder="Escribe aquí tus votos, mi amor. Lo que sientas, lo que quieras prometerme, lo que quieras decirme. Aquí te escucho. 💌" aria-label="Votos de Camila" spellcheck="true" autocomplete="off"></textarea>
+        <p class="cami-textarea-note">Se guarda automáticamente en tu dispositivo</p>
+      </div>
+    </section>
 
-  <section class="vow-block reveal">
-    <h4 class="vow-title">Votos de José Manuel Navarrete Vázquez</h4>
-    <p class="vow-saludo">Mi amada Camila:</p>
-    <p>Antes de ti, yo no sabía que se podía escribir un documento entero hablando de amor. No sabía que existían personas capaces de despertar en mí sentimientos que yo no había conocido ni en mis sueños más profundos. No sabía que el amor no era una emoción, sino un mundo entero en el que se puede vivir. No sabía que existías, y sin embargo, ahora que te conozco, me pregunto cómo pude vivir tanto tiempo sin ti. Hoy, ante la inmensidad de lo que siento, te prometo:</p>
-    <p>Prometo amarte con una ternura que no se agota. Con una paciencia que no se acaba. Con una admiración que no se marchita. Prometo amarte en tus días luminosos y en tus días grises. En tus victorias y en tus derrotas. En tus certezas y en tus dudas. Porque no es solo tu luz lo que me enamora, sino también tu sombra. Porque no es solo tu risa lo que me fascina, sino también tus silencios. Porque no es solo lo que muestras lo que amo, sino todo lo que guardas dentro.</p>
-    <p>Prometo mirarte como si siempre fuera la primera vez. Prometo sorprenderme con tu risa, con tus ocurrencias, con esa manera tan tuya de decir mi nombre que me hace sentir en casa. Prometo no acostumbrarme nunca a ti, porque acostumbrarse es la muerte del amor, y yo quiero que este amor viva por siempre. Prometo seguir descubriéndote, como si fueras un libro que nunca termino de leer y que siempre me deja con ganas de más.</p>
-    <p>Prometo ser tu refugio en las tormentas, tu sostén en las caídas, tu compañero en los silencios. Prometo celebrar tus triunfos como si fueran míos, y llevar tus tristezas como si también me pertenecieran. Prometo escucharte con el corazón abierto y amarte con el alma desnuda. Prometo ser el lugar donde descanses cuando el mundo te agote, y el hombro donde llores cuando necesites llorar.</p>
-    <p>Prometo no dejar nunca de conquistarte. No quiero que el tiempo apague lo que hoy arde en mi pecho, quiero que lo alimente. Quiero escribirte cartas que no necesito enviar, porque las digo con mis ojos. Quiero sorprenderte con gestos que no esperas, porque mereces lo inesperado. Quiero recordarte cada día que eres la mujer más amada del mundo, porque es mi verdad y quiero que la escuches de mis labios. Quiero que nunca dudes de cuánto te quiero, ni siquiera en tus días más oscuros.</p>
-    <p>Prometo cuidar nuestro amor con el mismo cuidado con el que cuidas el tuyo. Prometo no dar por sentado nada: ni tus abrazos, ni tus palabras, ni tu tiempo, ni tu corazón. Prometo pedir perdón cuando me equivoque, y aprender de mis errores. Prometo escucharte cuando me hables, y entenderte cuando no lo hagas. Prometo amarte incluso en los días en que no sepas amarte a ti misma, incluso cuando te cueste creer que mereces ser amada. Porque yo estaré ahí para recordártelo.</p>
-    <p>Sueño con una vida a tu lado. Con mañanas de café y tardes de risas. Con noches de películas y abrazos al dormir. Sueño con viajes a lugares que aún no conocemos y con vuelos a los lugares que ya conocemos. Sueño con un hogar que huela a hogar, y con una familia que sea más que una familia: que sea un legado de amor. Sueño con que nuestros hijos sepan que su padre y su madre se amaron de una manera que pocas veces se ve.</p>
-    <p>Pero por encima de todo, te prometo algo: no dejaré de amarte. No cuando las cosas se pongan difíciles. No cuando el mundo se ponga en contra. No cuando dudes, no cuando te alejes, no cuando ya no sepas si me amas. Te amaré sin condiciones, sin expectativas, sin reservas. Te amaré porque eres tú, y porque tú eres todo lo que siempre he querido. Te amaré como se ama a las cosas importantes: con miedo, con respeto, con la certeza de que perderte sería perderlo todo.</p>
-    <p>Camila, si he de elegir un lugar al que volver, quiero que sea a tu lado. Si he de construir un sueño, quiero que tenga espacio para los dos. Y si he de pronunciar una y otra vez el nombre de la persona que deseo amar, cuidar y admirar, quiero que siempre sea el tuyo. Porque tu nombre es la palabra más bonita que he aprendido a decir.</p>
-    <p>Te elijo con todo lo que soy, con todo lo que tengo y con todo lo hermoso que todavía espero llegar a ser. Te elijo no porque seas perfecta, sino porque eres tú, y eso es más que suficiente. Te elijo hoy, mañana y siempre. Te elijo cuando el mundo sea hermoso y cuando no lo sea. Te elijo en esta vida y, si existe otra, también ahí te volveré a elegir. Y si existe una más, también. Y una más. Y todas las que existan, porque contigo todas las vidas saben a poco.</p>
-  </section>
+    <section class="act-section reveal">
+      <h3 class="section-title">Huellas de los Votos</h3>
+      <div class="sig-block" id="votos-signatures"></div>
+    </section>
 
-  <div class="orn small"><span></span><i>✦</i><span></span></div>
+    <div class="orn"><span></span><i>❖</i><span></span></div>
 
-  <section class="vow-block reveal">
-    <h4 class="vow-title">Votos de Camila Oropeza López</h4>
-    <div class="vow-space">
-      <p class="placeholder-quote">«Este espacio te pertenece, mi amor. Que tus palabras tengan la misma libertad y belleza con la que deseo escuchar tu corazón. Que escribas lo que sientas, no lo que creas que debes sentir. Que te desnudes el alma ante mí, porque eso es lo que quiero: no tu perfección, sino tu verdad. Y que sepas que, digas lo que digas, yo ya te amo desde antes de leerlo».</p>
-      <textarea class="cami-textarea" id="cami-votos" placeholder="Escribe aquí tus votos, mi amor. Lo que sientas, lo que quieras prometerme, lo que quieras decirme. Aquí te escucho. 💌" aria-label="Votos de Camila" spellcheck="true" autocomplete="off"></textarea>
-      <p class="cami-textarea-note">Se guarda automáticamente en tu dispositivo</p>
-    </div>
-  </section>
+    <p class="closing reveal">Que estas promesas sean apenas el preludio de todas aquellas que tendré la dicha de cumplirte. Que mi amor no se limite a estas páginas, sino que encuentre en cada día una nueva forma de pronunciarse. Que seamos eternos en el tiempo que nos toque y más allá de él. Que nuestro amor sea tan grande que sobreviva al olvido y resucite en cada recuerdo. Y que, cuando el mundo ya no exista, alguien encuentre estas páginas y sepa que aquí, en este rincón del universo, un hombre amó a una mujer como si el amor fuera lo único que importara. Porque, a fin de cuentas, lo es.</p>
 
-  <section class="act-section reveal">
-    <h3 class="section-title">Huellas de los Votos</h3>
-    <div class="sig-block" id="votos-signatures"></div>
-  </section>
+    <div class="final-heart" aria-hidden="true">❦</div>
 
-  <div class="orn"><span></span><i>❖</i><span></span></div>
-
-  <p class="closing reveal">Que estas promesas sean apenas el preludio de todas aquellas que tendré la dicha de cumplirte. Que mi amor no se limite a estas páginas, sino que encuentre en cada día una nueva forma de pronunciarse. Que seamos eternos en el tiempo que nos toque y más allá de él. Que nuestro amor sea tan grande que sobreviva al olvido y resucite en cada recuerdo. Y que, cuando el mundo ya no exista, alguien encuentre estas páginas y sepa que aquí, en este rincón del universo, un hombre amó a una mujer como si el amor fuera lo único que importara. Porque, a fin de cuentas, lo es.</p>
-
-  <div class="final-heart" aria-hidden="true">❦</div>
-
-</main>
+  </main>
+</div>
 
 <!-- TOOLBAR -->
-<div class="toolbar">
+<div class="toolbar" style="display:none;">
   <button class="btn btn-install" id="installBtn" type="button" aria-label="Convertir en app">
     <span class="v-icon" aria-hidden="true">📲</span><span>Convertir en App</span>
   </button>
@@ -1281,10 +1455,31 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   </svg>`;
 
   /* ═══════════════ ESTADO ═══════════════ */
+  const STORAGE_KEYS = {
+    compromisos: 'cbc_cami_compromisos_v1',
+    votos: 'cbc_cami_votos_v1',
+    huellas: 'cbc_huellas_v1'
+  };
+
   const STATE = {
     huellas: { revealed: {} },
     view: 'desktop'
   };
+
+  function loadHuellasState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.huellas);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') STATE.huellas.revealed = parsed;
+      }
+    } catch(e) {}
+  }
+  function saveHuellasState() {
+    try { localStorage.setItem(STORAGE_KEYS.huellas, JSON.stringify(STATE.huellas.revealed)); } catch(e) {}
+  }
+  loadHuellasState();
+
   function isHuellaRevealed(pageId){ return !!STATE.huellas.revealed[pageId]; }
 
   /* ═══════════════ RENDER HUELLAS ═══════════════ */
@@ -1348,32 +1543,29 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   document.getElementById("acta-signatures").innerHTML = renderTripleSignature("acta");
   document.getElementById("votos-signatures").innerHTML = renderTripleSignature("votos");
 
-  /* ═══════════════ HUELLAS TAPPABLES ═══════════════ */
+  /* ═══════════════ HUELLAS TAPABLES (una sola vez) ═══════════════ */
   function initHuellaSlots(){
     document.querySelectorAll('.huella-cami').forEach(slot => {
       const pageId = slot.dataset.huellaPage;
       if (isHuellaRevealed(pageId)) slot.classList.add('revealed');
-      function toggle(e){
+      function reveal(e){
         e.preventDefault();
-        if (slot.classList.contains('revealed')){
-          slot.classList.remove('revealed');
-          delete STATE.huellas.revealed[pageId];
-        } else {
-          slot.classList.add('revealed');
-          STATE.huellas.revealed[pageId] = true;
-        }
+        if (slot.classList.contains('revealed')) return;
+        slot.classList.add('revealed');
+        STATE.huellas.revealed[pageId] = true;
+        saveHuellasState();
       }
-      slot.addEventListener('click', toggle);
+      slot.addEventListener('click', reveal);
       slot.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(e); }
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); reveal(e); }
       });
     });
   }
   initHuellaSlots();
 
   /* ═══════════════ TEXTAREAS CAMILA ═══════════════ */
-  const STORAGE_KEYS = { compromisos: 'cbc_cami_compromisos_v1', votos: 'cbc_cami_votos_v1' };
   function autoGrow(el){
+    if (!el) return;
     el.style.height = 'auto';
     el.style.height = Math.max(220, el.scrollHeight + 4) + 'px';
   }
@@ -1392,118 +1584,160 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   setupCamiTextarea(camiCompromisosEl, STORAGE_KEYS.compromisos);
   setupCamiTextarea(camiVotosEl, STORAGE_KEYS.votos);
 
-  /* ═══════════════ LIBRO — LÓGICA DE PÁGINAS ═══════════════ */
-  const bookPagesEl = document.getElementById('bookPages');
-  const bookPrev = document.getElementById('bookPrev');
-  const bookNext = document.getElementById('bookNext');
-  const bookIndicator = document.getElementById('bookIndicator');
-  const bookDotsEl = document.getElementById('bookDots');
-  const bookDownHint = document.getElementById('bookDownHint');
-  const bookPageEls = Array.from(bookPagesEl.querySelectorAll('.book-page'));
-  const TOTAL = bookPageEls.length;
-  let currentBookPage = 0;
-
-  bookPageEls.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'book-dot';
-    dot.setAttribute('aria-label', 'Ir a página ' + (i + 1));
-    dot.addEventListener('click', () => goToBookPage(i));
-    bookDotsEl.appendChild(dot);
-  });
-  const bookDots = Array.from(bookDotsEl.children);
-
-  function updateBookUI(){
-    bookIndicator.textContent = (currentBookPage + 1) + ' / ' + TOTAL;
-    bookPrev.disabled = currentBookPage === 0;
-    bookNext.disabled = currentBookPage === TOTAL - 1;
-    bookDots.forEach((d, i) => d.classList.toggle('active', i === currentBookPage));
-    bookPageEls.forEach((p, i) => p.classList.toggle('active', i === currentBookPage));
-    if (currentBookPage === TOTAL - 1) bookDownHint.classList.add('visible');
-    else bookDownHint.classList.remove('visible');
+  /* ═══════════════ TOAST ═══════════════ */
+  const toastEl = document.getElementById('toast');
+  let toastTimeout;
+  function toast(msg, ms = 2600){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toastEl.classList.remove('show'), ms);
   }
 
-  function goToBookPage(i){
-    i = Math.max(0, Math.min(TOTAL - 1, i));
-    const targetLeft = i * bookPagesEl.clientWidth;
-    if (Math.abs(bookPagesEl.scrollLeft - targetLeft) < 2){
-      currentBookPage = i;
-      updateBookUI();
-      return;
+  /* ═══════════════ BOOK CONTROLLER (reutilizable) ═══════════════ */
+  function createBookController(prefix, pagesContainerId, options = {}){
+    const pagesEl = document.getElementById(pagesContainerId);
+    const prevBtn = document.getElementById(prefix + 'Prev');
+    const nextBtn = document.getElementById(prefix + 'Next');
+    const indicator = document.getElementById(prefix + 'Indicator');
+    const dotsEl = document.getElementById(prefix + 'Dots');
+    const pageEls = Array.from(pagesEl.querySelectorAll('.book-page'));
+    const total = pageEls.length;
+    let current = 0;
+
+    pageEls.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'book-dot';
+      dot.setAttribute('aria-label', 'Ir a página ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(dot);
+    });
+    const dots = Array.from(dotsEl.children);
+
+    function updateUI(){
+      indicator.textContent = (current + 1) + ' / ' + total;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      pageEls.forEach((p, i) => p.classList.toggle('active', i === current));
+      if (options.onPageChange) options.onPageChange(current, total);
     }
-    bookPagesEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
-    currentBookPage = i;
-    updateBookUI();
+
+    function goTo(i){
+      i = Math.max(0, Math.min(total - 1, i));
+      const targetLeft = i * pagesEl.clientWidth;
+      if (Math.abs(pagesEl.scrollLeft - targetLeft) < 2){
+        current = i;
+        updateUI();
+        return;
+      }
+      pagesEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      current = i;
+      updateUI();
+    }
+
+    function recalc(){
+      const prev = pagesEl.style.scrollBehavior;
+      pagesEl.style.scrollBehavior = 'auto';
+      pagesEl.scrollLeft = current * pagesEl.clientWidth;
+      pagesEl.style.scrollBehavior = prev || '';
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    let scrollTimer = null;
+    pagesEl.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(pagesEl.scrollLeft / pagesEl.clientWidth);
+        const clamped = Math.max(0, Math.min(total - 1, idx));
+        if (clamped !== current){
+          current = clamped;
+          updateUI();
+        }
+      }, 90);
+    }, { passive: true });
+
+    if ('ResizeObserver' in window){
+      const ro = new ResizeObserver(() => recalc());
+      ro.observe(pagesEl);
+    }
+    window.addEventListener('resize', recalc);
+
+    updateUI();
+
+    return {
+      goTo,
+      getCurrent: () => current,
+      recalc,
+      total
+    };
   }
 
-  bookPrev.addEventListener('click', () => goToBookPage(currentBookPage - 1));
-  bookNext.addEventListener('click', () => goToBookPage(currentBookPage + 1));
+  /* ═══════════════ INSTANCIA DE LOS DOS LIBROS ═══════════════ */
+  const bookDownHint = document.getElementById('bookDownHint');
 
-  let scrollTimer = null;
-  bookPagesEl.addEventListener('scroll', () => {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => {
-      const idx = Math.round(bookPagesEl.scrollLeft / bookPagesEl.clientWidth);
-      const clamped = Math.max(0, Math.min(TOTAL - 1, idx));
-      if (clamped !== currentBookPage){
-        currentBookPage = clamped;
-        updateBookUI();
-      }
-    }, 90);
-  }, { passive: true });
-
-  window.addEventListener('resize', () => {
-    const prev = bookPagesEl.style.scrollBehavior;
-    bookPagesEl.style.scrollBehavior = 'auto';
-    bookPagesEl.scrollLeft = currentBookPage * bookPagesEl.clientWidth;
-    bookPagesEl.style.scrollBehavior = prev || '';
+  const contratoBook = createBookController('contrato', 'bookPagesContrato');
+  const anexosBook = createBookController('anexos', 'bookPagesAnexos', {
+    onPageChange: (current, total) => {
+      if (current === total - 1) bookDownHint.classList.add('visible');
+      else bookDownHint.classList.remove('visible');
+    }
   });
 
   bookDownHint.addEventListener('click', () => {
-    document.getElementById('scrollDoc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showScreen('screenRegalo');
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
-    const rect = bookPagesEl.getBoundingClientRect();
-    const inView = rect.bottom > 120 && rect.top < window.innerHeight - 120;
-    if (!inView) return;
-    if (e.key === 'ArrowLeft'){ e.preventDefault(); goToBookPage(currentBookPage - 1); }
-    else if (e.key === 'ArrowRight'){ e.preventDefault(); goToBookPage(currentBookPage + 1); }
-  });
+  /* ═══════════════ NAVEGACIÓN ENTRE PANTALLAS ═══════════════ */
+  const musicBtn = document.getElementById('musicBtn');
+  const viewToggle = document.getElementById('viewToggle');
+  const toolbar = document.querySelector('.toolbar');
 
-  updateBookUI();
+  function updateChrome(screenId){
+    const showToolbar = ['screenContrato', 'screenAnexos', 'screenRegalo'].includes(screenId);
+    const showMusic = screenId !== 'screenInicio';
+    const showViewToggle = screenId === 'screenRegalo';
+    toolbar.style.display = showToolbar ? '' : 'none';
+    musicBtn.style.display = showMusic ? '' : 'none';
+    if (viewToggle) viewToggle.style.display = showViewToggle ? '' : 'none';
+  }
+
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+    updateChrome(id);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (id === 'screenContrato') contratoBook.recalc();
+    if (id === 'screenAnexos') anexosBook.recalc();
+    if (id === 'screenRegalo'){
+      if (camiCompromisosEl) autoGrow(camiCompromisosEl);
+      if (camiVotosEl) autoGrow(camiVotosEl);
+    }
+    // Re-trigger reveal observer for regalo section
+    if (id === 'screenRegalo'){
+      revealEls.forEach(el => {
+        if (!el.classList.contains('visible')) revealObserver && revealObserver.observe(el);
+      });
+    }
+  }
 
   /* ═══════════════ MÚSICA ═══════════════ */
   const bgMusic = document.getElementById('bgMusic');
-  const musicBtn = document.getElementById('musicBtn');
   const musicIcon = document.getElementById('musicIcon');
 
   bgMusic.volume = 0.7;
 
-  // Diagnóstico: sabremos en consola si el archivo se carga o no
   bgMusic.addEventListener('loadeddata', () => {
     console.log('✅ Música cargada correctamente:', bgMusic.src);
   });
   bgMusic.addEventListener('error', () => {
     console.error('❌ Error al cargar la música:', bgMusic.error);
     console.error('   Verifica que el archivo se llame exactamente: canción1.mp3');
-    toast('No se encontró la canción 😔');
   });
 
-  // Health check: ¿existe el archivo en el servidor?
-  fetch('canción1.mp3', { method: 'HEAD' })
-    .then(res => {
-      if (res.ok) console.log('✅ Archivo de música encontrado. Content-Type:', res.headers.get('content-type'));
-      else console.error('❌ Archivo de música NO encontrado. Status:', res.status);
-    })
-    .catch(err => console.error('❌ Error de red al verificar música:', err));
-
-  // Forzar carga inicial
   bgMusic.load();
-
-  let musicShouldPlay = true;
-  let musicPlayedOnce = false;
 
   function updateMusicUI(){
     const playing = !bgMusic.paused;
@@ -1514,50 +1748,65 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   bgMusic.addEventListener('pause', updateMusicUI);
   updateMusicUI();
 
-  function autoPlayOnGesture(){
-    if (!musicShouldPlay) return;
-    if (!bgMusic.paused) return;
-    const p = bgMusic.play();
-    if (p && p.then) {
-      p.then(() => {
-        if (!musicPlayedOnce){
-          musicPlayedOnce = true;
-          toast('🎵 canción1');
-        }
-        updateMusicUI();
-      }).catch(err => {
-        if (err.name !== 'NotAllowedError'){
-          console.warn('Autoplay falló:', err.name, err.message);
-        }
-      });
-    }
-  }
-
-  ['click', 'touchstart', 'touchend', 'keydown', 'pointerdown'].forEach(evt => {
-    document.addEventListener(evt, autoPlayOnGesture, { passive: true });
-  });
-
   musicBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (bgMusic.paused){
-      musicShouldPlay = true;
       bgMusic.play().then(() => {
-        musicPlayedOnce = true;
-        toast('🎵 canción1');
         updateMusicUI();
       }).catch(err => {
         console.error('No se pudo reproducir:', err.name, err.message);
-        if (err.name === 'NotSupportedError'){
-          toast('Formato no soportado por tu navegador');
-        } else if (err.name === 'NotAllowedError'){
-          toast('Toca de nuevo para reproducir');
-        } else {
-          toast('Error al reproducir: ' + err.name);
-        }
+        if (err.name === 'NotSupportedError') toast('Formato no soportado');
+        else if (err.name === 'NotAllowedError') toast('Toca de nuevo para reproducir');
+        else toast('Error al reproducir: ' + err.name);
       });
     } else {
-      musicShouldPlay = false;
       bgMusic.pause();
+    }
+  });
+
+  /* ═══════════════ BOTÓN INICIAR ═══════════════ */
+  document.getElementById('btnIniciar').addEventListener('click', () => {
+    bgMusic.play().then(() => {
+      toast('🎵 canción1');
+      updateMusicUI();
+    }).catch(err => {
+      console.error('No se pudo iniciar la música:', err.name, err.message);
+      toast('No se pudo reproducir la música');
+    });
+    showScreen('screenMenu');
+  });
+
+  /* ═══════════════ TARJETAS DEL MENÚ ═══════════════ */
+  document.querySelectorAll('.menu-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const target = card.dataset.goto;
+      if (target) showScreen(target);
+    });
+  });
+
+  /* ═══════════════ BOTONES "VOLVER" ═══════════════ */
+  document.querySelectorAll('[data-back]').forEach(btn => {
+    btn.addEventListener('click', () => showScreen('screenMenu'));
+  });
+
+  /* ═══════════════ TECLADO: FLECHAS EN LIBROS ═══════════════ */
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+    const activeScreen = document.querySelector('.screen.active');
+    if (!activeScreen) return;
+
+    if (activeScreen.id === 'screenContrato'){
+      const rect = document.getElementById('bookPagesContrato').getBoundingClientRect();
+      const inView = rect.bottom > 120 && rect.top < window.innerHeight - 120;
+      if (!inView) return;
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); contratoBook.goTo(contratoBook.getCurrent() - 1); }
+      else if (e.key === 'ArrowRight'){ e.preventDefault(); contratoBook.goTo(contratoBook.getCurrent() + 1); }
+    } else if (activeScreen.id === 'screenAnexos'){
+      const rect = document.getElementById('bookPagesAnexos').getBoundingClientRect();
+      const inView = rect.bottom > 120 && rect.top < window.innerHeight - 120;
+      if (!inView) return;
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); anexosBook.goTo(anexosBook.getCurrent() - 1); }
+      else if (e.key === 'ArrowRight'){ e.preventDefault(); anexosBook.goTo(anexosBook.getCurrent() + 1); }
     }
   });
 
@@ -1580,18 +1829,19 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
 
   /* ═══════════════ REVEAL + PARTÍCULAS ═══════════════ */
   const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
+  let revealObserver = null;
+  if ('IntersectionObserver' in window){
+    revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting){
           entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
     revealEls.forEach((el, i) => {
       el.style.transitionDelay = (i % 4) * 80 + 'ms';
-      observer.observe(el);
+      revealObserver.observe(el);
     });
   } else {
     revealEls.forEach(el => el.classList.add('visible'));
@@ -1619,16 +1869,6 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
     setInterval(spawnParticle, 1800);
   }
 
-  /* ═══════════════ TOAST ═══════════════ */
-  const toastEl = document.getElementById('toast');
-  let toastTimeout;
-  function toast(msg, ms = 2600){
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => toastEl.classList.remove('show'), ms);
-  }
-
   /* ═══════════════ EXPORTAR ═══════════════ */
   function prepareForExport(){
     revealEls.forEach(el => el.classList.add('visible'));
@@ -1640,7 +1880,8 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   function restoreAfterExport(){
     document.body.classList.remove('exporting');
     requestAnimationFrame(() => {
-      bookPagesEl.scrollLeft = currentBookPage * bookPagesEl.clientWidth;
+      contratoBook.recalc();
+      anexosBook.recalc();
     });
   }
 
@@ -1655,9 +1896,13 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
 
   /* ═══════════════ COMPARTIR WHATSAPP ═══════════════ */
   const shareBtn = document.getElementById('shareBtn');
+  function getActiveScreen(){
+    return document.querySelector('.screen.active');
+  }
   async function generatePDFBlob(){
     if (typeof html2pdf === 'undefined') throw new Error('html2pdf no disponible');
-    const docEl = document.body;
+    const activeScreen = getActiveScreen();
+    if (!activeScreen) throw new Error('No hay pantalla activa');
     const origBg = document.body.style.background;
     document.body.style.background = '#fdf4e8';
     const opt = {
@@ -1666,10 +1911,10 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
       image: { type: 'jpeg', quality: 0.95 },
       html2canvas: { scale: 1.7, useCORS: true, backgroundColor: '#fffdf8', logging: false, scrollX: 0, scrollY: 0, windowWidth: 900 },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
-      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      pagebreak: { mode: ['css', 'legacy'] }
     };
     try {
-      const blob = await html2pdf().set(opt).from(docEl).outputPdf('blob');
+      const blob = await html2pdf().set(opt).from(activeScreen).outputPdf('blob');
       return blob;
     } finally {
       document.body.style.background = origBg;
@@ -1684,22 +1929,19 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
       await new Promise(r => setTimeout(r, 700));
       const blob = await generatePDFBlob();
       const file = new File([blob], 'Nuestro_Amor.pdf', { type: 'application/pdf' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      if (navigator.canShare && navigator.canShare({ files: [file] })){
         try {
           await navigator.share({ files: [file], title: 'Nuestro Amor · José Manuel & Camila', text: 'Nuestro amor en un PDF. Léelo con calma, mi amor. ❤️' });
           toast('Compartido ❤️');
-        } catch (err) {
+        } catch (err){
           if (err && err.name === 'AbortError'){ toast('Compartir cancelado'); }
           else { downloadBlob(blob, 'Nuestro_Amor.pdf'); toast('PDF descargado'); }
         }
-      } else if (navigator.share) {
-        downloadBlob(blob, 'Nuestro_Amor.pdf');
-        toast('PDF descargado. Ábrelo y compártelo por WhatsApp');
       } else {
         downloadBlob(blob, 'Nuestro_Amor.pdf');
         toast('PDF descargado. Ábrelo y compártelo por WhatsApp');
       }
-    } catch (err) {
+    } catch (err){
       console.error('Error al compartir:', err);
       toast('No se pudo generar el PDF. Usa "Imprimir / PDF"');
       setTimeout(() => window.print(), 800);
@@ -1821,6 +2063,9 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
     if (e.key === 'Escape' && installModal.classList.contains('show')) hideInstallModal();
   });
 
+  /* ═══════════════ INICIALIZACIÓN ═══════════════ */
+  updateChrome('screenInicio');
+
   /* ═══════════════ API PÚBLICA ═══════════════ */
   window.CBC = {
     STATE, CONTRACT_META,
@@ -1828,9 +2073,9 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
     isHuellaRevealed,
     renderHuellaJose, renderHuellaCamila, renderHuellaWitness,
     renderDoubleSignature, renderTripleSignature,
-    initHuellaSlots, applyView,
+    initHuellaSlots, applyView, showScreen,
     prepareForExport, sharePDFWhatsApp, generatePDFBlob,
-    goToBookPage, isIOS, isStandalone
+    contratoBook, anexosBook, isIOS, isStandalone
   };
 })();
 </script>
