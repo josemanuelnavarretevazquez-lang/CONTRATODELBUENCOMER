@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Nuestro Amor · Contrato del Buen Comer · Acta de Pre-noviazgo · Votos</title>
+<title>Nuestro Amor · José Manuel & Camila</title>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#b08d57">
 <meta name="application-name" content="Nuestro Amor">
-<meta name="description" content="Contrato del Buen Comer · Acta de Pre-noviazgo · Nuestros Votos">
+<meta name="description" content="Contrato del Buen Comer · Anexos · Sorpresa">
 <link rel="apple-touch-icon" id="appleIcon">
 <link rel="icon" id="favicon">
 <link rel="manifest" id="manifestLink">
@@ -54,95 +54,117 @@ body::before{
   100%{transform:translateY(-115vh) rotate(320deg) scale(1.15);opacity:0;}
 }
 
-/* ═══════════════ PANTALLAS (SCREENS) ═══════════════ */
-.screen{display:none;}
-.screen.active{display:block;animation:screenFadeIn .55s ease both;}
-@keyframes screenFadeIn{from{opacity:0;}to{opacity:1;}}
-
-/* ═══════════════ PANTALLA INICIO ═══════════════ */
-#screenInicio{
-  min-height:100dvh;
+/* ═══════════════ PANTALLA INICIAL (SPLASH) ═══════════════ */
+.splash-screen{
+  position:fixed;inset:0;z-index:900;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:60px 24px;text-align:center;position:relative;z-index:2;
+  gap:24px;padding:40px 24px;text-align:center;
+  background:radial-gradient(1200px 700px at 50% -10%, #fdf4e8 0%, #f4e9da 45%, #e9dcc9 100%);
+  transition:opacity .7s ease,visibility .7s ease;
 }
-#screenInicio .book-eyebrow{margin-bottom:26px;}
-#screenInicio .book-title{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.24em;margin-bottom:10px;}
-#screenInicio .book-subtitle{font-size:clamp(1.6rem,5vw,2.4rem);margin-bottom:14px;}
-#screenInicio .quote{max-width:620px;margin-bottom:44px;}
-.btn-inicio{
-  display:inline-flex;align-items:center;gap:14px;
-  padding:22px 68px;margin-top:8px;
-  font-family:var(--font-title);font-size:clamp(.95rem,2.5vw,1.1rem);
-  letter-spacing:.38em;text-transform:uppercase;
-  color:#fffdf8;
-  background:linear-gradient(135deg,#b08d57,#8c6b4a);
-  border:none;border-radius:100px;cursor:pointer;
-  box-shadow:0 15px 40px rgba(140,107,74,.42), inset 0 1px 0 rgba(255,255,255,.22);
-  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;
-  -webkit-appearance:none;-webkit-tap-highlight-color:transparent;
-  animation:inicioPulse 2.6s ease-in-out infinite;
+.splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.splash-title{
+  font-family:var(--font-title);font-weight:500;
+  font-size:clamp(1.9rem,7vw,3.2rem);letter-spacing:.28em;text-transform:uppercase;
+  color:var(--accent);line-height:1.3;text-shadow:0 2px 0 rgba(255,255,255,.85);
 }
-.btn-inicio:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(140,107,74,.52), inset 0 1px 0 rgba(255,255,255,.22);}
-.btn-inicio:active{transform:translateY(-1px) scale(.97);}
-.btn-inicio-heart{font-size:1.25rem;line-height:1;animation:beat 2.8s ease-in-out infinite;display:inline-block;}
-@keyframes inicioPulse{
-  0%,100%{box-shadow:0 15px 40px rgba(140,107,74,.42), 0 0 0 0 rgba(176,141,87,.42), inset 0 1px 0 rgba(255,255,255,.22);}
-  50%{box-shadow:0 15px 40px rgba(140,107,74,.42), 0 0 0 14px rgba(176,141,87,0), inset 0 1px 0 rgba(255,255,255,.22);}
+.splash-subtitle{
+  font-family:'Allura',cursive;font-size:clamp(1.4rem,4.6vw,2.2rem);
+  color:var(--gold);line-height:1.4;
 }
+.splash-orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:6px 0;}
+.splash-orn span{height:1px;width:clamp(50px,14vw,90px);background:linear-gradient(90deg,transparent,var(--gold-soft),var(--gold));opacity:.85;}
+.splash-orn span:last-child{background:linear-gradient(270deg,transparent,var(--gold-soft),var(--gold));}
+.splash-orn i{font-style:normal;font-size:.7rem;letter-spacing:3px;}
+.start-btn{
+  font-family:var(--font-title);font-size:.95rem;letter-spacing:.34em;text-transform:uppercase;
+  color:#fffdf8;background:linear-gradient(135deg,#b08d57,#8c6b4a);
+  border:none;border-radius:100px;padding:20px 64px;cursor:pointer;
+  box-shadow:0 14px 34px rgba(140,107,74,.4);
+  transition:transform .3s ease,box-shadow .3s ease,filter .3s ease;
+  margin-top:12px;animation:pulseGlow 2.6s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 14px 34px rgba(140,107,74,.4),0 0 0 0 rgba(176,141,87,.45);}
+  50%{box-shadow:0 14px 34px rgba(140,107,74,.5),0 0 0 18px rgba(176,141,87,0);}
+}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(140,107,74,.5);}
+.start-btn:active{transform:scale(.97);}
 
-/* ═══════════════ PANTALLA MENÚ ═══════════════ */
-#screenMenu{
-  min-height:100dvh;
+/* ═══════════════ MENÚ DE SECCIONES ═══════════════ */
+.menu-screen{
+  position:relative;z-index:2;min-height:100vh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:60px 20px;text-align:center;position:relative;z-index:2;
+  gap:44px;padding:60px 20px;
 }
-.menu-header{margin-bottom:8px;}
-.menu-header .book-eyebrow{margin-bottom:20px;}
-.menu-header .book-title{font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:.22em;}
-.menu-header .book-subtitle{font-size:clamp(1.4rem,4.4vw,2rem);}
-.menu-cards{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:24px;max-width:900px;width:100%;margin-top:14px;
+.menu-screen.hidden{display:none;}
+.menu-title{
+  font-family:var(--font-title);font-weight:500;
+  font-size:clamp(1.1rem,3vw,1.7rem);letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);text-align:center;line-height:1.4;
+  text-shadow:0 1px 0 rgba(255,255,255,.85);
+}
+.menu-subtitle{
+  font-family:'Allura',cursive;font-size:clamp(1.2rem,3.4vw,1.6rem);
+  color:var(--gold);text-align:center;margin-top:-14px;
+}
+.menu-grid{
+  display:grid;grid-template-columns:1fr;gap:22px;width:100%;max-width:440px;
+}
+@media (min-width:760px){
+  .menu-grid{grid-template-columns:repeat(3,1fr);max-width:960px;gap:26px;}
 }
 .menu-card{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:14px;padding:38px 22px;min-height:190px;
-  background:linear-gradient(180deg,#fffefa 0%,#fffdf8 40%,#fbf5ea 100%);
-  border:1px solid rgba(176,141,87,.4);
-  border-radius:4px;cursor:pointer;
-  box-shadow:0 12px 28px rgba(96,72,40,.12), inset 0 0 30px rgba(216,195,160,.12);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease;
-  -webkit-appearance:none;-webkit-tap-highlight-color:transparent;
   position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:38px 22px;min-height:180px;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(250,244,234,.62));
+  border:1px solid rgba(176,141,87,.35);border-radius:4px;
+  cursor:pointer;font-family:var(--font-title);color:var(--accent);
+  box-shadow:0 10px 26px rgba(96,72,40,.12);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease,border-color .4s ease;
+  -webkit-tap-highlight-color:transparent;
 }
-.menu-card::before{content:'';position:absolute;inset:8px;border:1px solid rgba(176,141,87,.18);border-radius:2px;pointer-events:none;}
-.menu-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(96,72,40,.2);border-color:rgba(176,141,87,.65);}
-.menu-card:active{transform:translateY(-2px) scale(.99);}
-.menu-card-icon{font-size:2.4rem;line-height:1;}
+.menu-card::before,.menu-card::after{
+  content:'';position:absolute;width:14px;height:14px;border:1px solid var(--gold);opacity:.55;
+  transition:opacity .4s ease;
+}
+.menu-card::before{top:8px;left:8px;border-right:0;border-bottom:0;}
+.menu-card::after{bottom:8px;right:8px;border-left:0;border-top:0;}
+.menu-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 44px rgba(96,72,40,.24);
+  border-color:var(--gold);
+}
+.menu-card:hover::before,.menu-card:hover::after{opacity:.9;}
+.menu-card:active{transform:scale(.98);}
+.menu-card-icon{font-size:2.6rem;line-height:1;}
 .menu-card-title{
-  font-family:var(--font-title);font-size:clamp(.82rem,2.2vw,.96rem);
-  letter-spacing:.22em;text-transform:uppercase;
-  color:var(--accent);line-height:1.4;
-  text-shadow:0 1px 0 rgba(255,255,255,.8);
+  font-size:.86rem;letter-spacing:.22em;text-transform:uppercase;
+  text-align:center;line-height:1.5;
+}
+.menu-card-tag{
+  font-family:var(--font-sub);font-style:italic;
+  font-size:.78rem;color:var(--gold);letter-spacing:.02em;
 }
 
-/* ═══════════════ BOTÓN VOLVER ═══════════════ */
+/* ═══════════════ SECCIONES DE CONTENIDO ═══════════════ */
+.content-section{position:relative;z-index:2;}
+.content-section.hidden{display:none;}
 .back-btn{
   position:fixed;top:14px;left:14px;z-index:55;
-  padding:10px 18px;
-  font-family:var(--font-title);font-size:.66rem;
-  letter-spacing:.16em;text-transform:uppercase;
-  color:var(--accent);
-  background:rgba(255,253,248,.92);
+  display:flex;align-items:center;gap:6px;
+  padding:10px 18px;border-radius:100px;
   border:1px solid rgba(176,141,87,.5);
-  border-radius:100px;cursor:pointer;
-  box-shadow:0 6px 18px rgba(96,72,40,.18);
+  background:rgba(255,253,248,.94);color:var(--accent);
+  font-family:var(--font-title);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;box-shadow:0 6px 18px rgba(96,72,40,.18);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   transition:transform .25s ease,box-shadow .25s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.back-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(96,72,40,.26);}
-.back-btn:active{transform:scale(.95);}
+.back-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(96,72,40,.25);}
+.back-btn:active{transform:scale(.96);}
 
 /* ═══════════════ ORNAMENTOS Y COMPONENTES ═══════════════ */
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:40px 0;color:var(--gold);}
@@ -181,17 +203,15 @@ body::before{
 .bp-center p{text-align:center;font-size:clamp(.98rem,2.6vw,1.08rem);line-height:1.95;color:var(--ink-soft);font-weight:300;margin-bottom:16px;}
 .bp-center p:last-child{margin-bottom:0;}
 
-/* ═══════════════ LIBRO ═══════════════ */
+/* ═══════════════ LIBRO DEL CONTRATO ═══════════════ */
 .book-wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:18px 12px 0;}
-.screen .book-wrap{padding-top:70px;}
 .book-pages{
   display:flex;overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;scroll-behavior:smooth;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
-  height:calc(100dvh - 170px);min-height:460px;max-height:900px;
+  height:calc(100dvh - 200px);min-height:460px;max-height:900px;
   border-radius:4px;
 }
-.screen .book-pages{height:calc(100dvh - 230px);}
 .book-pages::-webkit-scrollbar{display:none;}
 .book-page{
   flex:0 0 100%;width:100%;height:100%;
@@ -226,7 +246,7 @@ body::before{
   margin:0 auto 10px;line-height:1.25;text-shadow:0 1px 0 rgba(255,255,255,.85);position:relative;padding-bottom:16px;
 }
 .book-page-num::before{content:'';position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold),var(--gold),transparent);border-radius:2px;opacity:.9;}
-.book-page-num::after{content:'❖';position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);font-size:.5rem;color:var(--gold);background:#fdf8ee;padding:0 6px;line-height:1;}
+.book-page-num::after{content:'❖';position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);font-size:.5rem;color:var(--gold);background:var(--paper);padding:0 6px;line-height:1;}
 .book-page-sub{text-align:center;font-family:var(--font-title);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;}
 .bp-part{text-align:center;font-family:var(--font-title);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
 
@@ -257,19 +277,9 @@ body::before{
 .book-dot{width:6px;height:6px;border-radius:50%;background:rgba(176,141,87,.28);transition:background .3s ease,transform .3s ease;cursor:pointer;border:none;padding:0;}
 .book-dot.active{background:var(--gold);transform:scale(1.3);}
 
-.book-down-hint{
-  display:block;width:100%;text-align:center;
-  font-family:var(--font-sub);font-style:italic;font-size:.78rem;
-  color:var(--gold);margin:8px auto 0;padding:10px 0;
-  background:none;border:none;cursor:pointer;
-  opacity:0;transform:translateY(4px);pointer-events:none;
-  transition:opacity .4s ease,transform .4s ease;
-}
-.book-down-hint.visible{opacity:.92;transform:translateY(0);pointer-events:auto;}
-
-/* ═══════════════ DOCUMENTO SCROLL ═══════════════ */
+/* ═══════════════ DOCUMENTO SCROLL (BLANK + ACTA + VOTOS) ═══════════════ */
 .document{
-  position:relative;z-index:2;max-width:860px;margin:70px auto 0;
+  position:relative;z-index:2;max-width:860px;margin:30px auto 0;
   padding:76px 64px 84px;
   background:linear-gradient(180deg,#fffefa 0%,var(--paper) 35%,var(--paper-2) 100%);
   border-radius:3px;
@@ -397,6 +407,7 @@ body::before{
 
 /* ═══════════════ TOOLBAR ═══════════════ */
 .toolbar{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;flex-direction:column;gap:9px;align-items:flex-end;}
+.toolbar.hidden{display:none;}
 .btn{
   font-family:var(--font-title);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
   color:#fffdf8;background:linear-gradient(135deg,#b08d57,#8c6b4a);
@@ -426,6 +437,7 @@ body::before{
   transition:transform .25s ease,box-shadow .25s ease,background .3s ease;
   -webkit-tap-highlight-color:transparent;
 }
+.music-fab.hidden{display:none;}
 .music-fab:active{transform:scale(.96);}
 .music-fab .mf-icon{font-size:.9rem;line-height:1;}
 .music-fab.playing{background:linear-gradient(135deg,#b08d57,#8c6b4a);color:#fffdf8;border-color:transparent;}
@@ -460,7 +472,7 @@ body::before{
 .install-modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
 .install-modal-actions .btn{font-size:.66rem;padding:12px 22px;}
 
-/* ═══════════════ VISTA CELULAR ═══════════════ */
+/* ═══════════════ VISTA CELULAR (scroll section) ═══════════════ */
 body[data-view="mobile"] .document{min-width:0;width:100%;max-width:100%;padding:26px 14px 42px;box-shadow:0 8px 24px rgba(96,72,40,.14);}
 body[data-view="mobile"] .document::before{inset:6px;}
 body[data-view="mobile"] .document::after{inset:12px;}
@@ -523,12 +535,10 @@ body[data-view="mobile"] .toolbar{right:10px;bottom:10px;gap:6px;}
 body[data-view="mobile"] .btn{padding:10px 15px;font-size:.56rem;letter-spacing:.1em;}
 body[data-view="mobile"] .btn .v-icon{font-size:.8rem;}
 
-/* ═══════════════ RESPONSIVE ═══════════════ */
+/* ═══════════════ RESPONSIVE PARA EL LIBRO ═══════════════ */
 @media (max-width:700px){
   .book-wrap{padding:10px 6px 0;}
-  .screen .book-wrap{padding-top:64px;}
-  .book-pages{height:calc(100dvh - 130px);min-height:440px;}
-  .screen .book-pages{height:calc(100dvh - 190px);}
+  .book-pages{height:calc(100dvh - 170px);min-height:440px;}
   .book-page{padding:6px;}
   .bp-paper{padding:28px 16px 44px;}
   .bp-paper::before{inset:6px;}
@@ -575,11 +585,6 @@ body[data-view="mobile"] .btn .v-icon{font-size:.8rem;}
   .book-dot{width:5px;height:5px;}
   .book-status{min-width:90px;gap:4px;}
   .bp-swipe-hint{font-size:.66rem;margin-top:18px;}
-  .book-down-hint{font-size:.66rem;margin-top:4px;padding:6px 0;}
-  .back-btn{padding:8px 14px;font-size:.58rem;letter-spacing:.12em;top:10px;left:10px;}
-  .menu-card{padding:28px 16px;min-height:150px;}
-  .menu-card-icon{font-size:2rem;}
-  .btn-inicio{padding:18px 50px;font-size:.92rem;letter-spacing:.3em;}
 }
 @media (max-width:480px){
   .install-modal-content{padding:30px 22px 22px;}
@@ -587,22 +592,20 @@ body[data-view="mobile"] .btn .v-icon{font-size:.8rem;}
   .install-modal-sub{font-size:.86rem;margin-bottom:20px;}
   .install-modal-steps li{font-size:.88rem;padding-left:38px;margin-bottom:14px;}
   .install-modal-steps li::before{width:24px;height:24px;font-size:.72rem;}
+  .back-btn{padding:8px 12px;font-size:.55rem;}
+  .music-fab{padding:7px 10px;font-size:.55rem;}
+  .music-fab .mf-icon{font-size:.78rem;}
+}
+@media (max-width:380px){
+  .music-fab .mf-label{display:none;}
+  .music-fab{padding:8px 10px;}
 }
 
 /* ═══════════════ MODO EXPORTAR ═══════════════ */
 body.exporting .book-pages{display:block;overflow:visible;height:auto;max-height:none;scroll-snap-type:none;}
 body.exporting .book-page{display:block;width:auto;height:auto;overflow:visible;padding:0 0 28px;break-after:page;page-break-after:always;}
 body.exporting .bp-paper{min-height:auto;animation:none !important;box-shadow:none !important;}
-body.exporting .book-controls,
-body.exporting .music-fab,
-body.exporting .book-down-hint,
-body.exporting .toolbar,
-body.exporting #particles,
-body.exporting .toast,
-body.exporting .install-modal,
-body.exporting .back-btn,
-body.exporting #appIconSource{display:none !important;}
-body.exporting .screen:not(.active){display:none !important;}
+body.exporting .book-controls,body.exporting .music-fab,body.exporting .back-btn{display:none !important;}
 
 /* ═══════════════ IMPRESIÓN ═══════════════ */
 @media print{
@@ -611,8 +614,8 @@ body.exporting .screen:not(.active){display:none !important;}
     background:#fff !important;padding:0 !important;overflow:visible !important;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
-  body::before,#particles,.toolbar,.toast,.install-modal,.music-fab,.book-controls,.book-down-hint,.back-btn{display:none !important;}
-  .screen:not(.active){display:none !important;}
+  body::before,#particles,.toolbar,.toast,.install-modal,.music-fab,.book-controls,.back-btn,
+  .splash-screen,.menu-screen{display:none !important;}
   .book-wrap{max-width:100% !important;padding:0 !important;margin:0 !important;}
   .book-pages{display:block !important;overflow:visible !important;height:auto !important;max-height:none !important;}
   .book-page{display:block !important;width:auto !important;height:auto !important;overflow:visible !important;padding:0 !important;break-after:page;page-break-after:always;}
@@ -675,63 +678,54 @@ body.exporting .screen:not(.active){display:none !important;}
   </svg>
 </div>
 
-<!-- Canción de fondo -->
-<audio id="bgMusic" loop preload="auto" playsinline src="canción1.mp3"></audio>
+<!-- PISTAS DE MÚSICA (en bucle) -->
+<audio id="musicContrato" loop preload="auto" playsinline src="canción1.mp3"></audio>
+<audio id="musicAnexos" loop preload="auto" playsinline src="canción2.mp3"></audio>
+<audio id="musicSorpresa" loop preload="auto" playsinline src="canción3.mp3"></audio>
 
-<!-- Botón flotante de música -->
-<button class="music-fab" id="musicBtn" type="button" aria-label="Reproducir o pausar música" style="display:none;">
-  <span class="mf-icon" id="musicIcon">🔇</span>
-  <span class="mf-label">canción1</span>
-</button>
+<!-- ═══════════════ PANTALLA DE INICIO ═══════════════ -->
+<section class="splash-screen" id="splashScreen">
+  <h1 class="splash-title">Nuestro Amor</h1>
+  <p class="splash-subtitle">José Manuel &amp; Camila</p>
+  <div class="splash-orn"><span></span><i>❖</i><span></span></div>
+  <button class="start-btn" id="startBtn" type="button">Iniciar</button>
+</section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     PANTALLA INICIO
-     ═══════════════════════════════════════════════════════════ -->
-<div id="screenInicio" class="screen active">
-  <p class="book-eyebrow">Instrumento Privado · CBC-001/2026</p>
-  <h1 class="book-title">Nuestro Amor</h1>
-  <p class="book-subtitle">José Manuel &amp; Camila</p>
-  <div class="orn"><span></span><i>❖</i><span></span></div>
-  <p class="quote">Acuerdo particular de cariño, desayunos, travesuras y otras necesidades del corazón.</p>
-  <div class="orn"><span></span><i>❖</i><span></span></div>
-  <button class="btn-inicio" id="btnIniciar" type="button" aria-label="Iniciar">
-    <span class="btn-inicio-heart" aria-hidden="true">♥</span>
-    <span>Iniciar</span>
-  </button>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════════
-     PANTALLA MENÚ
-     ═══════════════════════════════════════════════════════════ -->
-<div id="screenMenu" class="screen">
-  <div class="menu-header">
-    <p class="book-eyebrow">Elige una sección</p>
-    <h1 class="book-title">Nuestro Amor</h1>
-    <p class="book-subtitle">José Manuel &amp; Camila</p>
+<!-- ═══════════════ MENÚ DE SECCIONES ═══════════════ -->
+<section class="menu-screen hidden" id="menuScreen">
+  <div>
+    <p class="menu-title">Elige una sección</p>
+    <p class="menu-subtitle">Todo esto es para ti</p>
   </div>
-  <div class="orn"><span></span><i>❖</i><span></span></div>
-  <div class="menu-cards">
-    <button class="menu-card" data-goto="screenContrato" type="button">
+  <div class="menu-grid">
+    <button class="menu-card" data-section="contrato" type="button">
       <span class="menu-card-icon" aria-hidden="true">📜</span>
       <span class="menu-card-title">Contrato del Buen Comer</span>
     </button>
-    <button class="menu-card" data-goto="screenAnexos" type="button">
+    <button class="menu-card" data-section="anexos" type="button">
       <span class="menu-card-icon" aria-hidden="true">📎</span>
       <span class="menu-card-title">Anexos</span>
     </button>
-    <button class="menu-card" data-goto="screenRegalo" type="button">
-      <span class="menu-card-icon" aria-hidden="true">🎁</span>
-      <span class="menu-card-title">Un Regalo</span>
+    <button class="menu-card" data-section="sorpresa" type="button">
+      <span class="menu-card-icon" aria-hidden="true">💝</span>
+      <span class="menu-card-title">Sorpresa</span>
+      <span class="menu-card-tag">Un regalo para ti</span>
     </button>
   </div>
-</div>
+</section>
+
+<!-- ═══════════════ BOTÓN FLOTANTE DE MÚSICA ═══════════════ -->
+<button class="music-fab hidden" id="musicBtn" type="button" aria-label="Reproducir o pausar música">
+  <span class="mf-icon" id="musicIcon">🔇</span>
+  <span class="mf-label" id="musicLabel">Música</span>
+</button>
 
 <!-- ═══════════════════════════════════════════════════════════
-     SECCIÓN: CONTRATO DEL BUEN COMER (páginas 0–11)
+     SECCIÓN 1: CONTRATO DEL BUEN COMER
      ═══════════════════════════════════════════════════════════ -->
-<div id="screenContrato" class="screen">
-  <button class="back-btn" data-back type="button" aria-label="Volver al menú">← Volver</button>
-  <section class="book-wrap" aria-label="Contrato del Buen Comer">
+<section class="content-section hidden" id="sectionContrato" aria-label="Contrato del Buen Comer">
+  <button class="back-btn" type="button" data-back aria-label="Volver al menú">← Volver</button>
+  <div class="book-wrap">
     <div class="book-pages" id="bookPagesContrato">
 
       <!-- 0. PORTADA -->
@@ -1078,6 +1072,7 @@ body.exporting .screen:not(.active){display:none !important;}
       </article>
 
     </div>
+
     <div class="book-controls">
       <button class="book-nav" id="contratoPrev" type="button" aria-label="Página anterior">‹</button>
       <div class="book-status">
@@ -1086,15 +1081,15 @@ body.exporting .screen:not(.active){display:none !important;}
       </div>
       <button class="book-nav" id="contratoNext" type="button" aria-label="Página siguiente">›</button>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <!-- ═══════════════════════════════════════════════════════════
-     SECCIÓN: ANEXOS (páginas 12–14)
+     SECCIÓN 2: ANEXOS
      ═══════════════════════════════════════════════════════════ -->
-<div id="screenAnexos" class="screen">
-  <button class="back-btn" data-back type="button" aria-label="Volver al menú">← Volver</button>
-  <section class="book-wrap" aria-label="Anexos">
+<section class="content-section hidden" id="sectionAnexos" aria-label="Anexos">
+  <button class="back-btn" type="button" data-back aria-label="Volver al menú">← Volver</button>
+  <div class="book-wrap">
     <div class="book-pages" id="bookPagesAnexos">
 
       <!-- 12. ANEXO 001 -->
@@ -1197,6 +1192,7 @@ body.exporting .screen:not(.active){display:none !important;}
       </article>
 
     </div>
+
     <div class="book-controls">
       <button class="book-nav" id="anexosPrev" type="button" aria-label="Página anterior">‹</button>
       <div class="book-status">
@@ -1205,15 +1201,14 @@ body.exporting .screen:not(.active){display:none !important;}
       </div>
       <button class="book-nav" id="anexosNext" type="button" aria-label="Página siguiente">›</button>
     </div>
-    <button class="book-down-hint" id="bookDownHint" type="button">Desliza hacia abajo para continuar con el Acta de Pre-noviazgo ↓</button>
-  </section>
-</div>
+  </div>
+</section>
 
 <!-- ═══════════════════════════════════════════════════════════
-     SECCIÓN: UN REGALO (blank + acta + votos)
+     SECCIÓN 3: SORPRESA (BLANK + ACTA + VOTOS)
      ═══════════════════════════════════════════════════════════ -->
-<div id="screenRegalo" class="screen">
-  <button class="back-btn" data-back type="button" aria-label="Volver al menú">← Volver</button>
+<section class="content-section hidden" id="sectionSorpresa" aria-label="Sorpresa">
+  <button class="back-btn" type="button" data-back aria-label="Volver al menú">← Volver</button>
   <main class="document" id="scrollDoc">
 
     <!-- PÁGINA EN BLANCO CON MENSAJE -->
@@ -1361,10 +1356,10 @@ body.exporting .screen:not(.active){display:none !important;}
     <div class="final-heart" aria-hidden="true">❦</div>
 
   </main>
-</div>
+</section>
 
 <!-- TOOLBAR -->
-<div class="toolbar" style="display:none;">
+<div class="toolbar hidden" id="toolbar">
   <button class="btn btn-install" id="installBtn" type="button" aria-label="Convertir en app">
     <span class="v-icon" aria-hidden="true">📲</span><span>Convertir en App</span>
   </button>
@@ -1455,115 +1450,101 @@ body.exporting .screen:not(.active){display:none !important;}
   </svg>`;
 
   /* ═══════════════ ESTADO ═══════════════ */
-  const STORAGE_KEYS = {
-    compromisos: 'cbc_cami_compromisos_v1',
-    votos: 'cbc_cami_votos_v1',
-    huellas: 'cbc_huellas_v1'
-  };
-
   const STATE = {
     huellas: { revealed: {} },
-    view: 'desktop'
+    view: 'desktop',
+    section: 'splash',
+    musicEnabled: true
   };
-
-  function loadHuellasState() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.huellas);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object') STATE.huellas.revealed = parsed;
-      }
-    } catch(e) {}
-  }
-  function saveHuellasState() {
-    try { localStorage.setItem(STORAGE_KEYS.huellas, JSON.stringify(STATE.huellas.revealed)); } catch(e) {}
-  }
-  loadHuellasState();
-
   function isHuellaRevealed(pageId){ return !!STATE.huellas.revealed[pageId]; }
+
+  /* ═══════════════ TOAST ═══════════════ */
+  const toastEl = document.getElementById('toast');
+  let toastTimeout;
+  function toast(msg, ms){
+    ms = ms || 2600;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(function(){ toastEl.classList.remove('show'); }, ms);
+  }
 
   /* ═══════════════ RENDER HUELLAS ═══════════════ */
   function renderHuellaJose(){
-    return `<div class="huella-slot huella-jose"><div class="huella-reveal huella-already-shown">${FINGERPRINT_SVG}</div></div>`;
+    return '<div class="huella-slot huella-jose"><div class="huella-reveal huella-already-shown">' + FINGERPRINT_SVG + '</div></div>';
   }
   function renderHuellaCamila(pageId){
-    return `
-      <div class="huella-slot huella-cami" data-huella-page="${pageId}" role="button" tabindex="0" aria-label="Toca aquí para estampar tu huella">
-        <div class="huella-placeholder">
-          <span class="huella-plus">+</span>
-          <span class="huella-hint">Toca aquí</span>
-          <span class="huella-sub">para estampar tu huella</span>
-        </div>
-        <div class="huella-reveal">${FINGERPRINT_SVG}</div>
-      </div>
-    `;
+    return '<div class="huella-slot huella-cami" data-huella-page="' + pageId + '" role="button" tabindex="0" aria-label="Toca aquí para estampar tu huella">' +
+        '<div class="huella-placeholder">' +
+          '<span class="huella-plus">+</span>' +
+          '<span class="huella-hint">Toca aquí</span>' +
+          '<span class="huella-sub">para estampar tu huella</span>' +
+        '</div>' +
+        '<div class="huella-reveal">' + FINGERPRINT_SVG + '</div>' +
+      '</div>';
   }
   function renderHuellaWitness(pawSvg){
-    return `<div class="huella-witness">${pawSvg}</div>`;
+    return '<div class="huella-witness">' + pawSvg + '</div>';
   }
   function renderDoubleSignature(pageId){
-    return `
-      <div class="sig-double" data-page="${pageId}">
-        <div class="m-col">
-          <div class="sig-firma-slot">${renderHuellaJose()}</div>
-          <div class="sig-name-formal">${CONTRACT_META.joseFormal}</div>
-          <div class="sig-witness">${renderHuellaWitness(PAW_DOG)}<span class="sig-witness-name">SIS</span><span class="sig-witness-tag">Testigo simbólico</span></div>
-        </div>
-        <div class="m-col">
-          <div class="sig-firma-slot">${renderHuellaCamila(pageId)}</div>
-          <div class="sig-name-formal">${CONTRACT_META.camiFormal}</div>
-          <div class="sig-witness">${renderHuellaWitness(PAW_CAT)}<span class="sig-witness-name">SEÑOR GATO</span><span class="sig-witness-tag">Testigo simbólico</span></div>
-        </div>
-      </div>
-    `;
+    return '<div class="sig-double" data-page="' + pageId + '">' +
+        '<div class="m-col">' +
+          '<div class="sig-firma-slot">' + renderHuellaJose() + '</div>' +
+          '<div class="sig-name-formal">' + CONTRACT_META.joseFormal + '</div>' +
+          '<div class="sig-witness">' + renderHuellaWitness(PAW_DOG) + '<span class="sig-witness-name">SIS</span><span class="sig-witness-tag">Testigo simbólico</span></div>' +
+        '</div>' +
+        '<div class="m-col">' +
+          '<div class="sig-firma-slot">' + renderHuellaCamila(pageId) + '</div>' +
+          '<div class="sig-name-formal">' + CONTRACT_META.camiFormal + '</div>' +
+          '<div class="sig-witness">' + renderHuellaWitness(PAW_CAT) + '<span class="sig-witness-name">SEÑOR GATO</span><span class="sig-witness-tag">Testigo simbólico</span></div>' +
+        '</div>' +
+      '</div>';
   }
   function renderTripleSignature(pageId){
-    return `
-      <div class="sig-triple" data-page="${pageId}">
-        <div class="m-col">
-          <div class="sig-firma-slot">${renderHuellaJose()}</div>
-          <div class="sig-name-formal">${CONTRACT_META.joseFormal}</div>
-          <div class="sig-witness">${renderHuellaWitness(PAW_DOG)}<span class="sig-witness-name">SIS</span><span class="sig-witness-tag">Testigo simbólico</span></div>
-        </div>
-        <div class="m-dove">
-          ${DOVE_SVG}
-          <div class="god-juez-label">JUEZ Y TESTIGO DE HONOR</div>
-          <div class="god-name">DIOS</div>
-        </div>
-        <div class="m-col">
-          <div class="sig-firma-slot">${renderHuellaCamila(pageId)}</div>
-          <div class="sig-name-formal">${CONTRACT_META.camiFormal}</div>
-          <div class="sig-witness">${renderHuellaWitness(PAW_CAT)}<span class="sig-witness-name">SEÑOR GATO</span><span class="sig-witness-tag">Testigo simbólico</span></div>
-        </div>
-      </div>
-    `;
+    return '<div class="sig-triple" data-page="' + pageId + '">' +
+        '<div class="m-col">' +
+          '<div class="sig-firma-slot">' + renderHuellaJose() + '</div>' +
+          '<div class="sig-name-formal">' + CONTRACT_META.joseFormal + '</div>' +
+          '<div class="sig-witness">' + renderHuellaWitness(PAW_DOG) + '<span class="sig-witness-name">SIS</span><span class="sig-witness-tag">Testigo simbólico</span></div>' +
+        '</div>' +
+        '<div class="m-dove">' + DOVE_SVG + '<div class="god-juez-label">JUEZ Y TESTIGO DE HONOR</div><div class="god-name">DIOS</div></div>' +
+        '<div class="m-col">' +
+          '<div class="sig-firma-slot">' + renderHuellaCamila(pageId) + '</div>' +
+          '<div class="sig-name-formal">' + CONTRACT_META.camiFormal + '</div>' +
+          '<div class="sig-witness">' + renderHuellaWitness(PAW_CAT) + '<span class="sig-witness-name">SEÑOR GATO</span><span class="sig-witness-tag">Testigo simbólico</span></div>' +
+        '</div>' +
+      '</div>';
   }
 
   document.getElementById("contrato-signatures").innerHTML = renderDoubleSignature("contrato");
   document.getElementById("acta-signatures").innerHTML = renderTripleSignature("acta");
   document.getElementById("votos-signatures").innerHTML = renderTripleSignature("votos");
 
-  /* ═══════════════ HUELLAS TAPABLES (una sola vez) ═══════════════ */
+  /* ═══════════════ HUELLAS TAPPABLES ═══════════════ */
   function initHuellaSlots(){
-    document.querySelectorAll('.huella-cami').forEach(slot => {
+    document.querySelectorAll('.huella-cami').forEach(function(slot){
       const pageId = slot.dataset.huellaPage;
       if (isHuellaRevealed(pageId)) slot.classList.add('revealed');
-      function reveal(e){
+      function toggle(e){
         e.preventDefault();
-        if (slot.classList.contains('revealed')) return;
-        slot.classList.add('revealed');
-        STATE.huellas.revealed[pageId] = true;
-        saveHuellasState();
+        if (slot.classList.contains('revealed')){
+          slot.classList.remove('revealed');
+          delete STATE.huellas.revealed[pageId];
+        } else {
+          slot.classList.add('revealed');
+          STATE.huellas.revealed[pageId] = true;
+        }
       }
-      slot.addEventListener('click', reveal);
-      slot.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); reveal(e); }
+      slot.addEventListener('click', toggle);
+      slot.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(e); }
       });
     });
   }
   initHuellaSlots();
 
   /* ═══════════════ TEXTAREAS CAMILA ═══════════════ */
+  const STORAGE_KEYS = { compromisos: 'cbc_cami_compromisos_v1', votos: 'cbc_cami_votos_v1' };
   function autoGrow(el){
     if (!el) return;
     el.style.height = 'auto';
@@ -1573,240 +1554,391 @@ body.exporting .screen:not(.active){display:none !important;}
     if (!el) return;
     try { const saved = localStorage.getItem(storageKey); if (saved) el.value = saved; } catch(e){}
     autoGrow(el);
-    el.addEventListener('input', () => {
+    el.addEventListener('input', function(){
       autoGrow(el);
       try { localStorage.setItem(storageKey, el.value); } catch(e){}
     });
-    window.addEventListener('resize', () => autoGrow(el));
+    window.addEventListener('resize', function(){ autoGrow(el); });
   }
   const camiCompromisosEl = document.getElementById('cami-compromisos');
   const camiVotosEl = document.getElementById('cami-votos');
   setupCamiTextarea(camiCompromisosEl, STORAGE_KEYS.compromisos);
   setupCamiTextarea(camiVotosEl, STORAGE_KEYS.votos);
 
-  /* ═══════════════ TOAST ═══════════════ */
-  const toastEl = document.getElementById('toast');
-  let toastTimeout;
-  function toast(msg, ms = 2600){
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => toastEl.classList.remove('show'), ms);
-  }
+  /* ═══════════════ CONTROLADORES DE LIBRO (reutilizable) ═══════════════ */
+  function createBookController(config){
+    const pagesEl = document.getElementById(config.pagesContainer);
+    const prevBtn = document.getElementById(config.prevBtn);
+    const nextBtn = document.getElementById(config.nextBtn);
+    const indicator = document.getElementById(config.indicator);
+    const dotsEl = document.getElementById(config.dotsContainer);
 
-  /* ═══════════════ BOOK CONTROLLER (reutilizable) ═══════════════ */
-  function createBookController(prefix, pagesContainerId, options = {}){
-    const pagesEl = document.getElementById(pagesContainerId);
-    const prevBtn = document.getElementById(prefix + 'Prev');
-    const nextBtn = document.getElementById(prefix + 'Next');
-    const indicator = document.getElementById(prefix + 'Indicator');
-    const dotsEl = document.getElementById(prefix + 'Dots');
     const pageEls = Array.from(pagesEl.querySelectorAll('.book-page'));
-    const total = pageEls.length;
-    let current = 0;
+    const TOTAL = pageEls.length;
+    let currentPage = 0;
 
-    pageEls.forEach((_, i) => {
+    pageEls.forEach(function(_, i){
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'book-dot';
       dot.setAttribute('aria-label', 'Ir a página ' + (i + 1));
-      dot.addEventListener('click', () => goTo(i));
+      dot.addEventListener('click', function(){ goToPage(i); });
       dotsEl.appendChild(dot);
     });
     const dots = Array.from(dotsEl.children);
 
     function updateUI(){
-      indicator.textContent = (current + 1) + ' / ' + total;
-      prevBtn.disabled = current === 0;
-      nextBtn.disabled = current === total - 1;
-      dots.forEach((d, i) => d.classList.toggle('active', i === current));
-      pageEls.forEach((p, i) => p.classList.toggle('active', i === current));
-      if (options.onPageChange) options.onPageChange(current, total);
+      indicator.textContent = (currentPage + 1) + ' / ' + TOTAL;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === TOTAL - 1;
+      dots.forEach(function(d, i){ d.classList.toggle('active', i === currentPage); });
+      pageEls.forEach(function(p, i){ p.classList.toggle('active', i === currentPage); });
     }
 
-    function goTo(i){
-      i = Math.max(0, Math.min(total - 1, i));
+    function goToPage(i){
+      i = Math.max(0, Math.min(TOTAL - 1, i));
       const targetLeft = i * pagesEl.clientWidth;
       if (Math.abs(pagesEl.scrollLeft - targetLeft) < 2){
-        current = i;
+        currentPage = i;
         updateUI();
         return;
       }
       pagesEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      current = i;
+      currentPage = i;
       updateUI();
     }
 
-    function recalc(){
-      const prev = pagesEl.style.scrollBehavior;
-      pagesEl.style.scrollBehavior = 'auto';
-      pagesEl.scrollLeft = current * pagesEl.clientWidth;
-      pagesEl.style.scrollBehavior = prev || '';
-    }
-
-    prevBtn.addEventListener('click', () => goTo(current - 1));
-    nextBtn.addEventListener('click', () => goTo(current + 1));
+    prevBtn.addEventListener('click', function(){ goToPage(currentPage - 1); });
+    nextBtn.addEventListener('click', function(){ goToPage(currentPage + 1); });
 
     let scrollTimer = null;
-    pagesEl.addEventListener('scroll', () => {
+    pagesEl.addEventListener('scroll', function(){
       clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
+      scrollTimer = setTimeout(function(){
+        if (pagesEl.clientWidth === 0) return;
         const idx = Math.round(pagesEl.scrollLeft / pagesEl.clientWidth);
-        const clamped = Math.max(0, Math.min(total - 1, idx));
-        if (clamped !== current){
-          current = clamped;
+        const clamped = Math.max(0, Math.min(TOTAL - 1, idx));
+        if (clamped !== currentPage){
+          currentPage = clamped;
           updateUI();
         }
       }, 90);
     }, { passive: true });
 
-    if ('ResizeObserver' in window){
-      const ro = new ResizeObserver(() => recalc());
-      ro.observe(pagesEl);
-    }
-    window.addEventListener('resize', recalc);
+    window.addEventListener('resize', function(){
+      const prev = pagesEl.style.scrollBehavior;
+      pagesEl.style.scrollBehavior = 'auto';
+      pagesEl.scrollLeft = currentPage * pagesEl.clientWidth;
+      pagesEl.style.scrollBehavior = prev || '';
+    });
 
     updateUI();
 
     return {
-      goTo,
-      getCurrent: () => current,
-      recalc,
-      total
+      goToPage: goToPage,
+      getCurrentPage: function(){ return currentPage; },
+      refresh: function(){
+        pagesEl.scrollLeft = currentPage * pagesEl.clientWidth;
+        updateUI();
+      }
     };
   }
 
-  /* ═══════════════ INSTANCIA DE LOS DOS LIBROS ═══════════════ */
-  const bookDownHint = document.getElementById('bookDownHint');
+  const contratoBook = createBookController({
+    pagesContainer: 'bookPagesContrato',
+    prevBtn: 'contratoPrev',
+    nextBtn: 'contratoNext',
+    indicator: 'contratoIndicator',
+    dotsContainer: 'contratoDots'
+  });
 
-  const contratoBook = createBookController('contrato', 'bookPagesContrato');
-  const anexosBook = createBookController('anexos', 'bookPagesAnexos', {
-    onPageChange: (current, total) => {
-      if (current === total - 1) bookDownHint.classList.add('visible');
-      else bookDownHint.classList.remove('visible');
+  const anexosBook = createBookController({
+    pagesContainer: 'bookPagesAnexos',
+    prevBtn: 'anexosPrev',
+    nextBtn: 'anexosNext',
+    indicator: 'anexosIndicator',
+    dotsContainer: 'anexosDots'
+  });
+
+  /* ═══════════════ MÚSICA: pistas + ambiente ═══════════════ */
+  const musicTracks = {
+    contrato: document.getElementById('musicContrato'),
+    anexos: document.getElementById('musicAnexos'),
+    sorpresa: document.getElementById('musicSorpresa')
+  };
+  const TRACK_LABELS = {
+    menu: 'Ambiente',
+    contrato: 'Canción 1',
+    anexos: 'Canción 2',
+    sorpresa: 'Canción 3'
+  };
+
+  let ambientAudio = null;
+
+  function startAmbientMusic(){
+    if (!STATE.musicEnabled) return;
+    if (ambientAudio){
+      if (ambientAudio.ctx.state === 'suspended'){
+        ambientAudio.ctx.resume().catch(function(){});
+      }
+      return;
     }
-  });
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
 
-  bookDownHint.addEventListener('click', () => {
-    showScreen('screenRegalo');
-  });
+      const masterGain = ctx.createGain();
+      masterGain.gain.value = 0;
+      masterGain.connect(ctx.destination);
+      // Fade in
+      masterGain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 2.5);
 
-  /* ═══════════════ NAVEGACIÓN ENTRE PANTALLAS ═══════════════ */
-  const musicBtn = document.getElementById('musicBtn');
-  const viewToggle = document.getElementById('viewToggle');
-  const toolbar = document.querySelector('.toolbar');
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 900;
+      filter.Q.value = 0.5;
+      filter.connect(masterGain);
 
-  function updateChrome(screenId){
-    const showToolbar = ['screenContrato', 'screenAnexos', 'screenRegalo'].includes(screenId);
-    const showMusic = screenId !== 'screenInicio';
-    const showViewToggle = screenId === 'screenRegalo';
-    toolbar.style.display = showToolbar ? '' : 'none';
-    musicBtn.style.display = showMusic ? '' : 'none';
-    if (viewToggle) viewToggle.style.display = showViewToggle ? '' : 'none';
+      // Drone raíz (C3)
+      const osc1 = ctx.createOscillator();
+      osc1.type = 'sine';
+      osc1.frequency.value = 130.81;
+      osc1.connect(filter);
+      osc1.start();
+
+      // Quinta (G3)
+      const osc2 = ctx.createOscillator();
+      osc2.type = 'sine';
+      osc2.frequency.value = 196.00;
+      const g2 = ctx.createGain();
+      g2.gain.value = 0.55;
+      osc2.connect(g2); g2.connect(filter);
+      osc2.start();
+
+      // Octava (C4) suave
+      const osc3 = ctx.createOscillator();
+      osc3.type = 'sine';
+      osc3.frequency.value = 261.63;
+      const g3 = ctx.createGain();
+      g3.gain.value = 0.32;
+      osc3.connect(g3); g3.connect(filter);
+      osc3.start();
+
+      // LFO lento para respiración
+      const lfo = ctx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.08;
+      const lfoGain = ctx.createGain();
+      lfoGain.gain.value = 0.015;
+      lfo.connect(lfoGain);
+      lfoGain.connect(masterGain.gain);
+      lfo.start();
+
+      ambientAudio = {
+        ctx: ctx, masterGain: masterGain, filter: filter,
+        osc1: osc1, osc2: osc2, osc3: osc3,
+        g2: g2, g3: g3, lfo: lfo, lfoGain: lfoGain
+      };
+    } catch(e){
+      console.warn('Ambient audio failed:', e);
+    }
   }
 
-  function showScreen(id){
-    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-    updateChrome(id);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    if (id === 'screenContrato') contratoBook.recalc();
-    if (id === 'screenAnexos') anexosBook.recalc();
-    if (id === 'screenRegalo'){
-      if (camiCompromisosEl) autoGrow(camiCompromisosEl);
-      if (camiVotosEl) autoGrow(camiVotosEl);
+  function stopAmbientMusic(){
+    if (!ambientAudio) return;
+    try {
+      const now = ambientAudio.ctx.currentTime;
+      ambientAudio.masterGain.gain.cancelScheduledValues(now);
+      ambientAudio.masterGain.gain.setValueAtTime(ambientAudio.masterGain.gain.value, now);
+      ambientAudio.masterGain.gain.linearRampToValueAtTime(0, now + 0.4);
+      const a = ambientAudio;
+      setTimeout(function(){
+        try {
+          a.osc1.stop(); a.osc2.stop(); a.osc3.stop(); a.lfo.stop();
+          a.ctx.close();
+        } catch(e){}
+      }, 500);
+      ambientAudio = null;
+    } catch(e){
+      ambientAudio = null;
     }
-    // Re-trigger reveal observer for regalo section
-    if (id === 'screenRegalo'){
-      revealEls.forEach(el => {
-        if (!el.classList.contains('visible')) revealObserver && revealObserver.observe(el);
+  }
+
+  function stopAllMusic(){
+    Object.keys(musicTracks).forEach(function(k){
+      const a = musicTracks[k];
+      if (!a) return;
+      try { a.pause(); a.currentTime = 0; } catch(e){}
+    });
+    stopAmbientMusic();
+  }
+
+  function playTrack(key){
+    const a = musicTracks[key];
+    if (!a) return;
+    a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch){
+      p.catch(function(err){
+        console.warn('No se pudo reproducir ' + key + ':', err.name);
+        if (err.name === 'NotSupportedError'){
+          toast('No se encontró ' + (key === 'contrato' ? 'canción1.mp3' : key === 'anexos' ? 'canción2.mp3' : 'canción3.mp3'));
+        }
       });
     }
   }
 
-  /* ═══════════════ MÚSICA ═══════════════ */
-  const bgMusic = document.getElementById('bgMusic');
+  function applyMusic(){
+    // Detener todo primero
+    Object.keys(musicTracks).forEach(function(k){
+      const a = musicTracks[k];
+      if (a){ try { a.pause(); a.currentTime = 0; } catch(e){} }
+    });
+    stopAmbientMusic();
+
+    if (!STATE.musicEnabled) { updateMusicButton(); return; }
+
+    if (STATE.section === 'menu'){
+      startAmbientMusic();
+    } else if (STATE.section === 'contrato' || STATE.section === 'anexos' || STATE.section === 'sorpresa'){
+      playTrack(STATE.section);
+    }
+    updateMusicButton();
+  }
+
+  const musicBtn = document.getElementById('musicBtn');
   const musicIcon = document.getElementById('musicIcon');
+  const musicLabel = document.getElementById('musicLabel');
 
-  bgMusic.volume = 0.7;
-
-  bgMusic.addEventListener('loadeddata', () => {
-    console.log('✅ Música cargada correctamente:', bgMusic.src);
-  });
-  bgMusic.addEventListener('error', () => {
-    console.error('❌ Error al cargar la música:', bgMusic.error);
-    console.error('   Verifica que el archivo se llame exactamente: canción1.mp3');
-  });
-
-  bgMusic.load();
-
-  function updateMusicUI(){
-    const playing = !bgMusic.paused;
+  function updateMusicButton(){
+    if (STATE.section === 'splash'){
+      musicBtn.classList.add('hidden');
+      return;
+    }
+    musicBtn.classList.remove('hidden');
+    let playing = false;
+    if (STATE.section === 'menu'){
+      playing = !!(ambientAudio && ambientAudio.ctx && ambientAudio.ctx.state === 'running');
+    } else if (musicTracks[STATE.section]){
+      playing = !musicTracks[STATE.section].paused;
+    }
     musicBtn.classList.toggle('playing', playing);
     musicIcon.textContent = playing ? '🎵' : '🔇';
+    musicLabel.textContent = TRACK_LABELS[STATE.section] || 'Música';
   }
-  bgMusic.addEventListener('play', updateMusicUI);
-  bgMusic.addEventListener('pause', updateMusicUI);
-  updateMusicUI();
 
-  musicBtn.addEventListener('click', (e) => {
+  musicBtn.addEventListener('click', function(e){
     e.stopPropagation();
-    if (bgMusic.paused){
-      bgMusic.play().then(() => {
-        updateMusicUI();
-      }).catch(err => {
-        console.error('No se pudo reproducir:', err.name, err.message);
-        if (err.name === 'NotSupportedError') toast('Formato no soportado');
-        else if (err.name === 'NotAllowedError') toast('Toca de nuevo para reproducir');
-        else toast('Error al reproducir: ' + err.name);
+    STATE.musicEnabled = !STATE.musicEnabled;
+    if (!STATE.musicEnabled){
+      Object.keys(musicTracks).forEach(function(k){
+        const a = musicTracks[k];
+        if (a){ try { a.pause(); } catch(e){} }
       });
+      if (ambientAudio && ambientAudio.ctx){
+        try { ambientAudio.ctx.suspend(); } catch(e){}
+      }
     } else {
-      bgMusic.pause();
+      if (STATE.section === 'menu'){
+        startAmbientMusic();
+      } else if (musicTracks[STATE.section]){
+        musicTracks[STATE.section].play().catch(function(){});
+      }
     }
+    updateMusicButton();
   });
+
+  // Diagnóstico
+  ['contrato', 'anexos', 'sorpresa'].forEach(function(key){
+    const a = musicTracks[key];
+    if (!a) return;
+    a.addEventListener('error', function(){
+      console.error('❌ Error al cargar pista:', key, a.src);
+    });
+    a.addEventListener('loadeddata', function(){
+      console.log('✅ Pista cargada:', key, a.src);
+    });
+  });
+
+  /* ═══════════════ GESTIÓN DE SECCIONES ═══════════════ */
+  const splashScreen = document.getElementById('splashScreen');
+  const menuScreen = document.getElementById('menuScreen');
+  const toolbar = document.getElementById('toolbar');
+  const sectionEls = {
+    contrato: document.getElementById('sectionContrato'),
+    anexos: document.getElementById('sectionAnexos'),
+    sorpresa: document.getElementById('sectionSorpresa')
+  };
+
+  let sorpresaRevealed = false;
+
+  function setSection(section){
+    STATE.section = section;
+
+    splashScreen.classList.add('hidden');
+    menuScreen.classList.add('hidden');
+    Object.keys(sectionEls).forEach(function(k){ sectionEls[k].classList.add('hidden'); });
+
+    if (section === 'menu'){
+      menuScreen.classList.remove('hidden');
+      toolbar.classList.add('hidden');
+    } else if (sectionEls[section]){
+      sectionEls[section].classList.remove('hidden');
+      toolbar.classList.remove('hidden');
+      window.scrollTo(0, 0);
+      if (section === 'contrato'){
+        setTimeout(function(){ contratoBook.refresh(); }, 60);
+      } else if (section === 'anexos'){
+        setTimeout(function(){ anexosBook.refresh(); }, 60);
+      } else if (section === 'sorpresa' && !sorpresaRevealed){
+        sorpresaRevealed = true;
+        setTimeout(function(){
+          document.querySelectorAll('#sectionSorpresa .reveal').forEach(function(el, i){
+            setTimeout(function(){ el.classList.add('visible'); }, i * 90);
+          });
+        }, 200);
+      }
+    }
+
+    applyMusic();
+  }
 
   /* ═══════════════ BOTÓN INICIAR ═══════════════ */
-  document.getElementById('btnIniciar').addEventListener('click', () => {
-    bgMusic.play().then(() => {
-      toast('🎵 canción1');
-      updateMusicUI();
-    }).catch(err => {
-      console.error('No se pudo iniciar la música:', err.name, err.message);
-      toast('No se pudo reproducir la música');
-    });
-    showScreen('screenMenu');
+  document.getElementById('startBtn').addEventListener('click', function(){
+    // La música ambiente se inicia aquí (gesto de usuario válido)
+    STATE.musicEnabled = true;
+    setSection('menu');
+    startAmbientMusic();
+    updateMusicButton();
   });
 
-  /* ═══════════════ TARJETAS DEL MENÚ ═══════════════ */
-  document.querySelectorAll('.menu-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const target = card.dataset.goto;
-      if (target) showScreen(target);
+  /* ═══════════════ MENÚ: TARJETAS ═══════════════ */
+  document.querySelectorAll('.menu-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      const sec = card.dataset.section;
+      if (sec){
+        setSection(sec);
+      }
     });
   });
 
   /* ═══════════════ BOTONES "VOLVER" ═══════════════ */
-  document.querySelectorAll('[data-back]').forEach(btn => {
-    btn.addEventListener('click', () => showScreen('screenMenu'));
+  document.querySelectorAll('[data-back]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setSection('menu');
+    });
   });
 
-  /* ═══════════════ TECLADO: FLECHAS EN LIBROS ═══════════════ */
-  document.addEventListener('keydown', (e) => {
+  /* ═══════════════ KEYBOARD: ARROW KEYS EN LIBROS ═══════════════ */
+  document.addEventListener('keydown', function(e){
     if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
-    const activeScreen = document.querySelector('.screen.active');
-    if (!activeScreen) return;
-
-    if (activeScreen.id === 'screenContrato'){
-      const rect = document.getElementById('bookPagesContrato').getBoundingClientRect();
-      const inView = rect.bottom > 120 && rect.top < window.innerHeight - 120;
-      if (!inView) return;
-      if (e.key === 'ArrowLeft'){ e.preventDefault(); contratoBook.goTo(contratoBook.getCurrent() - 1); }
-      else if (e.key === 'ArrowRight'){ e.preventDefault(); contratoBook.goTo(contratoBook.getCurrent() + 1); }
-    } else if (activeScreen.id === 'screenAnexos'){
-      const rect = document.getElementById('bookPagesAnexos').getBoundingClientRect();
-      const inView = rect.bottom > 120 && rect.top < window.innerHeight - 120;
-      if (!inView) return;
-      if (e.key === 'ArrowLeft'){ e.preventDefault(); anexosBook.goTo(anexosBook.getCurrent() - 1); }
-      else if (e.key === 'ArrowRight'){ e.preventDefault(); anexosBook.goTo(anexosBook.getCurrent() + 1); }
+    if (STATE.section === 'contrato'){
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); contratoBook.goToPage(contratoBook.getCurrentPage() - 1); }
+      else if (e.key === 'ArrowRight'){ e.preventDefault(); contratoBook.goToPage(contratoBook.getCurrentPage() + 1); }
+    } else if (STATE.section === 'anexos'){
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); anexosBook.goToPage(anexosBook.getCurrentPage() - 1); }
+      else if (e.key === 'ArrowRight'){ e.preventDefault(); anexosBook.goToPage(anexosBook.getCurrentPage() + 1); }
     }
   });
 
@@ -1822,31 +1954,12 @@ body.exporting .screen:not(.active){display:none !important;}
     if (camiCompromisosEl) autoGrow(camiCompromisosEl);
     if (camiVotosEl) autoGrow(camiVotosEl);
   }
-  viewToggleBtn.addEventListener('click', () => {
+  viewToggleBtn.addEventListener('click', function(){
     applyView(STATE.view === 'desktop' ? 'mobile' : 'desktop');
   });
   applyView(window.innerWidth < 700 ? 'mobile' : 'desktop');
 
-  /* ═══════════════ REVEAL + PARTÍCULAS ═══════════════ */
-  const revealEls = document.querySelectorAll('.reveal');
-  let revealObserver = null;
-  if ('IntersectionObserver' in window){
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting){
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-    revealEls.forEach((el, i) => {
-      el.style.transitionDelay = (i % 4) * 80 + 'ms';
-      revealObserver.observe(el);
-    });
-  } else {
-    revealEls.forEach(el => el.classList.add('visible'));
-  }
-
+  /* ═══════════════ PARTÍCULAS ═══════════════ */
   const particleLayer = document.getElementById('particles');
   const GLYPHS = ['❀','✿','❦','✦','❤','❁'];
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1862,7 +1975,7 @@ body.exporting .screen:not(.active){display:none !important;}
     el.style.opacity = '0';
     el.style.color = Math.random() > 0.5 ? '#b08d57' : '#d8c3a0';
     particleLayer.appendChild(el);
-    el.addEventListener('animationend', () => el.remove());
+    el.addEventListener('animationend', function(){ el.remove(); });
   }
   if (!prefersReduced){
     for (let i = 0; i < 6; i++){ setTimeout(spawnParticle, i * 900); }
@@ -1871,23 +1984,23 @@ body.exporting .screen:not(.active){display:none !important;}
 
   /* ═══════════════ EXPORTAR ═══════════════ */
   function prepareForExport(){
-    revealEls.forEach(el => el.classList.add('visible'));
-    document.querySelectorAll('.huella-cami').forEach(s => s.classList.add('revealed'));
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); });
+    document.querySelectorAll('.huella-cami').forEach(function(s){ s.classList.add('revealed'); });
     if (camiCompromisosEl) autoGrow(camiCompromisosEl);
     if (camiVotosEl) autoGrow(camiVotosEl);
     document.body.classList.add('exporting');
   }
   function restoreAfterExport(){
     document.body.classList.remove('exporting');
-    requestAnimationFrame(() => {
-      contratoBook.recalc();
-      anexosBook.recalc();
+    requestAnimationFrame(function(){
+      if (STATE.section === 'contrato') contratoBook.refresh();
+      if (STATE.section === 'anexos') anexosBook.refresh();
     });
   }
 
-  document.getElementById('printBtn').addEventListener('click', () => {
+  document.getElementById('printBtn').addEventListener('click', function(){
     prepareForExport();
-    setTimeout(() => {
+    setTimeout(function(){
       window.print();
       setTimeout(restoreAfterExport, 500);
     }, 250);
@@ -1896,13 +2009,9 @@ body.exporting .screen:not(.active){display:none !important;}
 
   /* ═══════════════ COMPARTIR WHATSAPP ═══════════════ */
   const shareBtn = document.getElementById('shareBtn');
-  function getActiveScreen(){
-    return document.querySelector('.screen.active');
-  }
   async function generatePDFBlob(){
     if (typeof html2pdf === 'undefined') throw new Error('html2pdf no disponible');
-    const activeScreen = getActiveScreen();
-    if (!activeScreen) throw new Error('No hay pantalla activa');
+    const docEl = document.body;
     const origBg = document.body.style.background;
     document.body.style.background = '#fdf4e8';
     const opt = {
@@ -1911,10 +2020,10 @@ body.exporting .screen:not(.active){display:none !important;}
       image: { type: 'jpeg', quality: 0.95 },
       html2canvas: { scale: 1.7, useCORS: true, backgroundColor: '#fffdf8', logging: false, scrollX: 0, scrollY: 0, windowWidth: 900 },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
-      pagebreak: { mode: ['css', 'legacy'] }
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
     };
     try {
-      const blob = await html2pdf().set(opt).from(activeScreen).outputPdf('blob');
+      const blob = await html2pdf().set(opt).from(docEl).outputPdf('blob');
       return blob;
     } finally {
       document.body.style.background = origBg;
@@ -1926,14 +2035,14 @@ body.exporting .screen:not(.active){display:none !important;}
     shareBtn.innerHTML = '<span class="v-icon">⏳</span><span>Generando…</span>';
     try {
       prepareForExport();
-      await new Promise(r => setTimeout(r, 700));
+      await new Promise(function(r){ setTimeout(r, 700); });
       const blob = await generatePDFBlob();
       const file = new File([blob], 'Nuestro_Amor.pdf', { type: 'application/pdf' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })){
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file], title: 'Nuestro Amor · José Manuel & Camila', text: 'Nuestro amor en un PDF. Léelo con calma, mi amor. ❤️' });
           toast('Compartido ❤️');
-        } catch (err){
+        } catch (err) {
           if (err && err.name === 'AbortError'){ toast('Compartir cancelado'); }
           else { downloadBlob(blob, 'Nuestro_Amor.pdf'); toast('PDF descargado'); }
         }
@@ -1941,10 +2050,10 @@ body.exporting .screen:not(.active){display:none !important;}
         downloadBlob(blob, 'Nuestro_Amor.pdf');
         toast('PDF descargado. Ábrelo y compártelo por WhatsApp');
       }
-    } catch (err){
+    } catch (err) {
       console.error('Error al compartir:', err);
       toast('No se pudo generar el PDF. Usa "Imprimir / PDF"');
-      setTimeout(() => window.print(), 800);
+      setTimeout(function(){ window.print(); }, 800);
     } finally {
       restoreAfterExport();
       shareBtn.disabled = false;
@@ -1956,7 +2065,7 @@ body.exporting .screen:not(.active){display:none !important;}
     const a = document.createElement('a');
     a.href = url; a.download = filename;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
   }
   shareBtn.addEventListener('click', sharePDFWhatsApp);
 
@@ -1969,14 +2078,14 @@ body.exporting .screen:not(.active){display:none !important;}
       faviconLink.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
     }
     function svgToPngDataURL(svgStr, size){
-      return new Promise((resolve) => {
+      return new Promise(function(resolve){
         const canvas = document.createElement('canvas');
         canvas.width = size; canvas.height = size;
         const ctx = canvas.getContext('2d');
         const img = new Image();
         const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
         const url = URL.createObjectURL(svgBlob);
-        img.onload = () => {
+        img.onload = function(){
           try {
             ctx.drawImage(img, 0, 0, size, size);
             const dataURL = canvas.toDataURL('image/png');
@@ -1984,11 +2093,11 @@ body.exporting .screen:not(.active){display:none !important;}
             resolve(dataURL);
           } catch(e){ URL.revokeObjectURL(url); resolve(null); }
         };
-        img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+        img.onerror = function(){ URL.revokeObjectURL(url); resolve(null); };
         img.src = url;
       });
     }
-    (async () => {
+    (async function(){
       if (!svgString) return;
       const png180 = await svgToPngDataURL(svgString, 180);
       if (png180){
@@ -2000,7 +2109,7 @@ body.exporting .screen:not(.active){display:none !important;}
       const manifest = {
         name: 'Nuestro Amor · José Manuel & Camila',
         short_name: 'Nuestro Amor',
-        description: 'Contrato del Buen Comer · Acta de Pre-noviazgo · Votos',
+        description: 'Contrato del Buen Comer · Anexos · Sorpresa',
         start_url: '.', display: 'standalone',
         background_color: '#fffdf8', theme_color: '#b08d57', orientation: 'portrait',
         icons: []
@@ -2025,19 +2134,19 @@ body.exporting .screen:not(.active){display:none !important;}
   let deferredInstallPrompt = null;
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredInstallPrompt = e; });
   if (isStandalone){ installBtn.style.display = 'none'; }
 
   function showInstallInstructions(){
     installSteps.innerHTML = isIOS
-      ? `<li>Toca el botón <strong>Compartir</strong> <span style="display:inline-block;font-size:1.15rem;vertical-align:middle;">⬆️</span> en la barra inferior de Safari</li>
-         <li>Desliza hacia abajo y toca <strong>"Agregar a pantalla de inicio"</strong></li>
-         <li>Toca <strong>"Agregar"</strong> en la esquina superior derecha</li>
-         <li>¡Listo! Encuentra el icono de tus <strong>papeles apilados</strong> ❤️ en tu pantalla de inicio</li>`
-      : `<li>Abre este documento en <strong>Chrome</strong> o <strong>Safari</strong></li>
-         <li>Toca el menú del navegador (<strong>⋮</strong> o el botón de Compartir)</li>
-         <li>Selecciona <strong>"Instalar app"</strong> o <strong>"Agregar a pantalla de inicio"</strong></li>
-         <li>¡Listo! Encuentra el icono de tus <strong>papeles apilados</strong> ❤️ en tu pantalla de inicio</li>`;
+      ? '<li>Toca el botón <strong>Compartir</strong> <span style="display:inline-block;font-size:1.15rem;vertical-align:middle;">⬆️</span> en la barra inferior de Safari</li>' +
+        '<li>Desliza hacia abajo y toca <strong>"Agregar a pantalla de inicio"</strong></li>' +
+        '<li>Toca <strong>"Agregar"</strong> en la esquina superior derecha</li>' +
+        '<li>¡Listo! Encuentra el icono de tus <strong>papeles apilados</strong> ❤️ en tu pantalla de inicio</li>'
+      : '<li>Abre este documento en <strong>Chrome</strong> o <strong>Safari</strong></li>' +
+        '<li>Toca el menú del navegador (<strong>⋮</strong> o el botón de Compartir)</li>' +
+        '<li>Selecciona <strong>"Instalar app"</strong> o <strong>"Agregar a pantalla de inicio"</strong></li>' +
+        '<li>¡Listo! Encuentra el icono de tus <strong>papeles apilados</strong> ❤️ en tu pantalla de inicio</li>';
     installModal.classList.add('show');
     installModal.setAttribute('aria-hidden', 'false');
   }
@@ -2045,37 +2154,36 @@ body.exporting .screen:not(.active){display:none !important;}
     installModal.classList.remove('show');
     installModal.setAttribute('aria-hidden', 'true');
   }
-  installBtn.addEventListener('click', async () => {
+  installBtn.addEventListener('click', async function(){
     if (deferredInstallPrompt){
       try {
         deferredInstallPrompt.prompt();
-        const { outcome } = await deferredInstallPrompt.userChoice;
-        if (outcome === 'accepted'){ toast('App instalada ❤️'); installBtn.style.display = 'none'; }
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted'){ toast('App instalada ❤️'); installBtn.style.display = 'none'; }
         deferredInstallPrompt = null;
       } catch(e){ showInstallInstructions(); }
     } else { showInstallInstructions(); }
   });
   installClose.addEventListener('click', hideInstallModal);
-  installModal.addEventListener('click', (e) => {
+  installModal.addEventListener('click', function(e){
     if (e.target === installModal || e.target.hasAttribute('data-install-close')) hideInstallModal();
   });
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && installModal.classList.contains('show')) hideInstallModal();
   });
 
-  /* ═══════════════ INICIALIZACIÓN ═══════════════ */
-  updateChrome('screenInicio');
-
   /* ═══════════════ API PÚBLICA ═══════════════ */
   window.CBC = {
-    STATE, CONTRACT_META,
-    FINGERPRINT_SVG, PAW_CAT, PAW_DOG, DOVE_SVG,
-    isHuellaRevealed,
-    renderHuellaJose, renderHuellaCamila, renderHuellaWitness,
-    renderDoubleSignature, renderTripleSignature,
-    initHuellaSlots, applyView, showScreen,
-    prepareForExport, sharePDFWhatsApp, generatePDFBlob,
-    contratoBook, anexosBook, isIOS, isStandalone
+    STATE: STATE, CONTRACT_META: CONTRACT_META,
+    FINGERPRINT_SVG: FINGERPRINT_SVG, PAW_CAT: PAW_CAT, PAW_DOG: PAW_DOG, DOVE_SVG: DOVE_SVG,
+    isHuellaRevealed: isHuellaRevealed,
+    renderHuellaJose: renderHuellaJose, renderHuellaCamila: renderHuellaCamila, renderHuellaWitness: renderHuellaWitness,
+    renderDoubleSignature: renderDoubleSignature, renderTripleSignature: renderTripleSignature,
+    initHuellaSlots: initHuellaSlots, applyView: applyView,
+    prepareForExport: prepareForExport, sharePDFWhatsApp: sharePDFWhatsApp, generatePDFBlob: generatePDFBlob,
+    setSection: setSection, applyMusic: applyMusic,
+    contratoBook: contratoBook, anexosBook: anexosBook,
+    isIOS: isIOS, isStandalone: isStandalone
   };
 })();
 </script>
