@@ -431,7 +431,7 @@ body[data-view="mobile"] .toolbar{right:10px;bottom:10px;gap:6px;}
 body[data-view="mobile"] .btn{padding:10px 15px;font-size:.56rem;letter-spacing:.1em;}
 body[data-view="mobile"] .btn .v-icon{font-size:.8rem;}
 
-/* ═══════════════ RESPONSIVE PARA EL LIBRO (siempre) ═══════════════ */
+/* ═══════════════ RESPONSIVE PARA EL LIBRO ═══════════════ */
 @media (max-width:700px){
   .book-wrap{padding:10px 6px 0;}
   .book-pages{height:calc(100dvh - 130px);min-height:440px;}
@@ -491,7 +491,7 @@ body[data-view="mobile"] .btn .v-icon{font-size:.8rem;}
   .install-modal-steps li::before{width:24px;height:24px;font-size:.72rem;}
 }
 
-/* ═══════════════ MODO EXPORTAR (PDF / Print) ═══════════════ */
+/* ═══════════════ MODO EXPORTAR ═══════════════ */
 body.exporting .book-pages{display:block;overflow:visible;height:auto;max-height:none;scroll-snap-type:none;}
 body.exporting .book-page{display:block;width:auto;height:auto;overflow:visible;padding:0 0 28px;break-after:page;page-break-after:always;}
 body.exporting .bp-paper{min-height:auto;animation:none !important;box-shadow:none !important;}
@@ -567,11 +567,8 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   </svg>
 </div>
 
-<!-- Canción de fondo -->
-<audio id="bgMusic" loop preload="auto" playsinline>
-  <source src="canci%C3%B3n1.mp3" type="audio/mpeg">
-  <source src="canción1.mp3" type="audio/mpeg">
-</audio>
+<!-- Canción de fondo — UN SOLO source con el nombre exacto del archivo -->
+<audio id="bgMusic" loop preload="auto" playsinline src="canción1.mp3"></audio>
 
 <!-- Botón flotante de música -->
 <button class="music-fab" id="musicBtn" type="button" aria-label="Reproducir o pausar música">
@@ -995,7 +992,7 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
         <div class="bp-center" style="text-align:left;">
           <p style="text-align:justify;">No sé muy bien cómo comenzar esta carta, porque cuando se trata de ti siempre termino teniendo muchísimas cosas que decir. Quisiera encontrar las palabras exactas para explicarte cuánto te voy a extrañar, cuánto voy a pensar en ti y lo mucho que voy a desear que estés bien durante todos esos días. Pero creo que, aunque escribiera páginas y páginas, todavía me quedarían cosas por decirte.</p>
           <p style="text-align:justify;">Quiero que disfrutes muchísimo este viaje, mi niña bonita. Quiero que conozcas, que sonrías, que te sorprendas con cada lugar y que tengas momentos tan bonitos que, cuando los recuerdes, vuelvas a sonreír. Me gustaría que cada día te deje algo especial, alguna experiencia que guardes con cariño y alguna historia que después puedas contarme. No quiero que te preocupes por mí ni que sientas que tienes que estar pendiente de escribirme. Tú disfruta, mi amor. Vive cada momento con tranquilidad. Yo voy a estar feliz de saber que estás conociendo cosas nuevas y haciendo recuerdos bonitos.</p>
-          <p style="text-align:justify;">Claro que te voy a extrañar. Muchísimo. Voy a extrañar nuestras conversaciones, nuestras ocurrencias, nuestras partidas de COD Mobile, esas pequeñas costumbres que hemos ido haciendo nuestras y hasta esos ratitos en los que simplemente estamos ahí, acompañándonos a nuestra manera. También voy a extrañar escucharte, saber de ti y tener la oportunidad de compartir contigo cualquier tontería del día. Quizá en algún momento me den ganas de contarte algo y me acuerde de que estás lejos, o vea alguna cosa que me gustaría enseñarte. Y seguramente pensaré: «Esto se lo tengo que contar a Camí». Porque así eres tú, mi amor: te has ido haciendo un lugar muy bonito en mis pensamientos, incluso en esas cosas pequeñas que parecen no tener importancia.</p>
+          <p style="text-align:justify;">Claro que te voy a extrañar. Muchísimo. Voy a extrañar nuestras conversaciones, nuestras ocurrencias, nuestras partidas de CODcito, esas pequeñas costumbres que hemos ido haciendo nuestras y hasta esos ratitos en los que simplemente estamos ahí, acompañándonos a nuestra manera. También voy a extrañar escucharte, saber de ti y tener la oportunidad de compartir contigo cualquier tontería del día. Quizá en algún momento me den ganas de contarte algo y me acuerde de que estás lejos, o vea alguna cosa que me gustaría enseñarte. Y seguramente pensaré: «Esto se lo tengo que contar a Camí». Porque así eres tú, mi amor: te has ido haciendo un lugar muy bonito en mis pensamientos, incluso en esas cosas pequeñas que parecen no tener importancia.</p>
           <p style="text-align:justify;">Y aunque te extrañe, quiero que sepas que no voy a convertir esa distancia en una preocupación para ti. No quiero que sientas que tienes que responderme rápido, que tienes que llamarme o que debes estar pendiente de mí. Si puedes y te nace hablar conmigo, me va a dar muchísima alegría. Si estás ocupada, si estás cansada o si simplemente quieres disfrutar de lo que estás viviendo, también estará bien. Quiero que tengas la libertad de vivir tu viaje plenamente. Mi cariño no necesita que estés conectada todo el tiempo para seguir aquí.</p>
           <p style="text-align:justify;">Hay algo que siempre te digo y que quiero volver a escribirte porque para mí tiene un significado muy especial: todo este amor que tengo no es mío, es tuyo. Por eso soy tan directo cuando te digo que te quiero, por eso busco tantas maneras de expresártelo y por eso a veces termino escribiéndote muchísimo. No quiero guardarme todo ese cariño como si fuera algo que tuviera que esconder. Siento que todo ese amor que llevo dentro te pertenece, y me gusta entregártelo en palabras, en detalles, en ocurrencias y en todas esas pequeñas maneras que encuentro para recordarte lo importante que eres para mí.</p>
           <p style="text-align:justify;">Quiero que sepas que aquí voy a estar, mi preciosa. Voy a esperar tus historias, tus anécdotas, tus ocurrencias y todo aquello que quieras compartir conmigo cuando regreses. Y cuando vuelvas, voy a recibirte con el mismo amor de siempre y con más, porque mientras pasan los días este cariño sigue creciendo. Es como una bolita de nieve que comienza siendo pequeña y que, conforme va rodando, va recogiendo más y más nieve. Así siento que crece lo que tengo por ti: con cada conversación, cada recuerdo, cada risa y cada momento que compartimos, se va haciendo más grande.</p>
@@ -1406,7 +1403,6 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   const TOTAL = bookPageEls.length;
   let currentBookPage = 0;
 
-  // Crear dots
   bookPageEls.forEach((_, i) => {
     const dot = document.createElement('button');
     dot.type = 'button';
@@ -1467,7 +1463,6 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
     document.getElementById('scrollDoc').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // Flechas del teclado cuando el libro está visible
   document.addEventListener('keydown', (e) => {
     if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
     const rect = bookPagesEl.getBoundingClientRect();
@@ -1483,8 +1478,32 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   const bgMusic = document.getElementById('bgMusic');
   const musicBtn = document.getElementById('musicBtn');
   const musicIcon = document.getElementById('musicIcon');
-  let musicUserPaused = false;
-  bgMusic.volume = 0.55;
+
+  bgMusic.volume = 0.7;
+
+  // Diagnóstico: sabremos en consola si el archivo se carga o no
+  bgMusic.addEventListener('loadeddata', () => {
+    console.log('✅ Música cargada correctamente:', bgMusic.src);
+  });
+  bgMusic.addEventListener('error', () => {
+    console.error('❌ Error al cargar la música:', bgMusic.error);
+    console.error('   Verifica que el archivo se llame exactamente: canción1.mp3');
+    toast('No se encontró la canción 😔');
+  });
+
+  // Health check: ¿existe el archivo en el servidor?
+  fetch('canción1.mp3', { method: 'HEAD' })
+    .then(res => {
+      if (res.ok) console.log('✅ Archivo de música encontrado. Content-Type:', res.headers.get('content-type'));
+      else console.error('❌ Archivo de música NO encontrado. Status:', res.status);
+    })
+    .catch(err => console.error('❌ Error de red al verificar música:', err));
+
+  // Forzar carga inicial
+  bgMusic.load();
+
+  let musicShouldPlay = true;
+  let musicPlayedOnce = false;
 
   function updateMusicUI(){
     const playing = !bgMusic.paused;
@@ -1495,31 +1514,49 @@ body.exporting .book-controls,body.exporting .music-fab,body.exporting .book-dow
   bgMusic.addEventListener('pause', updateMusicUI);
   updateMusicUI();
 
-  function startMusic(){
+  function autoPlayOnGesture(){
+    if (!musicShouldPlay) return;
     if (!bgMusic.paused) return;
     const p = bgMusic.play();
-    if (p && p.catch) p.catch(()=>{});
+    if (p && p.then) {
+      p.then(() => {
+        if (!musicPlayedOnce){
+          musicPlayedOnce = true;
+          toast('🎵 canción1');
+        }
+        updateMusicUI();
+      }).catch(err => {
+        if (err.name !== 'NotAllowedError'){
+          console.warn('Autoplay falló:', err.name, err.message);
+        }
+      });
+    }
   }
 
-  let musicAutostartDone = false;
-  function onFirstInteraction(){
-    if (musicAutostartDone) return;
-    musicAutostartDone = true;
-    if (!musicUserPaused) startMusic();
-  }
-  ['click','touchstart','keydown'].forEach(evt => {
-    document.addEventListener(evt, onFirstInteraction, { passive: true });
+  ['click', 'touchstart', 'touchend', 'keydown', 'pointerdown'].forEach(evt => {
+    document.addEventListener(evt, autoPlayOnGesture, { passive: true });
   });
 
   musicBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (bgMusic.paused){
-      musicUserPaused = false;
+      musicShouldPlay = true;
       bgMusic.play().then(() => {
+        musicPlayedOnce = true;
         toast('🎵 canción1');
-      }).catch(()=>{});
+        updateMusicUI();
+      }).catch(err => {
+        console.error('No se pudo reproducir:', err.name, err.message);
+        if (err.name === 'NotSupportedError'){
+          toast('Formato no soportado por tu navegador');
+        } else if (err.name === 'NotAllowedError'){
+          toast('Toca de nuevo para reproducir');
+        } else {
+          toast('Error al reproducir: ' + err.name);
+        }
+      });
     } else {
-      musicUserPaused = true;
+      musicShouldPlay = false;
       bgMusic.pause();
     }
   });
